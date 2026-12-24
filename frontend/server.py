@@ -7,11 +7,24 @@ from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import parse_qs, urlparse
 
+import numpy as np
+from PIL import Image
 import pymupdf as fitz
+from rapidocr import RapidOCR
 
 ROOT = Path(__file__).resolve().parent.parent
 FRONTEND_DIR = ROOT / "frontend"
 OUTPUT_DIR = ROOT / "output"
+
+_OCR_ENGINE: RapidOCR | None = None
+_BBOX_CACHE: dict[tuple[str, int], dict] = {}
+
+
+def _get_ocr() -> RapidOCR:
+    global _OCR_ENGINE
+    if _OCR_ENGINE is None:
+        _OCR_ENGINE = RapidOCR()
+    return _OCR_ENGINE
 
 DOCS = {
     "CG2SR": ROOT / "CG2SR.pdf",
@@ -81,6 +94,11 @@ class ViewerHandler(SimpleHTTPRequestHandler):
         if parsed.path == "/api/bboxes":
             doc_name = qs.get("doc", ["CG2SR"])[0]
             page_num = int(qs.get("page", ["1"])[0])
+            cache_key = (doc_name, page_num)
+            if cache_key in _BBOX_CACHE:
+                self._send_json(_BBOX_CACHE[cache_key])
+                return
+
             pdf_path = DOCS.get(doc_name)
             if not pdf_path or not pdf_path.exists():
                 self.send_error(404, "PDF not found")
@@ -103,8 +121,29 @@ class ViewerHandler(SimpleHTTPRequestHandler):
                         "y1": round(y1 / h, 4),
                         "text": text.strip()[:120],
                     })
+
+            if not boxes:
+                pix = page.get_pixmap(matrix=fitz.Matrix(150 / 72.0, 150 / 72.0), alpha=False)
+                img = Image.frombytes("RGB", [pix.width, pix.height], pix.samples)
+                res = _get_ocr()(np.array(img))
+                pw, ph = float(pix.width), float(pix.height)
+                if res and getattr(res, "boxes", None) is not None:
+                    for box, txt in zip(res.boxes, res.txts):
+                        xs = [pt[0] for pt in box]
+                        ys = [pt[1] for pt in box]
+                        if str(txt).strip():
+                            boxes.append({
+                                "x0": round(min(xs) / pw, 4),
+                                "y0": round(min(ys) / ph, 4),
+                                "x1": round(max(xs) / pw, 4),
+                                "y1": round(max(ys) / ph, 4),
+                                "text": str(txt).strip()[:120],
+                            })
+
             doc.close()
-            self._send_json({"width": w, "height": h, "boxes": boxes})
+            payload = {"width": w, "height": h, "boxes": boxes}
+            _BBOX_CACHE[cache_key] = payload
+            self._send_json(payload)
             return
 
         super().do_GET()
