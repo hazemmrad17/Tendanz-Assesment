@@ -115,21 +115,37 @@
       pointer-events: all;
     }
     .bbox {
-      fill: rgba(26, 115, 232, 0.08);
+      fill: rgba(26, 115, 232, 0.10);
       stroke: #1a73e8;
-      stroke-width: 0.25;
+      stroke-width: 0.3;
       cursor: pointer;
-      transition: fill 0.15s;
+      transition: fill 0.15s, stroke-width 0.15s;
     }
-    .bbox:hover {
-      fill: rgba(26, 115, 232, 0.25);
+    .bbox.type-section { stroke: #7b1fa2; fill: rgba(123, 31, 162, 0.10); }
+    .bbox.type-clause { stroke: #1a73e8; fill: rgba(26, 115, 232, 0.10); }
+    .bbox.type-table { stroke: #e65100; fill: rgba(230, 81, 0, 0.12); }
+    .bbox.type-block { stroke: #137333; fill: rgba(19, 115, 51, 0.08); }
+    .bbox:hover, .bbox.active {
+      fill: rgba(251, 188, 4, 0.35);
+      stroke: #f29900;
+      stroke-width: 0.6;
     }
     .block-card {
       border: 1px solid var(--md-sys-color-outline-variant);
+      border-left: 4px solid #137333;
       border-radius: 12px;
       padding: 12px 14px;
       margin-bottom: 12px;
       background: #fff;
+      cursor: pointer;
+      transition: background 0.15s, box-shadow 0.15s;
+    }
+    .block-card.type-section { border-left-color: #7b1fa2; }
+    .block-card.type-clause { border-left-color: #1a73e8; }
+    .block-card.type-table { border-left-color: #e65100; }
+    .block-card.active {
+      background: #fef7e0;
+      box-shadow: 0 0 0 2px #f29900;
     }
     .block-meta {
       display: flex;
@@ -250,45 +266,81 @@
 
       const bbRes = await fetch(`/api/bboxes?doc=${encodeURIComponent(currentDoc)}&page=${currentPage}`);
       const { boxes } = await bbRes.json();
-      bboxCount.textContent = `${boxes.length} zones natives`;
-      bboxSvg.innerHTML = boxes.map((b, i) => `
-        <rect class="bbox" x="${b.x0 * 100}" y="${b.y0 * 100}"
-              width="${(b.x1 - b.x0) * 100}" height="${(b.y1 - b.y0) * 100}">
-          <title>${b.text.replace(/"/g, '&quot;')}</title>
-        </rect>
-      `).join('');
+      bboxCount.textContent = `${boxes.length} zones`;
 
-      renderExtractedForPage(currentPage);
+      const items = collectItemsForPage(currentPage);
+      renderExtractedForPage(items);
+
+      bboxSvg.innerHTML = boxes.map((b, i) => {
+        const matchIdx = findMatchingItemIndex(b.text, items);
+        const itemType = matchIdx >= 0 ? items[matchIdx].kind : 'block';
+        return `
+          <rect class="bbox type-${itemType}" data-idx="${matchIdx}" data-box="${i}"
+                x="${b.x0 * 100}" y="${b.y0 * 100}"
+                width="${(b.x1 - b.x0) * 100}" height="${(b.y1 - b.y0) * 100}">
+            <title>${b.text.replace(/"/g, '&quot;')}</title>
+          </rect>`;
+      }).join('');
+
+      bboxSvg.querySelectorAll('.bbox').forEach(rect => {
+        rect.addEventListener('mouseenter', () => highlightPair(rect.dataset.idx, rect.dataset.box, true));
+        rect.addEventListener('mouseleave', () => highlightPair(rect.dataset.idx, rect.dataset.box, false));
+        rect.addEventListener('click', () => {
+          const card = extractedContainer.querySelector(`.block-card[data-idx="${rect.dataset.idx}"]`);
+          if (card) card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        });
+      });
+    }
+
+    function findMatchingItemIndex(boxText, items) {
+      const norm = s => (s || '').toLowerCase().replace(/\s+/g, ' ').trim().slice(0, 40);
+      const target = norm(boxText);
+      if (!target) return -1;
+      return items.findIndex(it => {
+        const hay = norm(it.text || (it.headers || []).join(' '));
+        return hay && (hay.includes(target.slice(0, 20)) || target.includes(hay.slice(0, 20)));
+      });
+    }
+
+    function highlightPair(itemIdx, boxIdx, active) {
+      if (itemIdx !== undefined && itemIdx !== '-1') {
+        extractedContainer.querySelectorAll(`.block-card[data-idx="${itemIdx}"]`)
+          .forEach(el => el.classList.toggle('active', active));
+        bboxSvg.querySelectorAll(`.bbox[data-idx="${itemIdx}"]`)
+          .forEach(el => el.classList.toggle('active', active));
+      } else if (boxIdx !== undefined) {
+        bboxSvg.querySelectorAll(`.bbox[data-box="${boxIdx}"]`)
+          .forEach(el => el.classList.toggle('active', active));
+      }
     }
 
     function collectItemsForPage(pageNum) {
       const items = [];
       for (const sec of (docJson.sections || [])) {
-        for (const b of (sec.block || [])) if (b.num_page === pageNum) items.push({ type: 'block', path: sec.titre, ...b });
-        for (const t of (sec.tables || [])) if (t.num_page === pageNum) items.push({ type: 'table', path: sec.titre, ...t });
+        for (const b of (sec.block || [])) if (b.num_page === pageNum) items.push({ type: 'block', kind: 'section', path: sec.titre, ...b });
+        for (const t of (sec.tables || [])) if (t.num_page === pageNum) items.push({ type: 'table', kind: 'table', path: sec.titre, ...t });
         for (const cl of (sec.clauses || [])) {
-          for (const b of (cl.block || [])) if (b.num_page === pageNum) items.push({ type: 'block', path: `${sec.titre} › ${cl.titre}`, ...b });
-          for (const t of (cl.tables || [])) if (t.num_page === pageNum) items.push({ type: 'table', path: `${sec.titre} › ${cl.titre}`, ...t });
+          for (const b of (cl.block || [])) if (b.num_page === pageNum) items.push({ type: 'block', kind: 'clause', path: `${sec.titre} › ${cl.titre}`, ...b });
+          for (const t of (cl.tables || [])) if (t.num_page === pageNum) items.push({ type: 'table', kind: 'table', path: `${sec.titre} › ${cl.titre}`, ...t });
           for (const el of (cl.elements || [])) {
-            for (const b of (el.block || [])) if (b.num_page === pageNum) items.push({ type: 'block', path: `${sec.titre} › ${cl.titre} › ${el.titre}`, ...b });
+            for (const b of (el.block || [])) if (b.num_page === pageNum) items.push({ type: 'block', kind: 'block', path: `${sec.titre} › ${cl.titre} › ${el.titre}`, ...b });
           }
         }
       }
       return items;
     }
 
-    function renderExtractedForPage(pageNum) {
-      const items = collectItemsForPage(pageNum);
+    function renderExtractedForPage(items) {
       if (!items.length) {
         extractedContainer.innerHTML = '<p>Aucun bloc extrait pour cette page.</p>';
         return;
       }
-      extractedContainer.innerHTML = items.map(item => {
+      extractedContainer.innerHTML = items.map((item, idx) => {
         if (item.type === 'table') {
           const headers = (item.headers || []).map(h => `<th>${h}</th>`).join('');
           const rows = (item.rows || []).map(r => `<tr>${r.map(c => `<td>${c}</td>`).join('')}</tr>`).join('');
           return `
-            <div class="block-card">
+            <div class="block-card type-table" data-idx="${idx}">
               <div class="block-meta">
                 <span>${item.path} (Tableau)</span>
                 <span class="badge ${item.status || 'ok'}">${item.status || 'ok'} (${item.confidence ?? 1})</span>
@@ -297,7 +349,7 @@
             </div>`;
         }
         return `
-          <div class="block-card">
+          <div class="block-card type-${item.kind}" data-idx="${idx}">
             <div class="block-meta">
               <span>${item.path}</span>
               <span class="badge ${item.status || 'ok'}">${item.status || 'ok'} (${item.confidence ?? 1})</span>
@@ -305,6 +357,11 @@
             <div class="block-text">${item.text}</div>
           </div>`;
       }).join('');
+
+      extractedContainer.querySelectorAll('.block-card').forEach(card => {
+        card.addEventListener('mouseenter', () => highlightPair(card.dataset.idx, undefined, true));
+        card.addEventListener('mouseleave', () => highlightPair(card.dataset.idx, undefined, false));
+      });
     }
 
     docSelect.addEventListener('change', async () => {
