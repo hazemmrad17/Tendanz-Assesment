@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tendanz — Extraction Viewer (Material 3)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet" />
+  <script type="importmap">
+    {
+      "imports": {
+        "@material/web/": "https://esm.run/@material/web/"
+      }
+    }
+  </script>
+  <script type="module">
+    import '@material/web/all.js';
+  </script>
+  <style>
+    :root {
+      --md-sys-color-primary: #1a73e8;
+      --md-sys-color-on-primary: #ffffff;
+      --md-sys-color-surface: #f8f9fa;
+      --md-sys-color-surface-container: #ffffff;
+      --md-sys-color-outline-variant: #dadce0;
+      --md-sys-color-on-surface: #1f1f1f;
+      --md-sys-color-on-surface-variant: #5f6368;
+      font-family: 'Roboto', sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--md-sys-color-surface);
+      color: var(--md-sys-color-on-surface);
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+    }
+    header {
+      background: var(--md-sys-color-surface-container);
+      border-bottom: 1px solid var(--md-sys-color-outline-variant);
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 18px;
+      font-weight: 500;
+    }
+    .controls {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .page-indicator {
+      font-size: 14px;
+      font-weight: 500;
+      min-width: 96px;
+      text-align: center;
+    }
+    main {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      padding: 16px;
+      overflow: hidden;
+    }
+    .pane {
+      background: var(--md-sys-color-surface-container);
+      border: 1px solid var(--md-sys-color-outline-variant);
+      border-radius: 16px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .pane-header {
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--md-sys-color-outline-variant);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-weight: 500;
+      font-size: 14px;
+    }
+    .pane-body {
+      flex: 1;
+      overflow: auto;
+      padding: 16px;
+    }
+    .pdf-stage {
+      position: relative;
+      display: inline-block;
+      width: 100%;
+    }
+    .pdf-stage img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 8px;
+      border: 1px solid var(--md-sys-color-outline-variant);
+    }
+    .pdf-stage svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: all;
+    }
+    .bbox {
+      fill: rgba(26, 115, 232, 0.08);
+      stroke: #1a73e8;
+      stroke-width: 0.25;
+      cursor: pointer;
+      transition: fill 0.15s;
+    }
+    .bbox:hover {
+      fill: rgba(26, 115, 232, 0.25);
+    }
+    .block-card {
+      border: 1px solid var(--md-sys-color-outline-variant);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 12px;
+      background: #fff;
+    }
+    .block-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+      font-size: 12px;
+      color: var(--md-sys-color-on-surface-variant);
+    }
+    .badge {
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 500;
+    }
+    .badge.ok { background: #e6f4ea; color: #137333; }
+    .badge.low_confidence { background: #fef7e0; color: #b06000; }
+    .badge.unreadable { background: #fce8e6; color: #c5221f; }
+    .block-text {
+      font-size: 13px;
+      line-height: 1.5;
+      white-space: pre-wrap;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+      margin-top: 8px;
+    }
+    th, td {
+      border: 1px solid var(--md-sys-color-outline-variant);
+      padding: 6px 8px;
+      text-align: left;
+    }
+    th { background: #f1f3f4; font-weight: 500; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <span class="material-symbols-outlined">document_scanner</span>
+      <span>Tendanz — Side-by-Side Extraction Viewer</span>
+    </div>
+    <div class="controls">
+      <md-outlined-select id="docSelect" label="Document"></md-outlined-select>
+      <md-filled-tonal-icon-button id="prevBtn" aria-label="Page précédente">
+        <md-icon>chevron_left</md-icon>
+      </md-filled-tonal-icon-button>
+      <span class="page-indicator" id="pageIndicator">Page 1 / 1</span>
+      <md-filled-tonal-icon-button id="nextBtn" aria-label="Page suivante">
+        <md-icon>chevron_right</md-icon>
+      </md-filled-tonal-icon-button>
+    </div>
+  </header>
+
+  <main>
+    <section class="pane">
+      <div class="pane-header">
+        <span>Document original &amp; Bounding Boxes</span>
+        <span id="bboxCount">0 zones</span>
+      </div>
+      <div class="pane-body">
+        <div class="pdf-stage">
+          <img id="pageImg" alt="PDF Page" />
+          <svg id="bboxSvg" viewBox="0 0 100 100" preserveAspectRatio="none"></svg>
+        </div>
+      </div>
+    </section>
+
+    <section class="pane">
+      <div class="pane-header">
+        <span>Contenu structuré extrait (JSON)</span>
+        <span id="qualitySummary"></span>
+      </div>
+      <div class="pane-body" id="extractedContainer"></div>
+    </section>
+  </main>
+
+  <script type="module">
+    const docSelect = document.getElementById('docSelect');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    const pageIndicator = document.getElementById('pageIndicator');
+    const pageImg = document.getElementById('pageImg');
+    const bboxSvg = document.getElementById('bboxSvg');
+    const bboxCount = document.getElementById('bboxCount');
+    const qualitySummary = document.getElementById('qualitySummary');
+    const extractedContainer = document.getElementById('extractedContainer');
+
+    let currentDoc = 'CG2SR';
+    let currentPage = 1;
+    let totalPages = 1;
+    let docJson = null;
+
+    async function init() {
+      const res = await fetch('/api/docs');
+      const { docs } = await res.json();
+      docSelect.innerHTML = docs.map(d => `<md-select-option value="${d}"><div slot="headline">${d}</div></md-select-option>`).join('');
+      currentDoc = docs[0] || 'CG2SR';
+      docSelect.value = currentDoc;
+      await loadDocument();
+    }
+
+    async function loadDocument() {
+      const res = await fetch(`/api/json?doc=${encodeURIComponent(currentDoc)}`);
+      docJson = await res.json();
+      totalPages = docJson.metadata.total_pages || 1;
+      currentPage = 1;
+      const qr = docJson.quality_report || {};
+      qualitySummary.textContent = `Confiance: ${qr.overall_confidence ?? '-'} | Mode: ${docJson.metadata.extraction_mode}`;
+      await renderPage();
+    }
+
+    async function renderPage() {
+      pageIndicator.textContent = `Page ${currentPage} / ${totalPages}`;
+      pageImg.src = `/api/page?doc=${encodeURIComponent(currentDoc)}&page=${currentPage}`;
+
+      const bbRes = await fetch(`/api/bboxes?doc=${encodeURIComponent(currentDoc)}&page=${currentPage}`);
+      const { boxes } = await bbRes.json();
+      bboxCount.textContent = `${boxes.length} zones natives`;
+      bboxSvg.innerHTML = boxes.map((b, i) => `
+        <rect class="bbox" x="${b.x0 * 100}" y="${b.y0 * 100}"
+              width="${(b.x1 - b.x0) * 100}" height="${(b.y1 - b.y0) * 100}">
+          <title>${b.text.replace(/"/g, '&quot;')}</title>
+        </rect>
+      `).join('');
+
+      renderExtractedForPage(currentPage);
+    }
+
+    function collectItemsForPage(pageNum) {
+      const items = [];
+      for (const sec of (docJson.sections || [])) {
+        for (const b of (sec.block || [])) if (b.num_page === pageNum) items.push({ type: 'block', path: sec.titre, ...b });
+        for (const t of (sec.tables || [])) if (t.num_page === pageNum) items.push({ type: 'table', path: sec.titre, ...t });
+        for (const cl of (sec.clauses || [])) {
+          for (const b of (cl.block || [])) if (b.num_page === pageNum) items.push({ type: 'block', path: `${sec.titre} › ${cl.titre}`, ...b });
+          for (const t of (cl.tables || [])) if (t.num_page === pageNum) items.push({ type: 'table', path: `${sec.titre} › ${cl.titre}`, ...t });
+          for (const el of (cl.elements || [])) {
+            for (const b of (el.block || [])) if (b.num_page === pageNum) items.push({ type: 'block', path: `${sec.titre} › ${cl.titre} › ${el.titre}`, ...b });
+          }
+        }
+      }
+      return items;
+    }
+
+    function renderExtractedForPage(pageNum) {
+      const items = collectItemsForPage(pageNum);
+      if (!items.length) {
+        extractedContainer.innerHTML = '<p>Aucun bloc extrait pour cette page.</p>';
+        return;
+      }
+      extractedContainer.innerHTML = items.map(item => {
+        if (item.type === 'table') {
+          const headers = (item.headers || []).map(h => `<th>${h}</th>`).join('');
+          const rows = (item.rows || []).map(r => `<tr>${r.map(c => `<td>${c}</td>`).join('')}</tr>`).join('');
+          return `
+            <div class="block-card">
+              <div class="block-meta">
+                <span>${item.path} (Tableau)</span>
+                <span class="badge ${item.status || 'ok'}">${item.status || 'ok'} (${item.confidence ?? 1})</span>
+              </div>
+              <table><thead><tr>${headers}</tr></thead><tbody>${rows}</tbody></table>
+            </div>`;
+        }
+        return `
+          <div class="block-card">
+            <div class="block-meta">
+              <span>${item.path}</span>
+              <span class="badge ${item.status || 'ok'}">${item.status || 'ok'} (${item.confidence ?? 1})</span>
+            </div>
+            <div class="block-text">${item.text}</div>
+          </div>`;
+      }).join('');
+    }
+
+    docSelect.addEventListener('change', async () => {
+      currentDoc = docSelect.value;
+      await loadDocument();
+    });
+    prevBtn.addEventListener('click', async () => {
+      if (currentPage > 1) { currentPage--; await renderPage(); }
+    });
+    nextBtn.addEventListener('click', async () => {
+      if (currentPage < totalPages) { currentPage++; await renderPage(); }
+    });
+
+    init();
+  </script>
+</body>
+</html>
