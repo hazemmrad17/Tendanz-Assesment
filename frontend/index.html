@@ -206,7 +206,13 @@
     <section class="pane">
       <div class="pane-header">
         <span>Document original &amp; Bounding Boxes</span>
-        <span id="bboxCount">0 zones</span>
+        <div style="display:flex;gap:8px;align-items:center;font-size:11px;">
+          <span class="badge" style="background:#f3e5f5;color:#7b1fa2;">Section</span>
+          <span class="badge" style="background:#e8f0fe;color:#1a73e8;">Clause</span>
+          <span class="badge" style="background:#fff3e0;color:#e65100;">Tableau</span>
+          <span class="badge" style="background:#e6f4ea;color:#137333;">Bloc</span>
+          <span id="bboxCount">0 zones</span>
+        </div>
       </div>
       <div class="pane-body">
         <div class="pdf-stage">
@@ -271,15 +277,30 @@
       const items = collectItemsForPage(currentPage);
       renderExtractedForPage(items);
 
+      const TYPE_COLORS = {
+        section: '#7b1fa2',
+        clause: '#1a73e8',
+        table: '#e65100',
+        block: '#137333',
+      };
+
       bboxSvg.innerHTML = boxes.map((b, i) => {
         const matchIdx = findMatchingItemIndex(b.text, items);
         const itemType = matchIdx >= 0 ? items[matchIdx].kind : 'block';
+        const color = TYPE_COLORS[itemType] || '#137333';
+        const x = b.x0 * 100;
+        const y = b.y0 * 100;
+        const w = (b.x1 - b.x0) * 100;
+        const h = (b.y1 - b.y0) * 100;
         return `
-          <rect class="bbox type-${itemType}" data-idx="${matchIdx}" data-box="${i}"
-                x="${b.x0 * 100}" y="${b.y0 * 100}"
-                width="${(b.x1 - b.x0) * 100}" height="${(b.y1 - b.y0) * 100}">
-            <title>${b.text.replace(/"/g, '&quot;')}</title>
-          </rect>`;
+          <g class="bbox-group">
+            <rect class="bbox type-${itemType}" data-idx="${matchIdx}" data-box="${i}"
+                  x="${x}" y="${y}" width="${w}" height="${h}">
+              <title>${b.text.replace(/"/g, '&quot;')}</title>
+            </rect>
+            <rect x="${x}" y="${Math.max(0, y - 1.6)}" width="6.5" height="1.6" rx="0.3" fill="${color}" pointer-events="none" />
+            <text x="${x + 0.4}" y="${Math.max(1.2, y - 0.4)}" font-size="1.15" font-weight="700" fill="#ffffff" pointer-events="none">${itemType.toUpperCase()}</text>
+          </g>`;
       }).join('');
 
       bboxSvg.querySelectorAll('.bbox').forEach(rect => {
