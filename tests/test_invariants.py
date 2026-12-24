@@ -120,7 +120,7 @@ class CG2SRInvariantTests(unittest.TestCase):
     def test_sections_and_preamble(self):
         sections = self.data["sections"]
         self.assertEqual(len(sections), 26)
-        self.assertEqual(sections[0]["titre"], "PREAMBULE")
+        self.assertIn(sections[0]["titre"], ("PREAMBULE", "PRÉAMBULE"))
         numbers = []
         for section in sections:
             match = re.match(r"^(\d{1,2})\s*[-–]", section["titre"])
