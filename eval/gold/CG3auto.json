@@ -1,0 +1,61 @@
+{
+  "pdf": "CG3auto.pdf",
+  "section_titles": [
+    "Sommaire",
+    "Glossaire",
+    "Titre I - Objet et étendue de l’assurance",
+    "Titre II - Exposé des garanties",
+    "Titre III - Exclusions",
+    "Titre IV - Formation et durée du contrat",
+    "Titre V - Obligations du Souscripteur*",
+    "Titre VI - Obligations de la compagnie",
+    "Titre VII - Dispositions diverses",
+    "Fiche d’information relative au fonctionnement des garanties « Responsabilité civile » dans le temps"
+  ],
+  "article_parent": {
+    "1": "I",
+    "2": "I",
+    "3": "II",
+    "4": "II",
+    "5": "II",
+    "6": "III",
+    "7": "IV",
+    "8": "IV",
+    "9": "IV",
+    "10": "IV",
+    "11": "IV",
+    "12": "IV",
+    "13": "V",
+    "14": "V",
+    "15": "V",
+    "16": "V",
+    "17": "VI",
+    "18": "VI",
+    "19": "VI",
+    "20": "VII",
+    "21": "VII",
+    "22": "VII",
+    "23": "VII",
+    "24": "VII",
+    "25": "VII",
+    "26": "VII",
+    "27": "VII",
+    "28": "VII"
+  },
+  "counts": {
+    "sections": 10,
+    "clauses": 30,
+    "elements": 45,
+    "tables": 7
+  },
+  "table_pages": [
+    4,
+    11,
+    11,
+    14,
+    15,
+    19,
+    21
+  ],
+  "text_sample": null
+}

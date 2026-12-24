@@ -1,0 +1,74 @@
+"""CLI entry point for Tendanz Conditions Générales document extraction."""
+
+from __future__ import annotations
+
+import argparse
+import json
+from pathlib import Path
+
+from src.evaluator import evaluate_document
+from src.extractor import HybridPDFExtractor
+from src.parser import parse_document
+
+
+def process_pdf(pdf_path: Path, output_dir: Path, extractor: HybridPDFExtractor) -> Path:
+    """Extract, parse, evaluate, and save JSON for a single PDF."""
+    pages, mode = extractor.extract(str(pdf_path))
+    doc = parse_document(pages, str(pdf_path), mode)
+    doc.quality_report = evaluate_document(doc)
+
+    output_dir.mkdir(parents=True, exist_ok=True)
+    out_path = output_dir / f"{pdf_path.stem}.json"
+    with out_path.open("w", encoding="utf-8") as f:
+        json.dump(doc.to_dict(), f, ensure_ascii=False, indent=2)
+
+    qr = doc.quality_report
+    print(f"\n=== {pdf_path.name} ({mode}) ===")
+    print(f"Output:          {out_path}")
+    print(f"Pages:           {doc.metadata.total_pages}")
+    print(f"Confidence:      {qr['overall_confidence']}")
+    print(f"Coverage:        {qr['text_coverage_ratio']}")
+    print(f"Structure:       {qr['structure']}")
+    print(f"Table integrity: {qr['table_integrity_score']}")
+    print(f"Reliability:     {qr['reliability']}")
+    if qr["warnings"]:
+        print(f"Warnings:        {qr['warnings']}")
+
+    return out_path
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(
+        description="Extract structured JSON from insurance Conditions Générales PDFs."
+    )
+    parser.add_argument(
+        "pdfs",
+        nargs="*",
+        help="Path(s) to PDF files. If omitted, processes CG2SR.pdf and CG3auto.pdf.",
+    )
+    parser.add_argument(
+        "-o",
+        "--output-dir",
+        default="output",
+        help="Directory for extracted JSON files (default: output).",
+    )
+    args = parser.parse_args()
+
+    pdf_paths = (
+        [Path(p) for p in args.pdfs]
+        if args.pdfs
+        else [Path("CG2SR.pdf"), Path("CG3auto.pdf")]
+    )
+
+    extractor = HybridPDFExtractor()
+    output_dir = Path(args.output_dir)
+
+    for pdf_path in pdf_paths:
+        if not pdf_path.exists():
+            print(f"[ERROR] File not found: {pdf_path}")
+            continue
+        process_pdf(pdf_path, output_dir, extractor)
+
+
+if __name__ == "__main__":
+    main()
