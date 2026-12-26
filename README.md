@@ -32,7 +32,7 @@ python eval/run_eval.py
 ## Architecture
 
 - `main.py` : point d'entrée CLI
-- `src/extractor.py` : routeur hybride natif (`pymupdf` + `pdfplumber`) / scanné (`rapidocr` PP-OCRv6 + rescue 2×) avec tri multi-colonnes
+- `src/extractor.py` : routeur hybride natif (`pymupdf`, tables via `find_tables`) / scanné (`rapidocr` PP-OCRv6 + rescue 2×) avec tri multi-colonnes
 - `src/ocr_cleanup.py` + `src/data/fr_lexicon.tsv` : découpage des mots collés par lexique français
 - `src/parser.py` : reconstruction hiérarchique (`sections`, `clauses`, `elements`, `tables`)
 - `src/evaluator.py` : métriques de qualité et de fiabilité

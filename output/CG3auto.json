@@ -4,7 +4,7 @@
     "reference": "EQLOV3800M",
     "version_doc": "1.0",
     "lang": "fr",
-    "date_extraction": "2026-12-24T10:00:28+00:00",
+    "date_extraction": "2026-12-26T10:20:33+00:00",
     "source_file": "CG3auto.pdf",
     "total_pages": 28,
     "extraction_mode": "native"
@@ -1088,7 +1088,25 @@
               "status": "ok"
             },
             {
-              "text": "La garantie reste acquise dans les conditions et limites suivantes :\n•\nla date de retrait effectif ou de la rectification matérielle du permis doit être\npostérieure à la date de l’embauche ;\n•\nla Compagnie bénéficiera d’une franchise de 150 euros par sinistre, à\nl’expiration d’un délai d’UN mois suivant la date de retrait effectif ou de la\nrectification matérielle du permis. Cette franchise s’ajoutera à toute autre\nfranchise pouvant, le cas échéant, être prévue par ailleurs dans le contrat ;\n•\nle commettant devra prouver que la décision prise à l’encontre du chauffeur\nne lui a pas été notifiée.",
+              "text": "La garantie reste acquise dans les conditions et limites suivantes :",
+              "num_page": 5,
+              "confidence": 1.0,
+              "status": "ok"
+            },
+            {
+              "text": "•\nla date de retrait effectif ou de la rectification matérielle du permis doit être\npostérieure à la date de l’embauche ;",
+              "num_page": 5,
+              "confidence": 1.0,
+              "status": "ok"
+            },
+            {
+              "text": "•\nla Compagnie bénéficiera d’une franchise de 150 euros par sinistre, à\nl’expiration d’un délai d’UN mois suivant la date de retrait effectif ou de la\nrectification matérielle du permis. Cette franchise s’ajoutera à toute autre\nfranchise pouvant, le cas échéant, être prévue par ailleurs dans le contrat ;",
+              "num_page": 5,
+              "confidence": 1.0,
+              "status": "ok"
+            },
+            {
+              "text": "•\nle commettant devra prouver que la décision prise à l’encontre du chauffeur\nne lui a pas été notifiée.",
               "num_page": 5,
               "confidence": 1.0,
               "status": "ok"
@@ -1148,7 +1166,25 @@
               "status": "ok"
             },
             {
-              "text": "c.\nCette garantie :\n•\nne joue pas pour les dommages entrant dans le champ d’intervention du\nfonds de garantie automobile, quel que soit le montant de l’indemnité à la\ncharge de ce dernier, ainsi que pour les dommages matériels laissés à la\ncharge de la victime par ce fonds ;\n•\nporte sur les indemnités, non recouvrées, attribuées judiciairement à\nl’Assuré au titre des dommages visés ci-dessus, ainsi que sur les frais de\nprocès, à concurrence de 1 525 euros par événement ;\n•\ns’exerce pour les sinistres survenus en France métropolitaine, dans la\nPrincipauté de Monaco, en Belgique et au Luxembourg.",
+              "text": "c.\nCette garantie :",
+              "num_page": 6,
+              "confidence": 1.0,
+              "status": "ok"
+            },
+            {
+              "text": "•\nne joue pas pour les dommages entrant dans le champ d’intervention du\nfonds de garantie automobile, quel que soit le montant de l’indemnité à la\ncharge de ce dernier, ainsi que pour les dommages matériels laissés à la\ncharge de la victime par ce fonds ;",
+              "num_page": 6,
+              "confidence": 1.0,
+              "status": "ok"
+            },
+            {
+              "text": "•\nporte sur les indemnités, non recouvrées, attribuées judiciairement à\nl’Assuré au titre des dommages visés ci-dessus, ainsi que sur les frais de\nprocès, à concurrence de 1 525 euros par événement ;",
+              "num_page": 6,
+              "confidence": 1.0,
+              "status": "ok"
+            },
+            {
+              "text": "•\ns’exerce pour les sinistres survenus en France métropolitaine, dans la\nPrincipauté de Monaco, en Belgique et au Luxembourg.",
               "num_page": 6,
               "confidence": 1.0,
               "status": "ok"
@@ -1442,48 +1478,6 @@
               "status": "ok"
             },
             {
-              "text": "Outre les dommages mentionnés à l’article 6 « Exclusions\ncommunes aux garanties Dommages et Défense Pénale et\nRecours Suite à Accident* », sont exclus les dommages :",
-              "num_page": 7,
-              "confidence": 1.0,
-              "status": "ok"
-            },
-            {
-              "text": "•\nconsécutifs à un Vol non garanti ;",
-              "num_page": 7,
-              "confidence": 1.0,
-              "status": "ok"
-            },
-            {
-              "text": "•\nqui font l’objet des garanties Vol, Incendie et Bris des\nglaces.",
-              "num_page": 7,
-              "confidence": 1.0,
-              "status": "ok"
-            },
-            {
-              "text": "> 2. Dommages-Collision (risque C)",
-              "num_page": 7,
-              "confidence": 1.0,
-              "status": "ok"
-            },
-            {
-              "text": "La Compagnie garantit :",
-              "num_page": 7,
-              "confidence": 1.0,
-              "status": "ok"
-            },
-            {
-              "text": "•\nles dommages subis par le véhicule assuré* ainsi que par ses accessoires\net pièces de rechange livrés en série par le constructeur lorsqu’ils résultent\ndirectement ou indirectement d’un accident ayant pour cause exclusive\nune collision, soit avec un véhicule ou un animal domestique appartenant à\nun tiers identifié, soit avec un piéton identifié, survenant hors des garages ou\nremises occupés par l’Assuré* ;",
-              "num_page": 7,
-              "confidence": 1.0,
-              "status": "ok"
-            },
-            {
-              "text": "•\nlorsqu’il s’agit d’un véhicule à 2 ou 3 roues, les frais de remarquage du véhicule si\ncelui-ci comportait déjà un marquage antivol agréé par la Compagnie.",
-              "num_page": 7,
-              "confidence": 1.0,
-              "status": "ok"
-            },
-            {
               "text": "(avec ou sans side-car) et les triporteurs, que lorsque les\nconditions suivantes sont observées :\n•\nle véhicule ne doit transporter, en sus du conducteur*,\nqu’un seul passager,\n•\nle nombre des personnes transportées dans un sidecar ne\ndoit pas dépasser le nombre des places prévues par le\nconstructeur (la présence dans le side-car d’un enfant de\nmoins de 5 ans accompagné d’un adulte n’implique pas le\ndépassement de cette limite) ;",
               "num_page": 7,
               "confidence": 1.0,
@@ -1523,6 +1517,48 @@
             },
             {
               "text": "En cas de collision avec un autre véhicule, de choc entre un corps fixe ou\nmobile et le véhicule assuré* lui-même arrêté ou en mouvement ou de versement\nsans collision préalable du véhicule assuré*, la Compagnie garantit le paiement de\nla réparation des dommages causés par cet événement au véhicule assuré* ainsi\nqu’aux accessoires* et pièces de rechange livrés en série par le constructeur.",
+              "num_page": 7,
+              "confidence": 1.0,
+              "status": "ok"
+            },
+            {
+              "text": "Outre les dommages mentionnés à l’article 6 « Exclusions\ncommunes aux garanties Dommages et Défense Pénale et\nRecours Suite à Accident* », sont exclus les dommages :",
+              "num_page": 7,
+              "confidence": 1.0,
+              "status": "ok"
+            },
+            {
+              "text": "•\nconsécutifs à un Vol non garanti ;",
+              "num_page": 7,
+              "confidence": 1.0,
+              "status": "ok"
+            },
+            {
+              "text": "•\nqui font l’objet des garanties Vol, Incendie et Bris des\nglaces.",
+              "num_page": 7,
+              "confidence": 1.0,
+              "status": "ok"
+            },
+            {
+              "text": "> 2. Dommages-Collision (risque C)",
+              "num_page": 7,
+              "confidence": 1.0,
+              "status": "ok"
+            },
+            {
+              "text": "La Compagnie garantit :",
+              "num_page": 7,
+              "confidence": 1.0,
+              "status": "ok"
+            },
+            {
+              "text": "•\nles dommages subis par le véhicule assuré* ainsi que par ses accessoires\net pièces de rechange livrés en série par le constructeur lorsqu’ils résultent\ndirectement ou indirectement d’un accident ayant pour cause exclusive\nune collision, soit avec un véhicule ou un animal domestique appartenant à\nun tiers identifié, soit avec un piéton identifié, survenant hors des garages ou\nremises occupés par l’Assuré* ;",
+              "num_page": 7,
+              "confidence": 1.0,
+              "status": "ok"
+            },
+            {
+              "text": "•\nlorsqu’il s’agit d’un véhicule à 2 ou 3 roues, les frais de remarquage du véhicule si\ncelui-ci comportait déjà un marquage antivol agréé par la Compagnie.",
               "num_page": 7,
               "confidence": 1.0,
               "status": "ok"
@@ -1594,36 +1630,6 @@
               "status": "ok"
             },
             {
-              "text": "Lorsque la détérioration résulte du vol* ou de la tentative* de vol* du contenu*,\ndes accessoires* de série ou non, ou des éléments du véhicule, il sera fait\napplication d’une franchise* spécifique correspondant à 10 % du montant des\ndommages (avec un minimum de 76 euros et un maximum de 230 euros) ne se\ncumulant pas avec la franchise* éventuellement stipulée aux Dispositions\nParticulières.",
-              "num_page": 8,
-              "confidence": 1.0,
-              "status": "ok"
-            },
-            {
-              "text": "L’indemnité due au titre de la garantie Vol sera réduite de 50 % déduction\nfaite de la franchise* applicable et dans la limite d’éventuels plafonds prévus\naux Dispositions Particulières :",
-              "num_page": 8,
-              "confidence": 1.0,
-              "status": "ok"
-            },
-            {
-              "text": "•\nSi l’Assuré* ne peut justifier de l’existence ou de la conformité des moyens de\nprévention prévus aux Dispositions Particulières.",
-              "num_page": 8,
-              "confidence": 1.0,
-              "status": "ok"
-            },
-            {
-              "text": "•\nSi le vol* du véhicule survient pour l’une des raisons suivantes :\n-\nles portes, les vitres et toits ouvrants ne sont pas entièrement clos et\nverrouillés,\n-\nle garage privé* n’est pas entièrement clos et verrouillé,\n-\nles clés de contact ou de fermeture se trouvent à l’intérieur, sur le\nvéhicule, ou ont été volées sans effraction* ou sans agression.",
-              "num_page": 8,
-              "confidence": 1.0,
-              "status": "ok"
-            },
-            {
-              "text": "EN CAS DE VOL* AVEC EFFRACTION* DU CONTENU* DU VÉHICULE ASSURÉ*\nSTATIONNÉ SUR LA VOIE PUBLIQUE OU SUR UN PARKING EXTÉRIEUR\nENTRE 21 HEURES ET 7 HEURES DU MATIN, LE PLAFOND DE LA GARANTIE\nSERA RÉDUIT DE MOITIÉ.",
-              "num_page": 8,
-              "confidence": 1.0,
-              "status": "ok"
-            },
-            {
               "text": "•\naux phares longue-portée ainsi qu’aux phares antibrouillard\nnon prévus sur le catalogue du constructeur ;",
               "num_page": 8,
               "confidence": 1.0,
@@ -1690,7 +1696,25 @@
               "status": "ok"
             },
             {
-              "text": "•\nsans cette effraction*\n-\nà l’intérieur d’un garage privé* avec effraction* des moyens de fermeture\nde ce garage,\n-\navec vol des clés du véhicule* par agression ou effraction* du local les\nrenfermant (les systèmes de fermeture de porte du véhicule seront\nremboursés en l’absence de vol du véhicule).\n-\nuniquement pour le vol isolé des seuls éléments fixés à l’extérieur du\nvéhicule 4 roues.",
+              "text": "•\nsans cette effraction*",
+              "num_page": 8,
+              "confidence": 1.0,
+              "status": "ok"
+            },
+            {
+              "text": "-\nà l’intérieur d’un garage privé* avec effraction* des moyens de fermeture\nde ce garage,",
+              "num_page": 8,
+              "confidence": 1.0,
+              "status": "ok"
+            },
+            {
+              "text": "-\navec vol des clés du véhicule* par agression ou effraction* du local les\nrenfermant (les systèmes de fermeture de porte du véhicule seront\nremboursés en l’absence de vol du véhicule).",
+              "num_page": 8,
+              "confidence": 1.0,
+              "status": "ok"
+            },
+            {
+              "text": "-\nuniquement pour le vol isolé des seuls éléments fixés à l’extérieur du\nvéhicule 4 roues.",
               "num_page": 8,
               "confidence": 1.0,
               "status": "ok"
@@ -1703,6 +1727,54 @@
             },
             {
               "text": "Si cette extension figure aux Dispositions Particulières comme souscrite ou\nacquise la Compagnie garantit les dommages subis par les accessoires* non livrés\npar le constructeur et le contenu* du véhicule assuré* Cette extension de garantie\nest alors limitée, par sinistre*, à la somme indiquée aux Dispositions Particulières.\nLa Compagnie garantit également, dans la même limite, lesdits accessoires* et\ncontenu* lorsqu’ils sont volés seuls, par effraction* caractérisée du véhicule\nassuré*.",
+              "num_page": 8,
+              "confidence": 1.0,
+              "status": "ok"
+            },
+            {
+              "text": "Lorsque la détérioration résulte du vol* ou de la tentative* de vol* du contenu*,\ndes accessoires* de série ou non, ou des éléments du véhicule, il sera fait\napplication d’une franchise* spécifique correspondant à 10 % du montant des\ndommages (avec un minimum de 76 euros et un maximum de 230 euros) ne se\ncumulant pas avec la franchise* éventuellement stipulée aux Dispositions\nParticulières.",
+              "num_page": 8,
+              "confidence": 1.0,
+              "status": "ok"
+            },
+            {
+              "text": "L’indemnité due au titre de la garantie Vol sera réduite de 50 % déduction\nfaite de la franchise* applicable et dans la limite d’éventuels plafonds prévus\naux Dispositions Particulières :",
+              "num_page": 8,
+              "confidence": 1.0,
+              "status": "ok"
+            },
+            {
+              "text": "•\nSi l’Assuré* ne peut justifier de l’existence ou de la conformité des moyens de\nprévention prévus aux Dispositions Particulières.",
+              "num_page": 8,
+              "confidence": 1.0,
+              "status": "ok"
+            },
+            {
+              "text": "•\nSi le vol* du véhicule survient pour l’une des raisons suivantes :",
+              "num_page": 8,
+              "confidence": 1.0,
+              "status": "ok"
+            },
+            {
+              "text": "-\nles portes, les vitres et toits ouvrants ne sont pas entièrement clos et\nverrouillés,",
+              "num_page": 8,
+              "confidence": 1.0,
+              "status": "ok"
+            },
+            {
+              "text": "-\nle garage privé* n’est pas entièrement clos et verrouillé,",
+              "num_page": 8,
+              "confidence": 1.0,
+              "status": "ok"
+            },
+            {
+              "text": "-\nles clés de contact ou de fermeture se trouvent à l’intérieur, sur le\nvéhicule, ou ont été volées sans effraction* ou sans agression.",
+              "num_page": 8,
+              "confidence": 1.0,
+              "status": "ok"
+            },
+            {
+              "text": "EN CAS DE VOL* AVEC EFFRACTION* DU CONTENU* DU VÉHICULE ASSURÉ*\nSTATIONNÉ SUR LA VOIE PUBLIQUE OU SUR UN PARKING EXTÉRIEUR\nENTRE 21 HEURES ET 7 HEURES DU MATIN, LE PLAFOND DE LA GARANTIE\nSERA RÉDUIT DE MOITIÉ.",
               "num_page": 8,
               "confidence": 1.0,
               "status": "ok"
@@ -2737,7 +2809,31 @@
               "status": "ok"
             },
             {
-              "text": "•\naux dommages ou à l’aggravation des dommages causés :\n-\npar la surcharge du véhicule assuré* par rapport à son poids total\nautorisé en charge (PTAC) ou à son poids total roulant autorisé\n(PTRA),\n-\npar des armes ou engins destinés à exploser par modification de\nstructure du noyau de l’atome,\n-\npar tout combustible nucléaire, produit ou déchet radioactif ou par\ntoute autre source de rayonnements ionisants et qui engagent la\nresponsabilité exclusive d’un exploitant d’installation nucléaire,\n-\npar toute source de rayonnements ionisants (en particulier tout\nradio-isotope)\nutilisée\nou\ndestinée à être utilisée hors d’une\ninstallation nucléaire et dont l’Assuré* ou toute personne dont il\nrépond a la propriété, la garde ou l’usage ;",
+              "text": "•\naux dommages ou à l’aggravation des dommages causés :",
+              "num_page": 13,
+              "confidence": 1.0,
+              "status": "ok"
+            },
+            {
+              "text": "-\npar la surcharge du véhicule assuré* par rapport à son poids total\nautorisé en charge (PTAC) ou à son poids total roulant autorisé\n(PTRA),",
+              "num_page": 13,
+              "confidence": 1.0,
+              "status": "ok"
+            },
+            {
+              "text": "-\npar des armes ou engins destinés à exploser par modification de\nstructure du noyau de l’atome,",
+              "num_page": 13,
+              "confidence": 1.0,
+              "status": "ok"
+            },
+            {
+              "text": "-\npar tout combustible nucléaire, produit ou déchet radioactif ou par\ntoute autre source de rayonnements ionisants et qui engagent la\nresponsabilité exclusive d’un exploitant d’installation nucléaire,",
+              "num_page": 13,
+              "confidence": 1.0,
+              "status": "ok"
+            },
+            {
+              "text": "-\npar toute source de rayonnements ionisants (en particulier tout\nradio-isotope)\nutilisée\nou\ndestinée à être utilisée hors d’une\ninstallation nucléaire et dont l’Assuré* ou toute personne dont il\nrépond a la propriété, la garde ou l’usage ;",
               "num_page": 13,
               "confidence": 1.0,
               "status": "ok"
@@ -2755,7 +2851,19 @@
               "status": "ok"
             },
             {
-              "text": "•\naux dommages survenus au cours d’épreuves, courses ou\ncompétitions ou leurs essais soumises ou non, par la réglementation\nen vigueur, à l’autorisation des Pouvoirs Publics, lorsque l’Assuré* y\nparticipe en qualité de concurrent, d’organisateur ou de préposé de\nl’un d’eux. Cette exclusion s’applique également pendant la période\ncomprise entre :\n-\nl’enregistrement du participant et le départ ;\n-\nla fin de la participation à la manifestation, quelle qu’en soit la cause\net le retour sur la voie publique dans des conditions normales de\ncirculation ;\n-\nla fin de la participation jusqu’à la dispersion totale de la\nconcentration et au retour sur la voie publique dans des conditions\nnormales de circulation dans le respect des dispositions du Code de\nla Route.",
+              "text": "•\naux dommages survenus au cours d’épreuves, courses ou\ncompétitions ou leurs essais soumises ou non, par la réglementation\nen vigueur, à l’autorisation des Pouvoirs Publics, lorsque l’Assuré* y\nparticipe en qualité de concurrent, d’organisateur ou de préposé de\nl’un d’eux. Cette exclusion s’applique également pendant la période\ncomprise entre :\n-\nl’enregistrement du participant et le départ ;",
+              "num_page": 13,
+              "confidence": 1.0,
+              "status": "ok"
+            },
+            {
+              "text": "-\nla fin de la participation à la manifestation, quelle qu’en soit la cause\net le retour sur la voie publique dans des conditions normales de\ncirculation ;",
+              "num_page": 13,
+              "confidence": 1.0,
+              "status": "ok"
+            },
+            {
+              "text": "-\nla fin de la participation jusqu’à la dispersion totale de la\nconcentration et au retour sur la voie publique dans des conditions\nnormales de circulation dans le respect des dispositions du Code de\nla Route.",
               "num_page": 13,
               "confidence": 1.0,
               "status": "ok"
@@ -3655,13 +3763,31 @@
                   "status": "ok"
                 },
                 {
-                  "text": "•\nen cas de Dommages subis par le véhicule assuré* :\n-\nfaire connaître à la Compagnie l’endroit où ces dommages peuvent être\nconstatés, les réparations dont le montant global excède 650 euros hors\nTVA ne pouvant être entreprises qu’après vérification par la Compagnie\n(cette vérification devant être effectuée dans un délai maximum de dix\njours à compter de celui où la Compagnie a eu connaissance du sinistre*),",
+                  "text": "•\nen cas de Dommages subis par le véhicule assuré* :",
                   "num_page": 17,
                   "confidence": 1.0,
                   "status": "ok"
                 },
                 {
-                  "text": "-\nadresser à la Compagnie une attestation sur l’honneur de non alcoolémie et\nde non emprise de stupéfiants, drogues, tranquillisants ou médicaments\nnon prescrits, signée du conducteur,\n-\nadresser à  la  Compagnie  la  justification  des  dépenses\nengagées, selon facture acquittée,\n-\nles faire constater à l’égard du transporteur ou des tiers*, par tous\nmoyens légaux, lorsqu’ils sont survenus en cours de transport maritime,\nfluvial ou aérien,\n-\ndéposer plainte auprès des autorités de police en cas de dégradations\nvolontaires (actes de vandalisme) et en adresser l’original à la Compagnie ;",
+                  "text": "-\nfaire connaître à la Compagnie l’endroit où ces dommages peuvent être\nconstatés, les réparations dont le montant global excède 650 euros hors\nTVA ne pouvant être entreprises qu’après vérification par la Compagnie\n(cette vérification devant être effectuée dans un délai maximum de dix\njours à compter de celui où la Compagnie a eu connaissance du sinistre*),",
+                  "num_page": 17,
+                  "confidence": 1.0,
+                  "status": "ok"
+                },
+                {
+                  "text": "-\nadresser à la Compagnie une attestation sur l’honneur de non alcoolémie et\nde non emprise de stupéfiants, drogues, tranquillisants ou médicaments\nnon prescrits, signée du conducteur,\n-\nadresser à  la  Compagnie  la  justification  des  dépenses\nengagées, selon facture acquittée,",
+                  "num_page": 18,
+                  "confidence": 1.0,
+                  "status": "ok"
+                },
+                {
+                  "text": "-\nles faire constater à l’égard du transporteur ou des tiers*, par tous\nmoyens légaux, lorsqu’ils sont survenus en cours de transport maritime,\nfluvial ou aérien,",
+                  "num_page": 18,
+                  "confidence": 1.0,
+                  "status": "ok"
+                },
+                {
+                  "text": "-\ndéposer plainte auprès des autorités de police en cas de dégradations\nvolontaires (actes de vandalisme) et en adresser l’original à la Compagnie ;",
                   "num_page": 18,
                   "confidence": 1.0,
                   "status": "ok"
@@ -3695,13 +3821,37 @@
               "status": "ok"
             },
             {
-              "text": "-\naviser immédiatement les autorités locales de police et faire opposition à la\npréfecture qui a délivré le récépissé de déclaration de mise en circulation du\nvéhicule, déposer une plainte dans tous les cas et, en cas de récupération, en\naviser la Compagnie dans les huit jours,\n-\nadresser à la Compagnie les pièces suivantes passé un délai de 30 jours à\ndater du sinistre* : original du dépôt de plainte, certificat d’immatriculation\n(carte grise) originale (ou attestation de vol ou de perte), clés, facture d’achat\net justificatif de finance- ment, certificat de non gage, certificat de cession,\nétat descriptif du véhicule, certificat de marquage des glaces ou du véhicule\net justificatif de la protection antivol, le contrôle technique et les factures\nd’entretien,\n-\nadresser à la Compagnie la justification des dépenses engagées,\nselon facture acquittée.",
+              "text": "-\naviser immédiatement les autorités locales de police et faire opposition à la\npréfecture qui a délivré le récépissé de déclaration de mise en circulation du\nvéhicule, déposer une plainte dans tous les cas et, en cas de récupération, en\naviser la Compagnie dans les huit jours,",
+              "num_page": 18,
+              "confidence": 1.0,
+              "status": "ok"
+            },
+            {
+              "text": "-\nadresser à la Compagnie les pièces suivantes passé un délai de 30 jours à\ndater du sinistre* : original du dépôt de plainte, certificat d’immatriculation\n(carte grise) originale (ou attestation de vol ou de perte), clés, facture d’achat\net justificatif de finance- ment, certificat de non gage, certificat de cession,\nétat descriptif du véhicule, certificat de marquage des glaces ou du véhicule\net justificatif de la protection antivol, le contrôle technique et les factures\nd’entretien,",
+              "num_page": 18,
+              "confidence": 1.0,
+              "status": "ok"
+            },
+            {
+              "text": "-\nadresser à la Compagnie la justification des dépenses engagées,\nselon facture acquittée.",
               "num_page": 18,
               "confidence": 1.0,
               "status": "ok"
             },
             {
               "text": "Faute par l’Assuré* de remplir tout ou partie des obligations\nprévues au paragraphe ci-dessus (sauf cas fortuit ou de force\nmajeure), la Compagnie sera fondée à réclamer une indemnité\nproportionnée au préjudice que cette inexécution lui aura causé.",
+              "num_page": 18,
+              "confidence": 1.0,
+              "status": "ok"
+            },
+            {
+              "text": "En cas de fausses déclarations faites sciemment par l’Assuré* sur\nla date, la nature, les causes, les circonstances ou les\nconséquences d’un sinistre*, l’Assuré* sera déchu de son droit à\nla garantie pour ce sinistre*.",
+              "num_page": 18,
+              "confidence": 1.0,
+              "status": "ok"
+            },
+            {
+              "text": "L’Assuré* qui emploie ou produit intentionnellement des\ndocuments inexacts ou frauduleux sera déchu de tout droit à\ngarantie pour le sinistre* dont il s’agit.",
               "num_page": 18,
               "confidence": 1.0,
               "status": "ok"
@@ -3751,14 +3901,50 @@
                   "status": "ok"
                 },
                 {
-                  "text": "En cas de fausses déclarations faites sciemment par l’Assuré* sur\nla date, la nature, les causes, les circonstances ou les\nconséquences d’un sinistre*, l’Assuré* sera déchu de son droit à\nla garantie pour ce sinistre*.",
+                  "text": "4. la nullité du contrat, prévue par l’article L113-8 du Code des assurances\ndans le cas de déclaration intentionnellement inexactes ou incomplètes du\nrisque ;",
                   "num_page": 18,
                   "confidence": 1.0,
                   "status": "ok"
                 },
                 {
-                  "text": "L’Assuré* qui emploie ou produit intentionnellement des\ndocuments inexacts ou frauduleux sera déchu de tout droit à\ngarantie pour le sinistre* dont il s’agit.",
+                  "text": "5. les exclusions de garantie prévues à l’article R211-11 du Code des assurances\n(article 3 ci-avant) ainsi que les exclusions prévues à l’article R211-10 dudit\nCode.",
                   "num_page": 18,
+                  "confidence": 1.0,
+                  "status": "ok"
+                },
+                {
+                  "text": "Dans les cas précités, la Compagnie conservera la faculté d’exercer, contre l’Assuré*\nresponsable, une action de remboursement de toutes les sommes qu’elle aura ainsi\npayées ou mises en réserve à sa place conformément à l’article R211-13 du Code des\nassurances.",
+                  "num_page": 18,
+                  "confidence": 1.0,
+                  "status": "ok"
+                },
+                {
+                  "text": "En cas d’insuffisance du montant de la garantie, la part de l’indemnité restant à la\ncharge de l’Assuré* pourra être réglée dans les conditions prévues par les articles\nR421-4, R421-5, R421-6, R421-11 et R421-12 du Code des assurances, l’Assuré*\ndemeurant exposé à toutes actions récursoires, tendant au remboursement des\nsommes ainsi payées.",
+                  "num_page": 18,
+                  "confidence": 1.0,
+                  "status": "ok"
+                },
+                {
+                  "text": "Si l’indemnité allouée à une victime ou à ses ayants droit consiste en une rente,\net si une acquisition de titre est ordonnée pour sûreté de son paiement, la\nCompagnie emploie, à la constitution de cette garantie, la partie disponible de la\nsomme assurée. Si cette valeur est inférieure à la somme disponible, la rente est\nintégralement à la charge de la Compagnie.",
+                  "num_page": 18,
+                  "confidence": 1.0,
+                  "status": "ok"
+                },
+                {
+                  "text": "Si aucune garantie spéciale n’est ordonnée par une décision judiciaire, la valeur\nde la rente en capital sera calculée d’après les règles applicables pour le calcul de\nla provision mathématique de cette rente.",
+                  "num_page": 18,
+                  "confidence": 1.0,
+                  "status": "ok"
+                },
+                {
+                  "text": "Offre d’indemnités",
+                  "num_page": 19,
+                  "confidence": 1.0,
+                  "status": "ok"
+                },
+                {
+                  "text": "Conformément aux dispositions de l’article 23 de la loi du 5 juillet 1985, l’Assureur,\nlorsqu’il invoque une exception de garantie légale ou contractuelle, est tenu de\nsatisfaire aux prescriptions des articles 12 à 20 de cette même loi pour le compte\nde qui il appartiendra.",
+                  "num_page": 19,
                   "confidence": 1.0,
                   "status": "ok"
                 }
@@ -3827,54 +4013,6 @@
                   "num_page": 18,
                   "confidence": 1.0,
                   "status": "ok"
-                },
-                {
-                  "text": "4. la nullité du contrat, prévue par l’article L113-8 du Code des assurances\ndans le cas de déclaration intentionnellement inexactes ou incomplètes du\nrisque ;",
-                  "num_page": 18,
-                  "confidence": 1.0,
-                  "status": "ok"
-                },
-                {
-                  "text": "5. les exclusions de garantie prévues à l’article R211-11 du Code des assurances\n(article 3 ci-avant) ainsi que les exclusions prévues à l’article R211-10 dudit\nCode.",
-                  "num_page": 18,
-                  "confidence": 1.0,
-                  "status": "ok"
-                },
-                {
-                  "text": "Dans les cas précités, la Compagnie conservera la faculté d’exercer, contre l’Assuré*\nresponsable, une action de remboursement de toutes les sommes qu’elle aura ainsi\npayées ou mises en réserve à sa place conformément à l’article R211-13 du Code des\nassurances.",
-                  "num_page": 18,
-                  "confidence": 1.0,
-                  "status": "ok"
-                },
-                {
-                  "text": "En cas d’insuffisance du montant de la garantie, la part de l’indemnité restant à la\ncharge de l’Assuré* pourra être réglée dans les conditions prévues par les articles\nR421-4, R421-5, R421-6, R421-11 et R421-12 du Code des assurances, l’Assuré*\ndemeurant exposé à toutes actions récursoires, tendant au remboursement des\nsommes ainsi payées.",
-                  "num_page": 18,
-                  "confidence": 1.0,
-                  "status": "ok"
-                },
-                {
-                  "text": "Si l’indemnité allouée à une victime ou à ses ayants droit consiste en une rente,\net si une acquisition de titre est ordonnée pour sûreté de son paiement, la\nCompagnie emploie, à la constitution de cette garantie, la partie disponible de la\nsomme assurée. Si cette valeur est inférieure à la somme disponible, la rente est\nintégralement à la charge de la Compagnie.",
-                  "num_page": 18,
-                  "confidence": 1.0,
-                  "status": "ok"
-                },
-                {
-                  "text": "Si aucune garantie spéciale n’est ordonnée par une décision judiciaire, la valeur\nde la rente en capital sera calculée d’après les règles applicables pour le calcul de\nla provision mathématique de cette rente.",
-                  "num_page": 18,
-                  "confidence": 1.0,
-                  "status": "ok"
-                },
-                {
-                  "text": "Offre d’indemnités",
-                  "num_page": 19,
-                  "confidence": 1.0,
-                  "status": "ok"
-                },
-                {
-                  "text": "Conformément aux dispositions de l’article 23 de la loi du 5 juillet 1985, l’Assureur,\nlorsqu’il invoque une exception de garantie légale ou contractuelle, est tenu de\nsatisfaire aux prescriptions des articles 12 à 20 de cette même loi pour le compte\nde qui il appartiendra.",
-                  "num_page": 19,
-                  "confidence": 1.0,
-                  "status": "ok"
                 }
               ],
               "tables": []
@@ -3940,18 +4078,32 @@
                       "80 %"
                     ],
                     [
-                      "2. OBJETS DIVERS • Effets vestimentaires",
+                      "2. OBJETS DIVERS",
+                      "",
+                      "",
+                      "",
+                      ""
+                    ],
+                    [
+                      "• ff i i",
                       "15 % (***)",
                       "25 % (***)",
                       "30 %",
                       "80 %"
                     ],
                     [
+                      "E ets vestmentares",
+                      "10 % (***)",
+                      "20 % (***)",
+                      "25 %",
+                      "80 %"
+                    ],
+                    [
                       "• Articles de sport, de pêche, de chasse",
-                      "10 % (***) 5 % (***)",
-                      "20 % (***) 10 % (***)",
-                      "25 % 15 %",
-                      "80 % 80 %"
+                      "5 % (***)",
+                      "10 % (***)",
+                      "15 %",
+                      "80 %"
                     ],
                     [
                       "• Appareils photos et leurs accessoires",
@@ -5570,7 +5722,13 @@
               "num_page": 28,
               "block": [
                 {
-                  "text": "•\nSi le fait dommageable s’est produit pendant la période de validité de\nl’ancienne garantie, c’est l’ancien Assureur qui doit traiter les\nréclamations portant sur les dommages qui résultent\nde\nce\nfait\ndommageable. Dans l’hypothèse où le montant de cette garantie\nserait insuffisant, la garantie nouvelle déclenchée par la réclamation\nsera alors amenée à compléter cette insuffisance pour autant que vous\nn’ayez pas eu connaissance du fait dommageable avant la date de\nsouscription de votre nouvelle garantie.\n•\nSi le fait dommageable s’est produit avant la prise d’effet de l’ancienne\ngarantie et est demeuré inconnu de l’Assuré* à la date de souscription\nde la nouvelle garantie, c’est le nouvel Assureur qui doit traiter les\nréclamations portant sur les dom- mages qui résultent de ce fait\ndommageable.",
+                  "text": "•\nSi le fait dommageable s’est produit pendant la période de validité de\nl’ancienne garantie, c’est l’ancien Assureur qui doit traiter les\nréclamations portant sur les dommages qui résultent\nde\nce\nfait\ndommageable. Dans l’hypothèse où le montant de cette garantie\nserait insuffisant, la garantie nouvelle déclenchée par la réclamation\nsera alors amenée à compléter cette insuffisance pour autant que vous\nn’ayez pas eu connaissance du fait dommageable avant la date de\nsouscription de votre nouvelle garantie.",
+                  "num_page": 28,
+                  "confidence": 1.0,
+                  "status": "ok"
+                },
+                {
+                  "text": "•\nSi le fait dommageable s’est produit avant la prise d’effet de l’ancienne\ngarantie et est demeuré inconnu de l’Assuré* à la date de souscription\nde la nouvelle garantie, c’est le nouvel Assureur qui doit traiter les\nréclamations portant sur les dom- mages qui résultent de ce fait\ndommageable.",
                   "num_page": 28,
                   "confidence": 1.0,
                   "status": "ok"
@@ -5583,7 +5741,13 @@
               "num_page": 28,
               "block": [
                 {
-                  "text": "•\nSi le fait dommageable s’est produit avant la date de souscription de la\nnouvelle garantie, c’est l’ancien Assureur qui doit traiter les réclamations.\nAucune garantie n’est due par votre ancien assureur si la réclamation est\nadressée à l’Assuré ou à votre ancien Assureur après l’expiration du délai\nsubséquent.\n•\nSi le fait dommageable s’est produit pendant la période de validité de la\nnouvelle garantie, c’est bien entendu l’assureur de cette dernière qui doit\ntraiter la réclamation.",
+                  "text": "•\nSi le fait dommageable s’est produit avant la date de souscription de la\nnouvelle garantie, c’est l’ancien Assureur qui doit traiter les réclamations.\nAucune garantie n’est due par votre ancien assureur si la réclamation est\nadressée à l’Assuré ou à votre ancien Assureur après l’expiration du délai\nsubséquent.",
+                  "num_page": 28,
+                  "confidence": 1.0,
+                  "status": "ok"
+                },
+                {
+                  "text": "•\nSi le fait dommageable s’est produit pendant la période de validité de la\nnouvelle garantie, c’est bien entendu l’assureur de cette dernière qui doit\ntraiter la réclamation.",
                   "num_page": 28,
                   "confidence": 1.0,
                   "status": "ok"
@@ -5636,7 +5800,7 @@
     "overall_confidence": 1.0,
     "confidence_basis": "native_text_layer (deterministic, confidence=1.0)",
     "text_coverage_ratio": 1.0,
-    "total_characters": 143309,
+    "total_characters": 143284,
     "structure": {
       "sections": 10,
       "clauses": 30,
@@ -5645,7 +5809,7 @@
     },
     "table_integrity_score": 1.0,
     "reliability": {
-      "ok_blocks": 761,
+      "ok_blocks": 786,
       "low_confidence_blocks": 0,
       "unreadable_blocks": 0
     },

@@ -658,8 +658,8 @@ def _rescue_ocr_line(
         (col_x0, ctx_y0, col_x1, ctx_y1, 1),
     ]
     best: tuple[float, float, str] | None = None
-    for box, scale in attempts:
-        for cand in candidates_from_crop(box, scale):
+    for x0_, y0_, x1_, y1_, scale in attempts:
+        for cand in candidates_from_crop((x0_, y0_, x1_, y1_), scale):
             if cand[0] < OCR_RESCUE_MIN_SCORE:
                 continue
             if best is None or cand[0] > best[0]:

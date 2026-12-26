@@ -11,7 +11,10 @@ from typing import Any
 
 
 def norm_title(text: str) -> str:
-    return re.sub(r"[^a-z0-9]", "", text.lower())
+    import unicodedata
+    decomposed = unicodedata.normalize("NFKD", text.lower())
+    stripped = "".join(c for c in decomposed if not unicodedata.combining(c))
+    return re.sub(r"[^a-z0-9]", "", stripped)
 
 
 def roman_from_section(title: str) -> str | None:

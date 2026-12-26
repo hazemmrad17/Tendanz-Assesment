@@ -5,7 +5,7 @@
 Le pipeline est modulaire, 100 % local (aucune API payante), exécutable via `python main.py`.
 
 1. **Routeur hybride par page (`src/extractor.py`)**
-   - Chaque page est testée via `pymupdf` : au moins 40 caractères natifs ⇒ mode **natif**, sinon rendu image à 220 DPI et OCR local **RapidOCR** (`rapidocr-onnxruntime`).
+   - Chaque page est testée via `pymupdf` : au moins 40 caractères natifs ⇒ mode **natif**, sinon rendu image à 220 DPI et OCR local **RapidOCR** (`rapidocr` 3.10.1, modèle PP-OCRv6, ONNX Runtime).
    - **Texte caché supprimé** : les traces de texte recouvertes par une image opaque ultérieure (texte fantôme sous les visuels, notamment pages 2 et 11 de `CG3auto.pdf`) sont détectées puis masquées avant extraction, sinon les paragraphes réapparaissent à tort au milieu des pages.
    - **Entêtes/pieds répétitifs** : détection par comptage de clés normalisées et séparation dans `boilerplate` ; ils ne polluent plus les sections.
    - **Ordre de lecture** : `PageContent.flow` ordonne blocs et tableaux selon les bandes horizontales, les colonnes gauche/droite et les tableaux pleine largeur servant de séparateurs.
@@ -51,20 +51,21 @@ Le schéma de l'annexe est conservé comme socle (`metadata`, `sections[]`, `cla
 
 | Document | Mode | Pages | Confiance | Base | Couverture | Sections / Clauses / Éléments / Tableaux | Intégrité tableaux | Blocs ok / low / unreadable | Recommandations |
 | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :--- |
-| **`CG2SR.pdf`** | `scanned` | 5 | **0.8931** | OCR | 1.0 | 26 / 24 / 0 / 0 | `null` | 227 / 0 / 0 | 29 jetons collés (risque d'espacement OCR) signalés |
-| **`CG3auto.pdf`** | `native` | 28 | **1.0000** | texte natif | 1.0 | 10 / 30 / 45 / 7 | **1.0** | 761 / 0 / 0 | aucun |
+| **`CG2SR.pdf`** | `scanned` | 5 | **0.9841** | OCR | 1.0 | 26 / 25 / 0 / 0 | `null` | 245 / 0 / 0 | aucun |
+| **`CG3auto.pdf`** | `native` | 28 | **1.0000** | texte natif | 1.0 | 10 / 30 / 45 / 7 | **1.0** | 786 / 0 / 0 | aucun |
 
 ### Résultats de l'évaluation structurale
 - **CG3auto** : rappel sections `1.0`, rattachement Article → Titre `28/28` (`1.0`), compteurs exacts (`10/30/45/7`), pages des tableaux exactes `[4, 11, 11, 14, 15, 19, 21]`.
-- **CG2SR** : rappel sections numérotées `1.0`, PRÉAMBULE présent, mots-clés de titres `1.0`, rappel et précision des clauses `1.0` (`24/24`, aucun manquant).
+- **CG2SR** : rappel sections numérotées `1.0`, PRÉAMBULE présent, mots-clés de titres `1.0`, rappel et précision des clauses `1.0` (`24/24`, aucun manquant). Ces contrôles normalisent désormais les accents (`PRÉAMBULE` ≡ `PREAMBULE`).
 - Synthèse `eval/run_eval.py` : **PASS**.
 
 ---
 
 ## 4. Limites et pistes d'amélioration
 
-- **OCR des pages scannées** : la qualité reste dépendante du scan ; espaces manquants, apostrophes confondues (`P'assuré`, `I'assureur`), en-têtes/pieds parfois fusionnés avec le texte et perte de certains sous-titres (ex. « Ajustement sur la cotisation »). Le score OCR seul (0.89) ne mesure pas la fidélité lexicale : le warning « jetons collés » et l'évaluation CER/WER sur transcription humaine sont donc nécessaires. Pistes : prétraitement binaire/redressement, découpage explicite des colonnes avant OCR, moteur OCR alternatif ou correcteur de mots métier.
+- **OCR des pages scannées** : la qualité reste dépendante du scan ; espaces manquants, apostrophes confondues (`P'assuré`, `I'assureur`), en-têtes/pieds parfois fusionnés avec le texte et perte de certains sous-titres (ex. « Ajustement sur la cotisation »). Le score OCR seul (0.98) ne mesure pas la fidélité lexicale : seule l'évaluation CER/WER sur transcription humaine peut la mesurer, et elle reste à faire. Pistes : prétraitement binaire/redressement, découpage explicite des colonnes avant OCR, moteur OCR alternatif ou correcteur de mots métier.
 - **Tableaux page 11 (sans bordures)** : l'heuristique reconstruit correctement les montants et la majorité des libellés, mais les cellules fusionnées sur plusieurs lignes (plusieurs montants sous un même bloc de libellé) restent approximatives ; certains libellés peuvent être vides sur les lignes suivantes.
 - **Tableau page 14** : la grille native est structurée et validée, mais l'en-tête multi-ligne est réparti différemment selon la stratégie de détection ; un modèle de détection d'en-tête sur plusieurs lignes améliorerait la lisibilité.
 - **Fiche d'information (CG3auto)** : les sous-sections `2.1`, `3.1`… sont actuellement représentées comme une clause `2.1` avec éléments `2.2`, `3.x` ; un niveau dédié ou une règle « section informative sans articles » serait plus fidèle.
 - **CER/WER** : à compléter avec des transcriptions humaines de référence, notamment pour `CG2SR.pdf`.
+- **Reproductibilité** : les versions de dépendances sont épinglées dans `requirements.txt` ; les fichiers `output/` correspondent à une exécution de `python main.py` avec ces versions.
