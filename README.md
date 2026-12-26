@@ -26,6 +26,10 @@ Extraire un ou plusieurs PDF spécifiques (ex. document inédit) :
 python main.py chemin/vers/document.pdf -o output
 ```
 
+## Document inédit en direct
+
+Voir `docs/LIVE_RUNBOOK.md` (commande, durée, contrôles et reprise) et `tools/review_queue.py` (liste des blocs à revoir).
+
 ## Tests & Évaluation
 
 ```bash

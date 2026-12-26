@@ -20,7 +20,7 @@ from src.models import (
 SECTION_KEYWORDS_RE = re.compile(
     r"^(PR[ÉE]AMBULE|PREAMBULE|SOMMAIRE|GLOSSAIRE)\b", re.IGNORECASE
 )
-TITRE_RE = re.compile(r"^Titre\s+[IVXLC]+\s*[-–:]\s*.+", re.IGNORECASE)
+TITRE_RE = re.compile(r"^Titre\s+[IVXLCl1]+\s*[-–:]\s*.+", re.IGNORECASE)
 FICHE_RE = re.compile(r"^Fiche\s+d['’]information\b.+", re.IGNORECASE)
 
 ARTICLE_RE = re.compile(r"^Article\s+\d+\s*[-–:]\s*.+", re.IGNORECASE)
@@ -46,8 +46,21 @@ def _strip_markers(line: str) -> str:
     return MARKER_PREFIX_RE.sub("", line).strip()
 
 
+ROMAN_TITLE_PREFIX_RE = re.compile(r"^(Titre\s+)([IVXLCl1]+)(?=\s*[-–:])", re.IGNORECASE)
+
+
+def _normalize_roman_title(line: str) -> str:
+    """Fix OCR look-alikes in roman numerals of 'Titre' headings (e.g. 'Titre Il' -> 'Titre II')."""
+    match = ROMAN_TITLE_PREFIX_RE.match(line)
+    if not match:
+        return line
+    numeral = match.group(2).replace("l", "I").replace("1", "I")
+    return f"{match.group(1)}{numeral}{line[match.end():]}"
+
+
 def _normalize_heading_text(line: str) -> str:
     """Fix digit look-alikes (e.g. OCR '1O-' instead of '10-') in numbered heading prefixes."""
+    line = _normalize_roman_title(line)
     match = PREFIX_LOOKALIKE_RE.match(line)
     if not match:
         return line
