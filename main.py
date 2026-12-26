@@ -7,19 +7,24 @@ import json
 from pathlib import Path
 
 from src.evaluator import evaluate_document
+from src.vlm_policy import VlmBudget
 from src.vlm_tables import GroqTableExtractor
 from src.extractor import HybridPDFExtractor
 from src.parser import parse_document
 
 
-def process_pdf(pdf_path: Path, output_dir: Path, extractor: HybridPDFExtractor) -> Path:
+def process_pdf(pdf_path: Path, output_dir: Path, extractor: HybridPDFExtractor, budget_summary: dict | None = None) -> Path:
     """Extract, parse, evaluate, and save JSON for a single PDF."""
     pages, mode = extractor.extract(str(pdf_path))
+    budget_summary = extractor.vlm_budget.summary() if extractor.vlm_tables is not None else None
     doc = parse_document(pages, str(pdf_path), mode)
     doc.quality_report = evaluate_document(doc)
     vlm_errors = [err for page in pages for err in page.extraction_errors]
     if vlm_errors:
         doc.quality_report["warnings"] = [*doc.quality_report["warnings"], *vlm_errors]
+    vlm_notes = [f"page {page.num_page}: {note}" for page in pages for note in page.vlm_notes]
+    if vlm_notes or budget_summary is not None:
+        doc.quality_report["vlm"] = {"usage": budget_summary, "notes": vlm_notes}
 
     output_dir.mkdir(parents=True, exist_ok=True)
     out_path = output_dir / f"{pdf_path.stem}.json"
@@ -57,6 +62,12 @@ def main() -> None:
         help="Directory for extracted JSON files (default: output).",
     )
     parser.add_argument(
+        "--vlm-max-calls",
+        type=int,
+        default=8,
+        help="Budget maximal d'appels au modèle de vision par document (défaut : 8).",
+    )
+    parser.add_argument(
         "--vlm-tables",
         action="store_true",
         help="Extraire les tableaux des pages scannées avec un modèle de vision Groq (GROQ_API_KEY requis).",
@@ -70,13 +81,15 @@ def main() -> None:
     )
 
     vlm = None
+    budget = None
     if args.vlm_tables:
         try:
             vlm = GroqTableExtractor()
         except RuntimeError as exc:
             print(f"[ERROR] {exc}")
             raise SystemExit(2)
-    extractor = HybridPDFExtractor(vlm_tables=vlm)
+        budget = VlmBudget(max_calls=args.vlm_max_calls)
+    extractor = HybridPDFExtractor(vlm_tables=vlm, vlm_budget=budget)
     output_dir = Path(args.output_dir)
 
     for pdf_path in pdf_paths:

@@ -88,6 +88,8 @@ class ExtractedDocument:
 
     metadata: DocumentMetadata
     sections: list[Section] = field(default_factory=list)
+    # En-têtes et pieds de page répétés, conservés à part (hors sections) pour ne rien perdre.
+    page_furniture: list[dict[str, Any]] = field(default_factory=list)
     quality_report: dict[str, Any] = field(default_factory=dict)
 
     def to_dict(self) -> dict[str, Any]:

@@ -13,10 +13,10 @@ Pour les pages scannées, activer l'extraction de tableaux par modèle de vision
 
 ```bash
 export GROQ_API_KEY=...          # jamais dans le dépôt
-python main.py nouveau.pdf -o live_out --vlm-tables
+python main.py nouveau.pdf -o live_out --vlm-tables --vlm-max-calls 8
 ```
 
-Les erreurs du modèle apparaissent dans les avertissements, pas dans un échec silencieux.
+Le modèle n'est appelé que pour les pages où l'OCR local est douteux (tableau probable ou mots découpés). Le nombre d'appels, les pages concernées et les remplacements figurent dans `quality_report.vlm`. Les erreurs du modèle apparaissent dans les avertissements, pas dans un échec silencieux.
 
 ## 2. Durée attendue
 

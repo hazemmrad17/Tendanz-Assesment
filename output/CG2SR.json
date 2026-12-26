@@ -4,7 +4,7 @@
     "reference": "AC486550",
     "version_doc": "1.0",
     "lang": "fr",
-    "date_extraction": "2026-12-26T12:17:47+00:00",
+    "date_extraction": "2026-12-26T12:48:21+00:00",
     "source_file": "CG2SR.pdf",
     "total_pages": 5,
     "extraction_mode": "scanned"
@@ -263,7 +263,7 @@
           "status": "ok"
         },
         {
-          "text": "Elle est toujours fixée au plus tôt le 1ºr jour du mois suivant la date de réception du dossier complet.",
+          "text": "Elle est toujours fixée au plus tôt le 1er jour du mois suivant la date de réception du dossier complet.",
           "num_page": 1,
           "confidence": 0.984,
           "status": "ok"
@@ -1893,6 +1893,7 @@
       ]
     }
   ],
+  "page_furniture": [],
   "quality_report": {
     "overall_confidence": 0.9841,
     "confidence_basis": "ocr",

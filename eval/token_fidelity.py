@@ -55,6 +55,9 @@ def hypothesis_tokens_by_page(doc: dict[str, Any]) -> dict[int, Counter]:
                 cells = list(table.get("headers", [])) + [c for row in table.get("rows", []) for c in row]
                 for cell in cells:
                     by_page.setdefault(page, Counter()).update(normalize_tokens(str(cell)))
+    for item in doc.get("page_furniture", []):
+        page = item.get("num_page", 0)
+        by_page.setdefault(page, Counter()).update(normalize_tokens(item.get("text", "")))
     return by_page
 
 
@@ -62,7 +65,7 @@ def reference_tokens_by_page(pdf_path: Path) -> dict[int, Counter]:
     out: dict[int, Counter] = {}
     with pymupdf.open(pdf_path) as pdf:
         for index, page in enumerate(pdf, start=1):
-            text = _RUNNING_FOOTER_RE.sub(" ", page.get_text("text"))
+            text = page.get_text("text")
             out[index] = Counter(normalize_tokens(text))
     return out
 

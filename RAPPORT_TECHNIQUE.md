@@ -86,3 +86,44 @@ Moyenne CER : **0.0034**. L'écart du PRÉAMBULE vient d'espaces insérés à l'
 - **Limite de la référence** : la couche texte n'existe pas sur `CG2SR.pdf` (scanné) ; la fidélité lexicale n'y est donc pas mesurée, seulement la fidélité CER/WER sur deux sections.
 - **Avertissement « mots découpés par l'OCR »** : `src/split_detect.py` repère les paires de fragments courts consécutifs dont la concaténation n'est pas un mot du lexique (ex. « af fér », « Pi ll », « im ma »). Seuil : au moins 10 paires et au moins 0.2 % des mots. Calibrage : 0 paire sur les textes de référence propres, 4 paires (un faux positif) sur le texte natif de `CG3auto`, 26 paires sur `CG2SR`. L'avertissement se déclenche sur `CG2SR` uniquement.
 - **Tableaux des pages scannées** : option `--vlm-tables` (`src/vlm_tables.py`) qui envoie l'image de chaque page à un modèle de vision Groq et attend un JSON strict. Chaque tableau est validé (en-têtes, largeur des lignes) ; une réponse invalide ou un échec d'appel est consigné dans les avertissements. Sans `GROQ_API_KEY`, l'option échoue avec un message clair. **Cette voie est implémentée et testée avec un client factice, mais pas encore sur l'API réelle.** Le modèle par défaut est configurable (`GROQ_VLM_MODEL`) et doit être vérifié dans la documentation Groq avant utilisation.
+
+## 6. Lot 2 : en-têtes/pieds séparés, mots découpés, politique de coût du modèle de vision
+
+### Sortie JSON
+- **`page_furniture`** : en-têtes et pieds de page répétés, conservés à part (texte, page, rôle). Ils ne sont plus perdus. Sur `CG3auto.pdf`, la fidélité lexicale globale reste F1 = 0.9986 en les comptant des deux côtés.
+- **Fiche d'information** : les sous-sections `2.1` à `3.4` sont des clauses distinctes (test de non-régression).
+
+### Mots découpés par l'OCR : pourquoi pas de correction locale
+Une correction par lexique a été testée et rejetée. Sur les 26 paires suspectes de `CG2SR`, aucune concaténation n'est un mot du lexique (`afférente`, `cumulatives`, `Pillet` ne figurent pas). Une règle plus large fusionne à tort des mots corrects : `par les` deviendrait `parles`. Le lexique ne peut donc pas valider les jointures. La correction retenue est la relecture par le modèle de vision, décrite ci-dessous, avec garde-fous.
+
+Une règle étroite et sûre est en revanche appliquée : `1ºr` devient `1er` (seul ordinal mal lu constaté).
+
+### Politique de coût : le modèle n'est appelé que si l'OCR local est douteux
+- Déclencheurs locaux, sans appel réseau :
+  - **tableau probable** : au moins 3 lignes à au moins 2 montants, *ou* au moins 3 lignes visuelles où le texte est réparti en au moins 3 colonnes qui se répètent ;
+  - **texte suspect** : au moins 3 paires de mots découpés.
+- Un seul appel par page couvre les deux besoins (tableaux et texte relu).
+- Budget par document (`--vlm-max-calls`, défaut 8) ; un résultat identique n'est jamais renvoyé deux fois (cache par empreinte d'image).
+- Coût observé en simulation (sans appel réel) : `CG2SR` déclenche 3 pages sur 5 (1, 2, 5), toutes pour mots découpés ; les 6 pages à tableaux de `CG3auto` déclenchent 6 appels sur 6.
+- Le détecteur géométrique a été réglé sur deux cas : une ligne de signature « Fait à … , le … » sur `CG2SR` est un faux positif, mais il ne coûte rien ici car la page est déjà déclenchée pour mots découpés. Le seuil à 3 colonnes est gardé : manquer un tableau coûte davantage qu'un appel de trop.
+
+### Garde-fous sur la relecture par le modèle
+- Le texte relu n'est accepté que s'il ressemble à l'OCR (similarité globale ≥ 85) : un modèle qui réécrit le document est rejeté.
+- Un paragraphe OCR n'est remplacé que par un paragraphe proche (≥ 70) qui contient moins de mots découpés.
+- Un bloc OCR n'est supprimé que si ≥ 80 % de ses mots figurent dans un tableau relu : aucun texte n'est perdu en double.
+- Chaque décision est consignée dans `quality_report.vlm`.
+
+**État : implémenté et testé avec un client factice (31 tests). Non mesuré sur l'API réelle : la mesure exige la clé Groq.**
+
+### Fidélité textuelle (CER/WER) sur quatre sections de CG2SR
+| Section | Référence (car.) | CER | WER |
+| :--- | :---: | :---: | :---: |
+| PRÉAMBULE | 1 319 | 0.0068 | 0.0529 |
+| 1 - OBJET DU CONTRAT | 617 | 0.0000 | 0.0000 |
+| 2 - CONDITIONS DE SOUSCRIPTION | ≈ 370 | 0.0085 | 0.0676 |
+| 4 - PRISE D'EFFET ET DUREE DU CONTRAT | ≈ 480 | 0.0034 | 0.0404 |
+
+Moyenne CER : **0.0047**. Les erreurs restantes sont de deux types : les mots découpés (`cumul at iv es` pour `cumulatives`), que la relecture par modèle doit corriger, et une ponctuation finale perdue (« ». »). Les références ont été établies par un seul lecteur : aucun accord inter-annotateurs n'est mesuré.
+
+### Table des tableaux sur pages scannées (à mesurer)
+`tools/vlm_table_eval.py` rend les six pages à tableaux de `CG3auto` en PDF image seule, lance l'extraction scannée, et compare les cellules aux tableaux natifs. `--dry-run` compte les appels prévus sans appel réseau. Le mode réel exige `GROQ_API_KEY`.

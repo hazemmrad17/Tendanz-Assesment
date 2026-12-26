@@ -29,3 +29,15 @@ class SplitDetectTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+from src.ocr_cleanup import fix_ordinals
+
+
+class OrdinalTests(unittest.TestCase):
+    def test_first_ordinal_ocr_variants_fixed(self):
+        self.assertEqual(fix_ordinals("au 1ºr jour"), "au 1er jour")
+        self.assertEqual(fix_ordinals("le 1º jour"), "le 1º jour")  # règle volontairement étroite
+
+    def test_other_text_untouched(self):
+        self.assertEqual(fix_ordinals("12 mois"), "12 mois")

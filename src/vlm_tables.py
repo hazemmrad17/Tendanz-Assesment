@@ -21,14 +21,16 @@ DEFAULT_MODEL = "meta-llama/llama-4-scout-17b-16e-instruct"
 EXTRACTION_METHOD = "vlm_groq"
 
 PROMPT = """Tu lis une page de Conditions Générales d'assurance (français).
-Extrais UNIQUEMENT les tableaux présents sur cette page image.
 Réponds avec un JSON strict, sans texte autour, sans balises de code, de la forme :
-{"tables": [{"caption": "titre du tableau ou null", "headers": ["..."], "rows": [["...", "..."]]}]}
+{"tables": [{"caption": "titre ou null", "headers": ["..."], "rows": [["...", "..."]]}],
+ "text": "tout le texte de la page, hors tableaux, paragraphes séparés par une ligne vide"}
 Règles :
-- Recopie les valeurs exactement telles qu'elles apparaissent (montants, pourcentages, unités), sans rien résumer ni compléter.
-- Chaque ligne doit avoir exactement autant de cellules que d'en-têtes ; une cellule vide est une chaîne vide "".
-- Si une cellule couvre plusieurs lignes, réunis son texte dans une seule cellule.
-- S'il n'y a aucun tableau sur la page, réponds {"tables": []}."""
+- Recopie les valeurs et le texte EXACTEMENT tels qu'ils apparaissent (accents, apostrophes, montants). N'invente, ne résume, ne corrige rien.
+- Dans "text", sépare les mots correctement : ne colle pas deux mots et ne coupe pas un mot en deux.
+- Dans "text", n'inclus pas le contenu des tableaux (il est dans "tables").
+- Chaque ligne d'un tableau a exactement autant de cellules que d'en-têtes ; une cellule vide est "".
+- Sans tableau, "tables" est une liste vide. Sans texte lisible, "text" est "".
+"""
 
 _FENCE_RE = re.compile(r"^```(?:json)?\s*|\s*```$", re.MULTILINE)
 
@@ -37,6 +39,8 @@ _FENCE_RE = re.compile(r"^```(?:json)?\s*|\s*```$", re.MULTILINE)
 class VlmResult:
     tables: list[TableBlock] = field(default_factory=list)
     errors: list[str] = field(default_factory=list)
+    # Paragraphes de texte relus par le modèle (hors tableaux), vides si non demandé ou échec.
+    paragraphs: list[str] = field(default_factory=list)
 
 
 def _parse_json(raw: str) -> dict[str, Any]:
@@ -85,6 +89,9 @@ def tables_from_model_output(raw: str, num_page: int) -> VlmResult:
     if not isinstance(tables, list):
         result.errors.append(f"page {num_page}: 'tables' is not a list")
         return result
+    text = payload.get("text", "")
+    if isinstance(text, str):
+        result.paragraphs = [para.strip() for para in re.split(r"\n\s*\n", text) if para.strip()]
     for index, raw_table in enumerate(tables):
         try:
             result.tables.append(_validate_table(raw_table, num_page))

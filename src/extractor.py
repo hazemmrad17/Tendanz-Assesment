@@ -12,7 +12,9 @@ from PIL import Image
 from rapidocr import RapidOCR
 
 from src.models import BlockStatus, TableBlock, TextBlock
-from src.ocr_cleanup import repair_ocr_spacing
+from src.ocr_cleanup import fix_ordinals, repair_ocr_spacing
+from src.vlm_apply import apply_vlm_to_page
+from src.vlm_policy import VlmBudget, page_has_split_words, page_looks_like_table, tabular_row_count
 
 
 MIN_NATIVE_CHARS_PER_PAGE = 40
@@ -39,6 +41,8 @@ class PageContent:
     # TextBlock and TableBlock instances in reading order.
     flow: list[TextBlock | TableBlock] = field(default_factory=list)
     extraction_errors: list[str] = field(default_factory=list)
+    vlm_notes: list[str] = field(default_factory=list)
+    tabular_rows: int = 0
 
 
 @dataclass
@@ -680,8 +684,9 @@ def _rescue_ocr_line(
 class HybridPDFExtractor:
     """Extracts text blocks and tables from both native and scanned PDFs."""
 
-    def __init__(self, ocr_dpi: int = 220, vlm_tables: Any = None) -> None:
+    def __init__(self, ocr_dpi: int = 220, vlm_tables: Any = None, vlm_budget: Any = None) -> None:
         self.vlm_tables = vlm_tables
+        self.vlm_budget = vlm_budget if vlm_budget is not None else VlmBudget()
         self.ocr_dpi = ocr_dpi
         self._ocr: RapidOCR | None = None
 
@@ -833,7 +838,7 @@ class HybridPDFExtractor:
 
         ocr_items: list[tuple[float, float, float, float, tuple[str, float]]] = []
         for line in raw_lines:
-            cleaned = repair_ocr_spacing(" ".join(line["text"].split()))
+            cleaned = fix_ordinals(repair_ocr_spacing(" ".join(line["text"].split())))
             if not cleaned:
                 continue
             ocr_items.append(
@@ -926,9 +931,15 @@ class HybridPDFExtractor:
             flow=list(blocks),
         )
         if self.vlm_tables is not None:
-            png = page.get_pixmap(dpi=200).tobytes("png")
-            vlm_result = self.vlm_tables.extract_page(png, num_page)
-            page_content.tables = list(vlm_result.tables)
-            page_content.flow.extend(vlm_result.tables)
-            page_content.extraction_errors.extend(vlm_result.errors)
+            # Modèle de vision seulement si l'OCR local est douteux (coût maîtrisé).
+            paragraphs = [b.text for b in blocks]
+            page_width = max((l["x1"] for l in raw_lines), default=0.0)
+            page_content.tabular_rows = tabular_row_count(raw_lines, page_width)
+            need_tables = page_looks_like_table(paragraphs) or page_content.tabular_rows >= 3
+            need_text = page_has_split_words(paragraphs)
+            if need_tables or need_text:
+                png = page.get_pixmap(dpi=200).tobytes("png")
+                apply_vlm_to_page(
+                    page_content, png, self.vlm_tables, self.vlm_budget, need_tables, need_text
+                )
         return page_content

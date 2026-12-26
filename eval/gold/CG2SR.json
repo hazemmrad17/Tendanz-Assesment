@@ -78,6 +78,14 @@
     {
       "section_title": "1 - OBJET DU CONTRAT",
       "reference_file": "gold/text/CG2SR_objet.txt"
+    },
+    {
+      "section_title": "2 - CONDITIONS DE SOUSCRIPTION",
+      "reference_file": "gold/text/CG2SR_conditions.txt"
+    },
+    {
+      "section_title": "4 - PRISE D'EFFET ET DUREE DU CONTRAT",
+      "reference_file": "gold/text/CG2SR_prise_effet.txt"
     }
   ]
 }

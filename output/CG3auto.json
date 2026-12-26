@@ -4,7 +4,7 @@
     "reference": "EQLOV3800M",
     "version_doc": "1.0",
     "lang": "fr",
-    "date_extraction": "2026-12-26T12:15:35+00:00",
+    "date_extraction": "2026-12-26T12:22:24+00:00",
     "source_file": "CG3auto.pdf",
     "total_pages": 28,
     "extraction_mode": "native"
@@ -5798,6 +5798,148 @@
           "elements": []
         }
       ]
+    }
+  ],
+  "page_furniture": [
+    {
+      "text": "Page 4 sur 31\nRéférence : EQLOV3800M – Janvier 2023",
+      "num_page": 1,
+      "role": "header_or_footer"
+    },
+    {
+      "text": "Page 5 sur 31\nRéférence : EQLOV3800M – Janvier 2023",
+      "num_page": 2,
+      "role": "header_or_footer"
+    },
+    {
+      "text": "Page 6 sur 31\nRéférence : EQLOV3800M – Janvier 2023",
+      "num_page": 3,
+      "role": "header_or_footer"
+    },
+    {
+      "text": "Page 7 sur 31\nRéférence : EQLOV3800M – Janvier 2023",
+      "num_page": 4,
+      "role": "header_or_footer"
+    },
+    {
+      "text": "Page 8 sur 31\nRéférence : EQLOV3800M – Janvier 2023",
+      "num_page": 5,
+      "role": "header_or_footer"
+    },
+    {
+      "text": "Page 9 sur 31\nRéférence : EQLOV3800M – Janvier 2023",
+      "num_page": 6,
+      "role": "header_or_footer"
+    },
+    {
+      "text": "Page 10 sur 31\nRéférence : EQLOV3800M – Janvier 2023",
+      "num_page": 7,
+      "role": "header_or_footer"
+    },
+    {
+      "text": "Page 11 sur 31\nRéférence : EQLOV3800M – Janvier 2023",
+      "num_page": 8,
+      "role": "header_or_footer"
+    },
+    {
+      "text": "Page 12 sur 31\nRéférence : EQLOV3800M – Janvier 2023",
+      "num_page": 9,
+      "role": "header_or_footer"
+    },
+    {
+      "text": "Page 13 sur 31\nRéférence : EQLOV3800M – Janvier 2023",
+      "num_page": 10,
+      "role": "header_or_footer"
+    },
+    {
+      "text": "Page 14 sur 31\nRéférence : EQLOV3800M – Janvier 2023",
+      "num_page": 11,
+      "role": "header_or_footer"
+    },
+    {
+      "text": "Page 15 sur 31\nRéférence : EQLOV3800M – Janvier 2023",
+      "num_page": 12,
+      "role": "header_or_footer"
+    },
+    {
+      "text": "Page 16 sur 31\nRéférence : EQLOV3800M – Janvier 2023",
+      "num_page": 13,
+      "role": "header_or_footer"
+    },
+    {
+      "text": "Page 17 sur 31\nRéférence : EQLOV3800M – Janvier 2023",
+      "num_page": 14,
+      "role": "header_or_footer"
+    },
+    {
+      "text": "Page 18 sur 31\nRéférence : EQLOV3800M – Janvier 2023",
+      "num_page": 15,
+      "role": "header_or_footer"
+    },
+    {
+      "text": "Page 19 sur 31\nRéférence : EQLOV3800M – Janvier 2023",
+      "num_page": 16,
+      "role": "header_or_footer"
+    },
+    {
+      "text": "Page 20 sur 31\nRéférence : EQLOV3800M – Janvier 2023",
+      "num_page": 17,
+      "role": "header_or_footer"
+    },
+    {
+      "text": "Page 21 sur 31\nRéférence : EQLOV3800M – Janvier 2023",
+      "num_page": 18,
+      "role": "header_or_footer"
+    },
+    {
+      "text": "Page 22 sur 31\nRéférence : EQLOV3800M – Janvier 2023",
+      "num_page": 19,
+      "role": "header_or_footer"
+    },
+    {
+      "text": "Page 23 sur 31\nRéférence : EQLOV3800M – Janvier 2023",
+      "num_page": 20,
+      "role": "header_or_footer"
+    },
+    {
+      "text": "Page 24 sur 31\nRéférence : EQLOV3800M – Janvier 2023",
+      "num_page": 21,
+      "role": "header_or_footer"
+    },
+    {
+      "text": "Page 25 sur 31\nRéférence : EQLOV3800M – Janvier 2023",
+      "num_page": 22,
+      "role": "header_or_footer"
+    },
+    {
+      "text": "Page 26 sur 31\nRéférence : EQLOV3800M – Janvier 2023",
+      "num_page": 23,
+      "role": "header_or_footer"
+    },
+    {
+      "text": "Page 27 sur 31\nRéférence : EQLOV3800M – Janvier 2023",
+      "num_page": 24,
+      "role": "header_or_footer"
+    },
+    {
+      "text": "Page 28 sur 31\nRéférence : EQLOV3800M – Janvier 2023",
+      "num_page": 25,
+      "role": "header_or_footer"
+    },
+    {
+      "text": "Page 29 sur 31\nRéférence : EQLOV3800M – Janvier 2023",
+      "num_page": 26,
+      "role": "header_or_footer"
+    },
+    {
+      "text": "Page 30 sur 31\nRéférence : EQLOV3800M – Janvier 2023",
+      "num_page": 27,
+      "role": "header_or_footer"
+    },
+    {
+      "text": "Page 31 sur 31\nRéférence : EQLOV3800M – Janvier 2023",
+      "num_page": 28,
+      "role": "header_or_footer"
     }
   ],
   "quality_report": {

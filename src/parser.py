@@ -642,4 +642,9 @@ def parse_document(
 
     _normalize_document_titles(sections, _build_title_vocab(pages))
     _postprocess_hierarchy(sections, toc_article_parent)
-    return ExtractedDocument(metadata=metadata, sections=sections)
+    page_furniture = [
+        {"text": blk.text, "num_page": blk.num_page, "role": "header_or_footer"}
+        for page in pages
+        for blk in page.boilerplate
+    ]
+    return ExtractedDocument(metadata=metadata, sections=sections, page_furniture=page_furniture)

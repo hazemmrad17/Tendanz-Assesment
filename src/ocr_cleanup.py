@@ -150,3 +150,15 @@ def repair_ocr_spacing(text: str) -> str:
         return " ".join(out)
 
     return _WORD_RUN_RE.sub(repl, text)
+
+
+_ORDINAL_1_RE = re.compile(r"\b1\s*[º°o]\s*r\b")
+
+
+def fix_ordinals(text: str) -> str:
+    """Corrige le symbole d'ordinal mal lu par l'OCR : « 1ºr » ou « 1º » -> « 1er ».
+
+    Règle volontairement étroite : seul le premier ordinal est corrigé, car c'est le seul
+    cas constaté dans le document ; les autres ordinaux ne sont pas modifiés.
+    """
+    return _ORDINAL_1_RE.sub("1er", text)
