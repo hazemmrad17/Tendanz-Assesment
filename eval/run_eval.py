@@ -10,6 +10,7 @@ import unicodedata
 from pathlib import Path
 
 GOLD_DIR = Path(__file__).resolve().parent / "gold"
+TOKEN_F1_GATE = 0.98
 from typing import Any
 
 
@@ -230,6 +231,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="Evaluate extracted JSONs against gold fixtures.")
     parser.add_argument("--output-dir", default="output")
     parser.add_argument("--gold-dir", default="eval/gold")
+    parser.add_argument("--pdf-dir", default=".")
     args = parser.parse_args()
 
     output_dir = Path(args.output_dir)
@@ -268,6 +270,27 @@ def main() -> None:
                 and metrics["clause_recall"] == 1.0
             ):
                 ok = False
+
+    # Fidélité lexicale (ordre ignoré) : référence = couche texte du PDF, si elle existe.
+    pdf_dir = Path(args.pdf_dir)
+    for stem in ("CG3auto", "CG2SR"):
+        pdf_path = pdf_dir / f"{stem}.pdf"
+        out_path = output_dir / f"{stem}.json"
+        if not pdf_path.exists() or not out_path.exists():
+            print(f"\n[SKIP] Token fidelity for {stem}: PDF or output absent.")
+            continue
+        from token_fidelity import evaluate as token_evaluate
+
+        result = token_evaluate(pdf_path, out_path)
+        overall = result["overall"]
+        if overall["recall"] == 0.0 and overall["precision"] == 0.0:
+            print(f"\n[SKIP] Token fidelity for {stem}: no text layer in the PDF (scanned).")
+            continue
+        results.setdefault(stem, {})["token_fidelity"] = overall
+        print(f"\n=== {stem} token fidelity (order-insensitive) ===")
+        print(json.dumps(overall, ensure_ascii=False, indent=2))
+        if stem == "CG3auto" and overall["f1"] < TOKEN_F1_GATE:
+            ok = False
 
     print(f"\nOverall structural checks: {'PASS' if ok else 'FAIL'}")
     sys.exit(0 if ok else 1)

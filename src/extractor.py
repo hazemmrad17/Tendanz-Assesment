@@ -38,6 +38,7 @@ class PageContent:
     boilerplate: list[TextBlock] = field(default_factory=list)
     # TextBlock and TableBlock instances in reading order.
     flow: list[TextBlock | TableBlock] = field(default_factory=list)
+    extraction_errors: list[str] = field(default_factory=list)
 
 
 @dataclass
@@ -679,7 +680,8 @@ def _rescue_ocr_line(
 class HybridPDFExtractor:
     """Extracts text blocks and tables from both native and scanned PDFs."""
 
-    def __init__(self, ocr_dpi: int = 220) -> None:
+    def __init__(self, ocr_dpi: int = 220, vlm_tables: Any = None) -> None:
+        self.vlm_tables = vlm_tables
         self.ocr_dpi = ocr_dpi
         self._ocr: RapidOCR | None = None
 
@@ -916,10 +918,17 @@ class HybridPDFExtractor:
 
         flush_block()
 
-        return PageContent(
+        page_content = PageContent(
             num_page=num_page,
             is_scanned=True,
             blocks=blocks,
             tables=[],
             flow=list(blocks),
         )
+        if self.vlm_tables is not None:
+            png = page.get_pixmap(dpi=200).tobytes("png")
+            vlm_result = self.vlm_tables.extract_page(png, num_page)
+            page_content.tables = list(vlm_result.tables)
+            page_content.flow.extend(vlm_result.tables)
+            page_content.extraction_errors.extend(vlm_result.errors)
+        return page_content

@@ -4,7 +4,7 @@
     "reference": "AC486550",
     "version_doc": "1.0",
     "lang": "fr",
-    "date_extraction": "2026-12-26T10:51:21+00:00",
+    "date_extraction": "2026-12-26T11:20:21+00:00",
     "source_file": "CG2SR.pdf",
     "total_pages": 5,
     "extraction_mode": "scanned"
@@ -1911,6 +1911,8 @@
       "unreadable_blocks": 0
     },
     "suspicious_long_tokens": 1,
-    "warnings": []
+    "warnings": [
+      "OCR split-word risk: 26 suspicious fragment pair(s) (0.40% of words). Examples: 'rue Pi', 'Pi ll', 'im ma', 'ma tri', 'tri culé'."
+    ]
   }
 }

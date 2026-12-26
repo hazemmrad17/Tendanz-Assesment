@@ -7,6 +7,7 @@ import json
 from pathlib import Path
 
 from src.evaluator import evaluate_document
+from src.vlm_tables import GroqTableExtractor
 from src.extractor import HybridPDFExtractor
 from src.parser import parse_document
 
@@ -16,6 +17,9 @@ def process_pdf(pdf_path: Path, output_dir: Path, extractor: HybridPDFExtractor)
     pages, mode = extractor.extract(str(pdf_path))
     doc = parse_document(pages, str(pdf_path), mode)
     doc.quality_report = evaluate_document(doc)
+    vlm_errors = [err for page in pages for err in page.extraction_errors]
+    if vlm_errors:
+        doc.quality_report["warnings"] = [*doc.quality_report["warnings"], *vlm_errors]
 
     output_dir.mkdir(parents=True, exist_ok=True)
     out_path = output_dir / f"{pdf_path.stem}.json"
@@ -52,6 +56,11 @@ def main() -> None:
         default="output",
         help="Directory for extracted JSON files (default: output).",
     )
+    parser.add_argument(
+        "--vlm-tables",
+        action="store_true",
+        help="Extraire les tableaux des pages scannées avec un modèle de vision Groq (GROQ_API_KEY requis).",
+    )
     args = parser.parse_args()
 
     pdf_paths = (
@@ -60,7 +69,10 @@ def main() -> None:
         else [Path("CG2SR.pdf"), Path("CG3auto.pdf")]
     )
 
-    extractor = HybridPDFExtractor()
+    vlm = None
+    if args.vlm_tables:
+        vlm = GroqTableExtractor()  # lève une erreur claire si GROQ_API_KEY est absent
+    extractor = HybridPDFExtractor(vlm_tables=vlm)
     output_dir = Path(args.output_dir)
 
     for pdf_path in pdf_paths:
