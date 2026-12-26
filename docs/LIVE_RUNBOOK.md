@@ -9,6 +9,15 @@ python tools/review_queue.py live_out/nouveau.json
 
 Le JSON est écrit dans `live_out/<nom du PDF>.json`. Le résumé affiché par `main.py` donne le mode (`native` ou `scanned`), la confiance globale et le nombre de sections, clauses, éléments et tableaux.
 
+Pour les pages scannées, activer l'extraction de tableaux par modèle de vision (après avoir défini la clé) :
+
+```bash
+export GROQ_API_KEY=...          # jamais dans le dépôt
+python main.py nouveau.pdf -o live_out --vlm-tables
+```
+
+Les erreurs du modèle apparaissent dans les avertissements, pas dans un échec silencieux.
+
 ## 2. Durée attendue
 
 - PDF natif : quelques secondes.
