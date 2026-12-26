@@ -44,7 +44,8 @@ Le schéma de l'annexe est conservé comme socle (`metadata`, `sections[]`, `cla
 ### Jeux de référence et tests
 - `eval/gold/CG3auto.json` : plan attendu dérivé du sommaire (10 sections, 28 articles avec leur Titre parent), compteurs attendus et pages des tableaux.
 - `eval/gold/CG2SR.json` : sections numérotées 1 à 25 + PRÉAMBULE, mots-clés de titres et 24 clés de clauses attendues.
-- `eval/run_eval.py` : rappel des sections, exactitude du rattachement Article → Titre, rappel/précision des clauses, compteurs et pages des tableaux ; le calcul CER/WER est implémenté mais reste `null` faute de transcription texte exhaustive de référence.
+- `eval/run_eval.py` : rappel des sections, exactitude du rattachement Article → Titre, rappel/précision des clauses, compteurs et pages des tableaux, et **fidélité textuelle CER/WER par section** contre des transcriptions de référence versionnées dans `eval/gold/text/`.
+- Protocole CER/WER : référence = texte lu sur l'image haute résolution (rendu 200 DPI) de la page, saisi à la main ; hypothèse = blocs de la section JSON correspondante ; normalisation commune (casse, espaces, apostrophes et tirets typographiques, pointillés) ; accents conservés, donc toute lettre ou espace manquant compte comme erreur. CER = distance de Levenshtein sur caractères / longueur de la référence ; WER = même calcul sur les mots.
 - `tests/test_invariants.py` : 9 tests d'invariants (hiérarchie, ordre, tableaux, qualité, OCR) — **9/9 réussis**.
 
 ### Résultats pipeline sur le lot fourni
@@ -53,6 +54,15 @@ Le schéma de l'annexe est conservé comme socle (`metadata`, `sections[]`, `cla
 | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :--- |
 | **`CG2SR.pdf`** | `scanned` | 5 | **0.9841** | OCR | 1.0 | 26 / 25 / 0 / 0 | `null` | 245 / 0 / 0 | aucun |
 | **`CG3auto.pdf`** | `native` | 28 | **1.0000** | texte natif | 1.0 | 10 / 30 / 45 / 7 | **1.0** | 786 / 0 / 0 | aucun |
+
+### Résultats de la fidélité textuelle (CER/WER par section)
+
+| Document | Section | Caractères de référence | CER | WER |
+| :--- | :--- | :---: | :---: | :---: |
+| `CG2SR.pdf` (scanné) | PRÉAMBULE | 1 319 | **0.0068** | **0.0529** |
+| `CG2SR.pdf` (scanné) | 1 - OBJET DU CONTRAT | 617 | **0.0000** | **0.0000** |
+
+Moyenne CER : **0.0034**. L'écart du PRÉAMBULE vient d'espaces insérés à l'intérieur de mots (ex. « afférente » devient « af fér en te ») ; ce défaut est réel, mais l'évaluateur ne le signale pas encore : aucun warning « jetons collés » n'est émis sur ce document, c'est une lacune à corriger. Un échantillon de la page Sommaire de `CG3auto.pdf` a été écarté : sa référence avait été rédigée en partie à partir du texte déjà extrait, et son résultat (CER 0) n'est donc pas indépendant.
 
 ### Résultats de l'évaluation structurale
 - **CG3auto** : rappel sections `1.0`, rattachement Article → Titre `28/28` (`1.0`), compteurs exacts (`10/30/45/7`), pages des tableaux exactes `[4, 11, 11, 14, 15, 19, 21]`.
@@ -67,5 +77,5 @@ Le schéma de l'annexe est conservé comme socle (`metadata`, `sections[]`, `cla
 - **Tableaux page 11 (sans bordures)** : l'heuristique reconstruit correctement les montants et la majorité des libellés, mais les cellules fusionnées sur plusieurs lignes (plusieurs montants sous un même bloc de libellé) restent approximatives ; certains libellés peuvent être vides sur les lignes suivantes.
 - **Tableau page 14** : la grille native est structurée et validée, mais l'en-tête multi-ligne est réparti différemment selon la stratégie de détection ; un modèle de détection d'en-tête sur plusieurs lignes améliorerait la lisibilité.
 - **Fiche d'information (CG3auto)** : les sous-sections `2.1`, `3.1`… sont actuellement représentées comme une clause `2.1` avec éléments `2.2`, `3.x` ; un niveau dédié ou une règle « section informative sans articles » serait plus fidèle.
-- **CER/WER** : à compléter avec des transcriptions humaines de référence, notamment pour `CG2SR.pdf`.
+- **CER/WER, couverture limitée** : seules deux sections de `CG2SR.pdf` (PRÉAMBULE et « 1 - OBJET DU CONTRAT », environ 1 940 caractères de référence) sont mesurées, et la référence a été établie par un seul lecteur. Le protocole de la section suivante ne couvre pas encore `CG3auto.pdf`. Un second relecteur sur les mêmes sections permettrait de mesurer l'accord inter-annotateurs.
 - **Reproductibilité** : les versions de dépendances sont épinglées dans `requirements.txt` ; les fichiers `output/` correspondent à une exécution de `python main.py` avec ces versions.

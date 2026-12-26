@@ -70,5 +70,14 @@
     "clauses_max": 25,
     "tables": 0
   },
-  "text_sample": null
+  "text_samples": [
+    {
+      "section_title": "PRÉAMBULE",
+      "reference_file": "gold/text/CG2SR_preambule.txt"
+    },
+    {
+      "section_title": "1 - OBJET DU CONTRAT",
+      "reference_file": "gold/text/CG2SR_objet.txt"
+    }
+  ]
 }

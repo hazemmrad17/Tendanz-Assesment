@@ -13,6 +13,7 @@ from src.extractor import HybridPDFExtractor
 from src.parser import parse_document
 
 
+@unittest.skipUnless((ROOT / "CG3auto.pdf").exists(), "CG3auto.pdf not present locally (not tracked in git)")
 class CG3autoInvariantTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):

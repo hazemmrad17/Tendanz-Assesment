@@ -2,6 +2,10 @@
 
 Pipeline 100 % local d'extraction structurée de Conditions Générales (PDF natifs et scannés) vers un schéma JSON hiérarchique avec tableaux, scores de confiance par bloc et évaluation quantitative.
 
+## Données
+
+Les PDF des Conditions Générales (`CG2SR.pdf`, `CG3auto.pdf`) ne sont pas versionnés : placez-les à la racine du projet avant d'exécuter `main.py` ou les tests. Les tests liés à `CG3auto.pdf` sont ignorés si le fichier est absent. Les JSON extraits (`output/`) et les références de l'évaluation (`eval/gold/`) sont versionnés.
+
 ## Installation
 
 ```bash

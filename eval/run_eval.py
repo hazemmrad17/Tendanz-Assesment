@@ -6,7 +6,10 @@ import argparse
 import json
 import re
 import sys
+import unicodedata
 from pathlib import Path
+
+GOLD_DIR = Path(__file__).resolve().parent / "gold"
 from typing import Any
 
 
@@ -56,32 +59,60 @@ def levenshtein(a: str, b: str) -> int:
     return prev[-1]
 
 
-def text_metrics(doc: dict[str, Any], gold_text: str | None) -> dict[str, Any]:
-    if not gold_text:
-        return {"cer": None, "wer": None}
-    parts: list[str] = []
+def normalize_text(value: str) -> str:
+    """Normalisation commune référence/hypothèse : accents conservés, ponctuation typographique
+    unifiée, pointillés de sommaire et espaces ignorés. Tout autre écart compte comme erreur."""
+    value = unicodedata.normalize("NFC", value)
+    value = value.replace("\u2019", "'").replace("\u2018", "'")
+    value = value.replace("\u2013", "-").replace("\u2014", "-")
+    value = re.sub(r"\.{2,}|\u2026", " ", value)
+    return re.sub(r"\s+", " ", value.lower()).strip()
 
-    def walk(node: dict[str, Any]) -> None:
-        for block in node.get("block", []):
-            parts.append(block.get("text", ""))
-        for clause in node.get("clauses", []):
-            walk(clause)
-            for element in clause.get("elements", []):
-                walk(element)
 
+def section_text(doc: dict[str, Any], title: str) -> str | None:
+    target = norm_title(title)
     for section in doc.get("sections", []):
+        if norm_title(section.get("titre", "")) != target:
+            continue
+        parts: list[str] = []
+
+        def walk(node: dict[str, Any]) -> None:
+            parts.extend(block.get("text", "") for block in node.get("block", []))
+            for clause in node.get("clauses", []):
+                walk(clause)
+                for element in clause.get("elements", []):
+                    walk(element)
+
         walk(section)
+        return "\n".join(parts)
+    return None
 
-    def clean(value: str) -> str:
-        return re.sub(r"\s+", " ", value.lower()).strip()
 
-    hyp = clean(" ".join(parts))
-    ref = clean(gold_text)
-    cer = levenshtein(hyp, ref) / max(len(ref), 1)
-    ref_words = ref.split()
-    hyp_words = hyp.split()
-    wer = levenshtein(hyp_words, ref_words) / max(len(ref_words), 1)
-    return {"cer": round(cer, 4), "wer": round(wer, 4)}
+def text_fidelity(doc: dict[str, Any], gold: dict[str, Any], base: Path) -> dict[str, Any]:
+    """CER/WER par section, contre des transcriptions de référence versionnées dans eval/gold/text/."""
+    results = []
+    for sample in gold.get("text_samples", []):
+        hyp_raw = section_text(doc, sample["section_title"])
+        ref_raw = (base / sample["reference_file"]).read_text(encoding="utf-8")
+        if hyp_raw is None:
+            results.append({"section": sample["section_title"], "error": "section_not_found"})
+            continue
+        hyp, ref = normalize_text(hyp_raw), normalize_text(ref_raw)
+        cer = levenshtein(hyp, ref) / max(len(ref), 1)
+        hyp_words, ref_words = hyp.split(), ref.split()
+        wer = levenshtein(hyp_words, ref_words) / max(len(ref_words), 1)
+        results.append({
+            "section": sample["section_title"],
+            "reference": sample["reference_file"],
+            "cer": round(cer, 4),
+            "wer": round(wer, 4),
+            "reference_chars": len(ref),
+        })
+    scored = [r["cer"] for r in results if "cer" in r]
+    return {
+        "text_fidelity": results,
+        "mean_cer": round(sum(scored) / len(scored), 4) if scored else None,
+    }
 
 
 def evaluate_cg3auto(doc: dict[str, Any], gold: dict[str, Any]) -> dict[str, Any]:
@@ -126,7 +157,7 @@ def evaluate_cg3auto(doc: dict[str, Any], gold: dict[str, Any]) -> dict[str, Any
         "counts_match_gold": counts_ok,
         "table_pages": table_pages,
         "table_pages_match_gold": table_pages_ok,
-        **text_metrics(doc, gold.get("text_sample")),
+        **text_fidelity(doc, gold, GOLD_DIR.parent),
     }
 
 
@@ -191,7 +222,7 @@ def evaluate_cg2sr(doc: dict[str, Any], gold: dict[str, Any]) -> dict[str, Any]:
         "missing_clause_keys": missing_keys,
         "counts": counts,
         "counts_match_gold": counts_ok,
-        **text_metrics(doc, gold.get("text_sample")),
+        **text_fidelity(doc, gold, GOLD_DIR.parent),
     }
 
 

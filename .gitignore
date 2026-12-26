@@ -8,3 +8,7 @@ venv/
 .DS_Store
 Thumbs.db
 Study_Case_Extraction_Documentaire.pdf
+
+# Public insurer documents: kept locally, not versioned
+CG2SR.pdf
+CG3auto.pdf
