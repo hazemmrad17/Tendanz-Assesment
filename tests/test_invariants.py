@@ -104,6 +104,13 @@ class CG3autoInvariantTests(unittest.TestCase):
         self.assertTrue(any("euros" in cell for t in borderless for row in t["rows"] for cell in row))
         self.assertEqual(self.data["quality_report"]["table_integrity_score"], 1.0)
 
+    def test_fiche_subsections_are_clauses(self):
+        fiche = self.find_section("Fiche")
+        titles = [c["titre"] for c in fiche["clauses"]]
+        for prefix in ["2.1.", "2.2.", "3.1.", "3.2.", "3.3.", "3.4."]:
+            self.assertTrue(any(t.startswith(prefix) for t in titles), f"{prefix} not a clause: {titles}")
+        self.assertTrue(all(not c["elements"] for c in fiche["clauses"]))
+
     def test_quality_report_is_clean_for_native_pdf(self):
         report = self.data["quality_report"]
         self.assertEqual(report["overall_confidence"], 1.0)

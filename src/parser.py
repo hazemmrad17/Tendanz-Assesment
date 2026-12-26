@@ -623,10 +623,13 @@ def parse_document(
                         sec.clauses.append(current_clause)
                         current_element = None
                         current_clause_is_article = False
-                    elif current_clause is not None:
+                    elif current_clause is not None and current_clause_is_article:
+                        # Sous-numérotation d'un article (ex. 13.2 sous l'Article 13) : élément.
                         current_element = Element(titre=heading, num_page=item.num_page)
                         current_clause.elements.append(current_element)
                     else:
+                        # Sous-section numérotée hors article (ex. Fiche d'information 2.1, 3.1) :
+                        # chaque sous-section est une clause à part entière.
                         current_clause = Clause(titre=heading, num_page=item.num_page)
                         sec.clauses.append(current_clause)
                         current_element = None

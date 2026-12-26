@@ -4,7 +4,7 @@
     "reference": "EQLOV3800M",
     "version_doc": "1.0",
     "lang": "fr",
-    "date_extraction": "2026-12-26T11:20:33+00:00",
+    "date_extraction": "2026-12-26T12:15:35+00:00",
     "source_file": "CG3auto.pdf",
     "total_pages": 28,
     "extraction_mode": "native"
@@ -5635,163 +5635,167 @@
             }
           ],
           "tables": [],
-          "elements": [
+          "elements": []
+        },
+        {
+          "titre": "2.2. Second cas : la réclamation est adressée à l’Assuré* ou à l’Assureur pendant la période subséquente.",
+          "num_page": 27,
+          "block": [
             {
-              "titre": "2.2. Second cas : la réclamation est adressée à l’Assuré* ou à l’Assureur pendant la période subséquente.",
+              "text": "Cas 2.2.1 : l’Assuré* n’a pas souscrit de nouvelle garantie de responsabilité",
               "num_page": 27,
-              "block": [
-                {
-                  "text": "Cas 2.2.1 : l’Assuré* n’a pas souscrit de nouvelle garantie de responsabilité",
-                  "num_page": 27,
-                  "confidence": 1.0,
-                  "status": "ok"
-                },
-                {
-                  "text": "déclenchée par la réclamation couvrant le même risque.\nL’assureur apporte sa garantie.\nCas 2.2.2 : l’Assuré* a souscrit une nouvelle garantie de responsabilité",
-                  "num_page": 27,
-                  "confidence": 1.0,
-                  "status": "ok"
-                },
-                {
-                  "text": "déclenchée par la réclamation auprès d’un nouvel Assureur\ncouvrant le même risque. C’est la nouvelle garantie qui est\nmise en œuvre, sauf si l’Assuré* avait connaissance du fait\ndommageable au jour de la souscription de celle-ci, auquel\ncas, c’est la garantie précédente qui intervient.",
-                  "num_page": 27,
-                  "confidence": 1.0,
-                  "status": "ok"
-                },
-                {
-                  "text": "Aussi, dès lors qu’il n’y a pas d’interruption entre deux\ngaranties successives et que la réclamation est adressée à\nl’Assuré* ou à son Assureur avant l’expiration du délai\nsubséquent de la garantie initiale, l’un des deux assureurs est\nnécessairement compétent\net\nprend\nen\ncharge\nla\nréclamation.\nLorsque la garantie\ninitiale\nest\ndéclenchée pendant la\npériode subséquente, le plafond de l’indemnisation ne peut\nêtre inférieur à celui de la garantie déclenchée pendant\nl’année précédant la date de sa résiliation ou de son\nexpiration.",
-                  "num_page": 27,
-                  "confidence": 1.0,
-                  "status": "ok"
-                },
-                {
-                  "text": "> 3. En cas de changement d’assureur",
-                  "num_page": 28,
-                  "confidence": 1.0,
-                  "status": "ok"
-                },
-                {
-                  "text": "Si vous avez changé d’Assureur et si un sinistre*, dont le fait dommageable est\nintervenu avant la souscription de votre nouveau contrat, n’est l’objet d’une\nréclamation qu’au cours de votre nouveau contrat, il faut déterminer l’Assureur\nqui vous indemnisera. Selon le type de contrats, l’ancien ou le nouvel Assureur\npourra être valablement saisi.",
-                  "num_page": 28,
-                  "confidence": 1.0,
-                  "status": "ok"
-                },
-                {
-                  "text": "Reportez-vous aux cas types ci-dessous :",
-                  "num_page": 28,
-                  "confidence": 1.0,
-                  "status": "ok"
-                }
-              ],
-              "tables": []
+              "confidence": 1.0,
+              "status": "ok"
             },
             {
-              "titre": "3.1. L’ancienne et les nouvelles garanties sont déclenchées par le fait dommageable. La garantie qui est activée par la réclamation est celle qui est",
-              "num_page": 28,
-              "block": [
-                {
-                  "text": "ou était en cours de validité à la date de survenance du fait dommageable.",
-                  "num_page": 28,
-                  "confidence": 1.0,
-                  "status": "ok"
-                }
-              ],
-              "tables": []
+              "text": "déclenchée par la réclamation couvrant le même risque.\nL’assureur apporte sa garantie.\nCas 2.2.2 : l’Assuré* a souscrit une nouvelle garantie de responsabilité",
+              "num_page": 27,
+              "confidence": 1.0,
+              "status": "ok"
             },
             {
-              "titre": "3.2. L’ancienne et la nouvelle garantie sont déclenchées par la réclamation.",
-              "num_page": 28,
-              "block": [
-                {
-                  "text": "•\nVotre ancien assureur devra traiter la réclamation si vous avez eu\nconnaissance du fait dommageable avant la souscription de votre\nnouvelle garantie. Aucune garantie n’est due par votre ancien Assureur\nsi la réclamation vous est adressée ou l’est à votre ancien Assureur après\nl’expiration du délai subséquent.",
-                  "num_page": 28,
-                  "confidence": 1.0,
-                  "status": "ok"
-                },
-                {
-                  "text": "Si vous n’avez pas eu connaissance du fait dommageable avant la\nsouscription de votre nouvelle garantie, c’est votre nouvel Assureur qui\naccueillera votre réclamation.",
-                  "num_page": 28,
-                  "confidence": 1.0,
-                  "status": "ok"
-                }
-              ],
-              "tables": []
+              "text": "déclenchée par la réclamation auprès d’un nouvel Assureur\ncouvrant le même risque. C’est la nouvelle garantie qui est\nmise en œuvre, sauf si l’Assuré* avait connaissance du fait\ndommageable au jour de la souscription de celle-ci, auquel\ncas, c’est la garantie précédente qui intervient.",
+              "num_page": 27,
+              "confidence": 1.0,
+              "status": "ok"
             },
             {
-              "titre": "3.3. L’ancienne garantie est déclenchée par le fait dommageable et la nouvelle garantie est déclenchée par la réclamation.",
-              "num_page": 28,
-              "block": [
-                {
-                  "text": "•\nSi le fait dommageable s’est produit pendant la période de validité de\nl’ancienne garantie, c’est l’ancien Assureur qui doit traiter les\nréclamations portant sur les dommages qui résultent\nde\nce\nfait\ndommageable. Dans l’hypothèse où le montant de cette garantie\nserait insuffisant, la garantie nouvelle déclenchée par la réclamation\nsera alors amenée à compléter cette insuffisance pour autant que vous\nn’ayez pas eu connaissance du fait dommageable avant la date de\nsouscription de votre nouvelle garantie.",
-                  "num_page": 28,
-                  "confidence": 1.0,
-                  "status": "ok"
-                },
-                {
-                  "text": "•\nSi le fait dommageable s’est produit avant la prise d’effet de l’ancienne\ngarantie et est demeuré inconnu de l’Assuré* à la date de souscription\nde la nouvelle garantie, c’est le nouvel Assureur qui doit traiter les\nréclamations portant sur les dom- mages qui résultent de ce fait\ndommageable.",
-                  "num_page": 28,
-                  "confidence": 1.0,
-                  "status": "ok"
-                }
-              ],
-              "tables": []
+              "text": "Aussi, dès lors qu’il n’y a pas d’interruption entre deux\ngaranties successives et que la réclamation est adressée à\nl’Assuré* ou à son Assureur avant l’expiration du délai\nsubséquent de la garantie initiale, l’un des deux assureurs est\nnécessairement compétent\net\nprend\nen\ncharge\nla\nréclamation.\nLorsque la garantie\ninitiale\nest\ndéclenchée pendant la\npériode subséquente, le plafond de l’indemnisation ne peut\nêtre inférieur à celui de la garantie déclenchée pendant\nl’année précédant la date de sa résiliation ou de son\nexpiration.",
+              "num_page": 27,
+              "confidence": 1.0,
+              "status": "ok"
             },
             {
-              "titre": "3.4. L’ancienne garantie est déclenchée par la réclamation et la nouvelle garantie est déclenchée par le fait dommageable.",
+              "text": "> 3. En cas de changement d’assureur",
               "num_page": 28,
-              "block": [
-                {
-                  "text": "•\nSi le fait dommageable s’est produit avant la date de souscription de la\nnouvelle garantie, c’est l’ancien Assureur qui doit traiter les réclamations.\nAucune garantie n’est due par votre ancien assureur si la réclamation est\nadressée à l’Assuré ou à votre ancien Assureur après l’expiration du délai\nsubséquent.",
-                  "num_page": 28,
-                  "confidence": 1.0,
-                  "status": "ok"
-                },
-                {
-                  "text": "•\nSi le fait dommageable s’est produit pendant la période de validité de la\nnouvelle garantie, c’est bien entendu l’assureur de cette dernière qui doit\ntraiter la réclamation.",
-                  "num_page": 28,
-                  "confidence": 1.0,
-                  "status": "ok"
-                },
-                {
-                  "text": "> 4. En cas de réclamations multiples relatives au\nmême fait dommageable",
-                  "num_page": 28,
-                  "confidence": 1.0,
-                  "status": "ok"
-                },
-                {
-                  "text": "Un même fait dommageable peut être à l’origine de dommages multiples qui\ninterviennent ou se révèlent à des moments différents. Plusieurs réclamations ont\nalors vocation à être successivement adressées par les différents tiers* concernés.",
-                  "num_page": 28,
-                  "confidence": 1.0,
-                  "status": "ok"
-                },
-                {
-                  "text": "Dans ce cas, le sinistre est considéré comme unique. En conséquence, c’est le même\nAssureur qui prend en charge l’ensemble des réclamations.",
-                  "num_page": 28,
-                  "confidence": 1.0,
-                  "status": "ok"
-                },
-                {
-                  "text": "•\nSi le fait dommageable s’est produit alors que votre contrat était déclenché\nsur la base du fait dommageable, c’est donc votre assureur à la date où le fait\ndommageable s’est produit qui doit traiter les réclamations.",
-                  "num_page": 28,
-                  "confidence": 1.0,
-                  "status": "ok"
-                },
-                {
-                  "text": "•\nSi vous n’étiez pas couvert sur la base du fait dommageable à la date du\nfait dommageable, l’Assureur qui doit être désigné est celui qui est\ncompétent, dans les conditions précisées aux paragraphes II-1, II-2 et II-3 ci-\ndessus, au moment de la formulation de la première réclamation.\nDès lors que cet Assureur est compétent au titre de la première réclamation,\nles réclamations ultérieures seront alors traitées par ce même Assureur\nquelle que soit la date à laquelle ces réclamations sont formulées, même si\nla période subséquente est dépassée.",
-                  "num_page": 28,
-                  "confidence": 1.0,
-                  "status": "ok"
-                },
-                {
-                  "text": "Arrêté du 31 octobre 2003 portant sur la notice d’information délivrée en\napplication des nouvelles dispositions sur le déclenchement de la garantie de\nresponsabilité civile dans le temps dans les contrats d’assurance.",
-                  "num_page": 28,
-                  "confidence": 1.0,
-                  "status": "ok"
-                }
-              ],
-              "tables": []
+              "confidence": 1.0,
+              "status": "ok"
+            },
+            {
+              "text": "Si vous avez changé d’Assureur et si un sinistre*, dont le fait dommageable est\nintervenu avant la souscription de votre nouveau contrat, n’est l’objet d’une\nréclamation qu’au cours de votre nouveau contrat, il faut déterminer l’Assureur\nqui vous indemnisera. Selon le type de contrats, l’ancien ou le nouvel Assureur\npourra être valablement saisi.",
+              "num_page": 28,
+              "confidence": 1.0,
+              "status": "ok"
+            },
+            {
+              "text": "Reportez-vous aux cas types ci-dessous :",
+              "num_page": 28,
+              "confidence": 1.0,
+              "status": "ok"
             }
-          ]
+          ],
+          "tables": [],
+          "elements": []
+        },
+        {
+          "titre": "3.1. L’ancienne et les nouvelles garanties sont déclenchées par le fait dommageable. La garantie qui est activée par la réclamation est celle qui est",
+          "num_page": 28,
+          "block": [
+            {
+              "text": "ou était en cours de validité à la date de survenance du fait dommageable.",
+              "num_page": 28,
+              "confidence": 1.0,
+              "status": "ok"
+            }
+          ],
+          "tables": [],
+          "elements": []
+        },
+        {
+          "titre": "3.2. L’ancienne et la nouvelle garantie sont déclenchées par la réclamation.",
+          "num_page": 28,
+          "block": [
+            {
+              "text": "•\nVotre ancien assureur devra traiter la réclamation si vous avez eu\nconnaissance du fait dommageable avant la souscription de votre\nnouvelle garantie. Aucune garantie n’est due par votre ancien Assureur\nsi la réclamation vous est adressée ou l’est à votre ancien Assureur après\nl’expiration du délai subséquent.",
+              "num_page": 28,
+              "confidence": 1.0,
+              "status": "ok"
+            },
+            {
+              "text": "Si vous n’avez pas eu connaissance du fait dommageable avant la\nsouscription de votre nouvelle garantie, c’est votre nouvel Assureur qui\naccueillera votre réclamation.",
+              "num_page": 28,
+              "confidence": 1.0,
+              "status": "ok"
+            }
+          ],
+          "tables": [],
+          "elements": []
+        },
+        {
+          "titre": "3.3. L’ancienne garantie est déclenchée par le fait dommageable et la nouvelle garantie est déclenchée par la réclamation.",
+          "num_page": 28,
+          "block": [
+            {
+              "text": "•\nSi le fait dommageable s’est produit pendant la période de validité de\nl’ancienne garantie, c’est l’ancien Assureur qui doit traiter les\nréclamations portant sur les dommages qui résultent\nde\nce\nfait\ndommageable. Dans l’hypothèse où le montant de cette garantie\nserait insuffisant, la garantie nouvelle déclenchée par la réclamation\nsera alors amenée à compléter cette insuffisance pour autant que vous\nn’ayez pas eu connaissance du fait dommageable avant la date de\nsouscription de votre nouvelle garantie.",
+              "num_page": 28,
+              "confidence": 1.0,
+              "status": "ok"
+            },
+            {
+              "text": "•\nSi le fait dommageable s’est produit avant la prise d’effet de l’ancienne\ngarantie et est demeuré inconnu de l’Assuré* à la date de souscription\nde la nouvelle garantie, c’est le nouvel Assureur qui doit traiter les\nréclamations portant sur les dom- mages qui résultent de ce fait\ndommageable.",
+              "num_page": 28,
+              "confidence": 1.0,
+              "status": "ok"
+            }
+          ],
+          "tables": [],
+          "elements": []
+        },
+        {
+          "titre": "3.4. L’ancienne garantie est déclenchée par la réclamation et la nouvelle garantie est déclenchée par le fait dommageable.",
+          "num_page": 28,
+          "block": [
+            {
+              "text": "•\nSi le fait dommageable s’est produit avant la date de souscription de la\nnouvelle garantie, c’est l’ancien Assureur qui doit traiter les réclamations.\nAucune garantie n’est due par votre ancien assureur si la réclamation est\nadressée à l’Assuré ou à votre ancien Assureur après l’expiration du délai\nsubséquent.",
+              "num_page": 28,
+              "confidence": 1.0,
+              "status": "ok"
+            },
+            {
+              "text": "•\nSi le fait dommageable s’est produit pendant la période de validité de la\nnouvelle garantie, c’est bien entendu l’assureur de cette dernière qui doit\ntraiter la réclamation.",
+              "num_page": 28,
+              "confidence": 1.0,
+              "status": "ok"
+            },
+            {
+              "text": "> 4. En cas de réclamations multiples relatives au\nmême fait dommageable",
+              "num_page": 28,
+              "confidence": 1.0,
+              "status": "ok"
+            },
+            {
+              "text": "Un même fait dommageable peut être à l’origine de dommages multiples qui\ninterviennent ou se révèlent à des moments différents. Plusieurs réclamations ont\nalors vocation à être successivement adressées par les différents tiers* concernés.",
+              "num_page": 28,
+              "confidence": 1.0,
+              "status": "ok"
+            },
+            {
+              "text": "Dans ce cas, le sinistre est considéré comme unique. En conséquence, c’est le même\nAssureur qui prend en charge l’ensemble des réclamations.",
+              "num_page": 28,
+              "confidence": 1.0,
+              "status": "ok"
+            },
+            {
+              "text": "•\nSi le fait dommageable s’est produit alors que votre contrat était déclenché\nsur la base du fait dommageable, c’est donc votre assureur à la date où le fait\ndommageable s’est produit qui doit traiter les réclamations.",
+              "num_page": 28,
+              "confidence": 1.0,
+              "status": "ok"
+            },
+            {
+              "text": "•\nSi vous n’étiez pas couvert sur la base du fait dommageable à la date du\nfait dommageable, l’Assureur qui doit être désigné est celui qui est\ncompétent, dans les conditions précisées aux paragraphes II-1, II-2 et II-3 ci-\ndessus, au moment de la formulation de la première réclamation.\nDès lors que cet Assureur est compétent au titre de la première réclamation,\nles réclamations ultérieures seront alors traitées par ce même Assureur\nquelle que soit la date à laquelle ces réclamations sont formulées, même si\nla période subséquente est dépassée.",
+              "num_page": 28,
+              "confidence": 1.0,
+              "status": "ok"
+            },
+            {
+              "text": "Arrêté du 31 octobre 2003 portant sur la notice d’information délivrée en\napplication des nouvelles dispositions sur le déclenchement de la garantie de\nresponsabilité civile dans le temps dans les contrats d’assurance.",
+              "num_page": 28,
+              "confidence": 1.0,
+              "status": "ok"
+            }
+          ],
+          "tables": [],
+          "elements": []
         }
       ]
     }
@@ -5803,8 +5807,8 @@
     "total_characters": 143284,
     "structure": {
       "sections": 10,
-      "clauses": 30,
-      "elements": 45,
+      "clauses": 35,
+      "elements": 40,
       "tables": 7
     },
     "table_integrity_score": 1.0,
