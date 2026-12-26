@@ -71,7 +71,11 @@ def main() -> None:
 
     vlm = None
     if args.vlm_tables:
-        vlm = GroqTableExtractor()  # lève une erreur claire si GROQ_API_KEY est absent
+        try:
+            vlm = GroqTableExtractor()
+        except RuntimeError as exc:
+            print(f"[ERROR] {exc}")
+            raise SystemExit(2)
     extractor = HybridPDFExtractor(vlm_tables=vlm)
     output_dir = Path(args.output_dir)
 
