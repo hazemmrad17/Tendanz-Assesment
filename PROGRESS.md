@@ -1,5 +1,7 @@
 # Progression du projet — Study case extraction documentaire (Tendanz)
 
+> **Statut et propriétaires : voir `TRACKER.md`, qui fait foi.** Ce document est une vue narrative.
+
 Dernière mise à jour : état du commit `77b5c63`. Chaque affirmation de cette page renvoie à une mesure ou à un test reproductible.
 
 ## 1. Ce qui fonctionne et est mesuré

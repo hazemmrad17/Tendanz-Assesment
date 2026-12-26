@@ -1,5 +1,7 @@
 # Plan — ce qu'il reste à faire pour soutenir le study case
 
+> **Statut et propriétaires : voir `TRACKER.md`, qui fait foi.** Ce document est une vue narrative.
+
 Ce plan ne couvre que ce qui reste. L'état actuel et les mesures sont dans `PROGRESS.md`.
 Chaque étape indique qui la réalise, ce qui doit être livré, et le critère de fin.
 
