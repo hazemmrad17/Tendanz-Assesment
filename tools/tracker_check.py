@@ -7,7 +7,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-VALID_STATUS = {"à faire", "en cours", "bloqué", "fait", "attend-utilisateur"}
+VALID_STATUS = {"à faire", "en cours", "bloqué", "fait", "attend-utilisateur", "en pause"}
 ITEM_RE = re.compile(r"^\|\s*(P\d\.\d)\s*\|(.+)$", re.MULTILINE)
 
 

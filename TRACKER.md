@@ -32,7 +32,7 @@ Le propriétaire réel de chaque item est indiqué dans la section 4. Si un item
 - **Évaluation** : PASS ; CER moyen CG2SR 0.0047 sur 4 sections ; F1 CG3auto 0.9986.
 - **Pipeline** : natif (CG3auto) et scanné (CG2SR) fonctionnels.
 - **Modèle de vision** : implémenté et testé avec client factice ; **non mesuré** sur l'API réelle.
-- **Dépôt** : historique réécrit en local, **non poussé** sur GitHub (item P0.1).
+- **Dépôt** : historique réécrit en local, **non poussé** sur GitHub. P0.1 à P0.3 sont **en pause**, dernière étape.
 - **Document inédit réel** : **aucun**, à faire (item P3.1).
 
 ## 3. Décisions à prendre (en attente)
@@ -45,23 +45,23 @@ Le propriétaire réel de chaque item est indiqué dans la section 4. Si un item
 
 ## 4. Items
 
-Statuts : `à faire`, `en cours`, `bloqué`, `fait`, `attend-utilisateur`.
+Statuts : `à faire`, `en cours`, `bloqué`, `fait`, `attend-utilisateur`, `en pause`.
 
 | ID | Item | Propriétaire | Statut | Preuve / commit | Prochaine action |
 |---|---|---|---|---|---|
-| P0.1 | Pousser l'historique réécrit sur GitHub | C | attend-utilisateur | — | Pousser `tendanz-rewritten-v6.bundle` avec `--force` |
-| P0.2 | Rendre le dépôt privé | C | attend-utilisateur | — | Paramètres GitHub |
-| P0.3 | Vérifier la purge des caches GitHub | C | à faire | — | Support GitHub si nécessaire |
-| P1.1 | Tests dans un environnement virtuel propre | B | attend-utilisateur | — | `pytest -q` sur la machine de l'utilisateur |
-| P1.2 | Exécuter les deux PDF localement | B | attend-utilisateur | — | Commande `main.py` |
-| P1.3 | Évaluation sur machine utilisateur | B | attend-utilisateur | — | `run_eval.py` |
-| P1.4 | Comparer les chiffres locaux aux chiffres documentés | B | attend-utilisateur | — | Envoyer les sorties |
-| P2.1 | Confirmer le modèle vision Groq disponible | A | attend-utilisateur | — | `GROQ_VLM_MODEL` |
+| P0.1 | Pousser l'historique réécrit sur GitHub | C | en pause | — | Dernière étape : pousser le bundle avec `--force` (voir EXECUTION_PLAN.md, annexe) |
+| P0.2 | Rendre le dépôt privé | C | en pause | — | Dernière étape |
+| P0.3 | Vérifier la purge des caches GitHub | C | en pause | — | Dernière étape |
+| P1.1 | Tests dans un environnement virtuel propre | B | à faire | — | `pytest -q` sur la machine de l'utilisateur |
+| P1.2 | Exécuter les deux PDF localement | B | à faire | — | Commande `main.py` |
+| P1.3 | Évaluation sur machine utilisateur | B | à faire | — | `run_eval.py` |
+| P1.4 | Comparer les chiffres locaux aux chiffres documentés | B | à faire | — | Envoyer les sorties |
+| P2.1 | Confirmer le modèle vision Groq disponible | A | à faire | — | `GROQ_VLM_MODEL` |
 | P2.2 | Dry run des pages déclenchées (sans appel) | A | fait | `tools/vlm_table_eval.py --dry-run` : 6/6 ; CG2SR 3/5 | Rien |
-| P2.3 | Mesure réelle de précision des cellules | A | attend-utilisateur | — | Clé API, `vlm_table_eval.py` |
-| P2.4 | Mesure réelle sur CG2SR avec `--vlm-tables` | A | attend-utilisateur | — | Clé API, `main.py --vlm-tables` |
+| P2.3 | Mesure réelle de précision des cellules | A | à faire | — | Clé API, `vlm_table_eval.py` |
+| P2.4 | Mesure réelle sur CG2SR avec `--vlm-tables` | A | à faire | — | Clé API, `main.py --vlm-tables` |
 | P2.5 | Analyse des résultats de P2.3 et P2.4 | B | bloqué | — | Dépend de P2.3, P2.4 |
-| P3.1 | Télécharger un document public inédit | C | attend-utilisateur | — | Candidats : AXA Ma Santé 2026 ; Mutualia 2021 |
+| P3.1 | Télécharger un document public inédit | C | à faire | — | Candidats : AXA Ma Santé 2026 ; Mutualia 2021 |
 | P3.2 | Exécuter le runbook sur ce document | C | bloqué | — | Dépend de P3.1 |
 | P3.3 | Noter les écarts de structure | C | bloqué | — | Dépend de P3.2 |
 | P3.4 | Intégrer le résultat dans PROGRESS.md | C | bloqué | — | Dépend de P3.3 |
