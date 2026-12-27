@@ -135,19 +135,36 @@ def evaluate_document(doc: ExtractedDocument) -> dict[str, Any]:
         )
     if long_token_ratio > 0.005 or len(long_tokens) >= 20:
         warnings.append(
-            f"OCR spacing risk: {len(long_tokens)} glued/long token(s) "
-            f"({long_token_ratio * 100:.1f}% of words)."
+            {
+                "code": "LONG_TOKENS",
+                "message": (
+                    f"OCR spacing risk: {len(long_tokens)} glued/long token(s) "
+                    f"({long_token_ratio * 100:.1f}% of words)."
+                ),
+                "count": len(long_tokens),
+            }
         )
     split_report = find_split_pairs(all_text)
     if len(split_report.pairs) >= SPLIT_WARN_MIN_PAIRS and split_report.rate >= SPLIT_WARN_MIN_RATE:
         examples = ", ".join(f"'{a} {b}'" for a, b in split_report.pairs[:5])
         warnings.append(
-            f"OCR split-word risk: {len(split_report.pairs)} suspicious fragment pair(s) "
-            f"({split_report.rate * 100:.2f}% of words). Examples: {examples}."
+            {
+                "code": "SPLIT_WORDS",
+                "message": (
+                    f"OCR split-word risk: {len(split_report.pairs)} suspicious fragment pair(s) "
+                    f"({split_report.rate * 100:.2f}% of words). Examples: {examples}."
+                ),
+                "count": len(split_report.pairs),
+            }
         )
     if all_tables and table_integrity is not None and table_integrity < 1.0:
+        bad_tables = len(all_tables) - valid_tables
         warnings.append(
-            f"{len(all_tables) - valid_tables} table(s) failed structural validation."
+            {
+                "code": "TABLE_INTEGRITY",
+                "message": f"{bad_tables} table(s) failed structural validation.",
+                "count": bad_tables,
+            }
         )
 
     return {

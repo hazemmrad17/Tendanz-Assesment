@@ -8,6 +8,7 @@ from typing import Any, Literal
 
 
 BlockStatus = Literal["ok", "low_confidence", "unreadable"]
+BlockMethod = Literal["native", "ocr", "vlm"]
 
 
 @dataclass
@@ -16,8 +17,9 @@ class TextBlock:
 
     text: str
     num_page: int
-    confidence: float = 1.0
+    confidence: float | None = None
     status: BlockStatus = "ok"
+    method: BlockMethod = "native"
 
 
 @dataclass
@@ -40,6 +42,9 @@ class Element:
 
     titre: str
     num_page: int
+    id: str = ""
+    numbering: str | None = None
+    parent_id: str = ""
     block: list[TextBlock] = field(default_factory=list)
     tables: list[TableBlock] = field(default_factory=list)
 
@@ -50,6 +55,9 @@ class Clause:
 
     titre: str
     num_page: int
+    id: str = ""
+    numbering: str | None = None
+    parent_id: str = ""
     block: list[TextBlock] = field(default_factory=list)
     tables: list[TableBlock] = field(default_factory=list)
     elements: list[Element] = field(default_factory=list)
@@ -61,6 +69,8 @@ class Section:
 
     titre: str
     num_page: int
+    id: str = ""
+    numbering: str | None = None
     block: list[TextBlock] = field(default_factory=list)
     tables: list[TableBlock] = field(default_factory=list)
     clauses: list[Clause] = field(default_factory=list)
@@ -72,12 +82,13 @@ class DocumentMetadata:
 
     num_police_mere: str | None = None
     reference: str | None = None
-    version_doc: str = "1.0"
+    schema_version: str = "1.1"
     lang: str = "fr"
     date_extraction: str = field(
         default_factory=lambda: datetime.now(timezone.utc).isoformat(timespec="seconds")
     )
     source_file: str = ""
+    source_sha256: str = ""
     total_pages: int = 0
     extraction_mode: Literal["native", "scanned", "hybrid"] = "native"
 

@@ -1,0 +1,121 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ExtractedDocument",
+  "type": "object",
+  "required": ["metadata", "sections", "page_furniture", "quality_report"],
+  "properties": {
+    "metadata": {
+      "type": "object",
+      "required": ["schema_version", "lang", "date_extraction", "source_file", "source_sha256", "total_pages", "extraction_mode"],
+      "properties": {
+        "num_police_mere": {"type": ["string", "null"]},
+        "reference": {"type": ["string", "null"]},
+        "schema_version": {"type": "string"},
+        "lang": {"type": "string"},
+        "date_extraction": {"type": "string"},
+        "source_file": {"type": "string"},
+        "source_sha256": {"type": "string"},
+        "total_pages": {"type": "integer", "minimum": 0},
+        "extraction_mode": {"type": "string", "enum": ["native", "scanned", "hybrid"]}
+      }
+    },
+    "sections": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "titre", "num_page", "block", "tables", "clauses"],
+        "properties": {
+          "id": {"type": "string"},
+          "numbering": {"type": ["string", "null"]},
+          "titre": {"type": "string"},
+          "num_page": {"type": "integer", "minimum": 1},
+          "block": {"$ref": "#/$defs/blockList"},
+          "tables": {"$ref": "#/$defs/tableList"},
+          "clauses": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["id", "parent_id", "titre", "num_page", "block", "tables", "elements"],
+              "properties": {
+                "id": {"type": "string"},
+                "parent_id": {"type": "string"},
+                "numbering": {"type": ["string", "null"]},
+                "titre": {"type": "string"},
+                "num_page": {"type": "integer", "minimum": 1},
+                "block": {"$ref": "#/$defs/blockList"},
+                "tables": {"$ref": "#/$defs/tableList"},
+                "elements": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "required": ["id", "parent_id", "titre", "num_page", "block", "tables"],
+                    "properties": {
+                      "id": {"type": "string"},
+                      "parent_id": {"type": "string"},
+                      "numbering": {"type": ["string", "null"]},
+                      "titre": {"type": "string"},
+                      "num_page": {"type": "integer", "minimum": 1},
+                      "block": {"$ref": "#/$defs/blockList"},
+                      "tables": {"$ref": "#/$defs/tableList"}
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "page_furniture": {"type": "array"},
+    "quality_report": {
+      "type": "object",
+      "properties": {
+        "warnings": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["code", "message", "count"],
+            "properties": {
+              "code": {"type": "string"},
+              "message": {"type": "string"},
+              "count": {"type": "integer", "minimum": 0}
+            }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "blockList": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["text", "num_page", "confidence", "status", "method"],
+        "properties": {
+          "text": {"type": "string"},
+          "num_page": {"type": "integer", "minimum": 1},
+          "confidence": {"type": ["number", "null"]},
+          "status": {"type": "string", "enum": ["ok", "low_confidence", "unreadable"]},
+          "method": {"type": "string", "enum": ["native", "ocr", "vlm"]}
+        }
+      }
+    },
+    "tableList": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["num_page", "headers", "rows"],
+        "properties": {
+          "num_page": {"type": "integer", "minimum": 1},
+          "headers": {"type": "array", "items": {"type": "string"}},
+          "rows": {"type": "array", "items": {"type": "array", "items": {"type": "string"}}},
+          "caption": {"type": ["string", "null"]},
+          "confidence": {"type": ["number", "null"]},
+          "status": {"type": "string"},
+          "bbox": {"type": ["array", "null"]},
+          "extraction_method": {"type": "string"}
+        }
+      }
+    }
+  }
+}

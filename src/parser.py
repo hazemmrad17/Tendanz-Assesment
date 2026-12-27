@@ -181,10 +181,17 @@ def _extract_metadata(
     ref_match = REF_PATTERN.search(sample_text)
     pol_match = POLICE_PATTERN.search(sample_text)
 
+    sha256 = ""
+    if pdf_path and os.path.isfile(pdf_path):
+        import hashlib
+        with open(pdf_path, "rb") as fh:
+            sha256 = hashlib.sha256(fh.read()).hexdigest()
+
     return DocumentMetadata(
         num_police_mere=pol_match.group(1) if pol_match else None,
         reference=ref_match.group(1) if ref_match else None,
         source_file=os.path.basename(pdf_path),
+        source_sha256=sha256,
         total_pages=len(pages),
         extraction_mode=mode,  # type: ignore[arg-type]
     )
@@ -647,4 +654,20 @@ def parse_document(
         for page in pages
         for blk in page.boilerplate
     ]
+    num_re = re.compile(r"^\s*((?:Article|ANNEXE)\s+\d+|\d+(?:\.\d+)*|[IVXLCDM]+(?=\s*[-–:.]))\b", re.IGNORECASE)
+    for s_idx, sec in enumerate(sections, 1):
+        sec.id = f"s{s_idx}"
+        m = num_re.match(sec.titre)
+        sec.numbering = m.group(1).strip() if m else None
+        for c_idx, cls in enumerate(sec.clauses, 1):
+            cls.id = f"{sec.id}.c{c_idx}"
+            cls.parent_id = sec.id
+            m = num_re.match(cls.titre)
+            cls.numbering = m.group(1).strip() if m else None
+            for e_idx, el in enumerate(cls.elements, 1):
+                el.id = f"{cls.id}.e{e_idx}"
+                el.parent_id = cls.id
+                m = num_re.match(el.titre)
+                el.numbering = m.group(1).strip() if m else None
+
     return ExtractedDocument(metadata=metadata, sections=sections, page_furniture=page_furniture)

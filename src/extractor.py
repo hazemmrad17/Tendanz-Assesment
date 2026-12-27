@@ -767,7 +767,7 @@ class HybridPDFExtractor:
         for rect, text in _raw_page_blocks(page):
             if _is_boilerplate(rect, text, height, boilerplate_keys):
                 boilerplate.append(
-                    TextBlock(text=text, num_page=num_page, confidence=1.0, status="ok")
+                    TextBlock(text=text, num_page=num_page, confidence=None, status="ok", method="native")
                 )
             else:
                 body_items.append((rect, text))
@@ -909,6 +909,7 @@ class HybridPDFExtractor:
                     num_page=num_page,
                     confidence=block_conf,
                     status=_status_from_confidence(block_conf),
+                    method="ocr",
                 )
             )
             current_lines.clear()
@@ -930,6 +931,7 @@ class HybridPDFExtractor:
                         num_page=num_page,
                         confidence=heading_conf,
                         status=_status_from_confidence(heading_conf),
+                        method="ocr",
                     )
                 )
                 prev_y1 = y1
