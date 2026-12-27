@@ -1114,7 +1114,11 @@
         }
         if (!res.ok) { alert(`VLM error: ${data.error || res.status}`); return; }
         const paras = data.paragraphs || [];
-        if (!paras.length) { alert('VLM returned no text paragraphs for this page.'); return; }
+        if (!paras.length) {
+          const errDetail = (data.errors && data.errors.length) ? `\nDetails: ${data.errors.join('; ')}` : '';
+          alert(`VLM returned no text paragraphs for this page.${errDetail}`);
+          return;
+        }
 
         const pageBlocks = [];
         const walk = (node) => {
