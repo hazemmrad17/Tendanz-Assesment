@@ -388,7 +388,6 @@
     </div>
     <div class="topbar-right">
       <md-outlined-button id="exportBtn">Export JSON</md-outlined-button>
-      <md-filled-button id="finishBtn">Finish review</md-filled-button>
     </div>
   </header>
 
@@ -1079,9 +1078,6 @@
       a.href = URL.createObjectURL(blob);
       a.download = `${currentDoc}.json`;
       a.click();
-    });
-    document.getElementById('finishBtn').addEventListener('click', () => {
-      alert(`Review completed for ${currentDoc} (${totalPages} pages).`);
     });
     document.getElementById('rescanBtn').addEventListener('click', async () => {
       if (!currentDoc) return;
