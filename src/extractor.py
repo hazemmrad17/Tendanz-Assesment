@@ -44,6 +44,9 @@ class PageContent:
     extraction_errors: list[str] = field(default_factory=list)
     vlm_notes: list[str] = field(default_factory=list)
     tabular_rows: int = 0
+    # Dimensions de la page en points PDF (pour le placement des boîtes côté frontend).
+    width: float = 0.0
+    height: float = 0.0
     # Avertissements de géométrie (ex. en-têtes absents de la boîte d'un tableau) et paires de blocs qui se chevauchent.
     bbox_warnings: list[dict[str, Any]] = field(default_factory=list)
     overlap_pairs: int = 0
@@ -149,24 +152,6 @@ def _box(rect: fitz.Rect) -> list[float]:
     return [round(rect.x0, 1), round(rect.y0, 1), round(rect.x1, 1), round(rect.y1, 1)]
 
 
-def _line_rect_map(page: fitz.Page) -> dict[str, list[list[float]]]:
-    """Texte d'un bloc natif -> boîtes de ses lignes, pour le même découpage que _raw_page_blocks."""
-    out: dict[str, list[list[float]]] = {}
-    for block in page.get_text("dict")["blocks"]:
-        if block.get("type") != 0:
-            continue
-        lines = []
-        for line in block["lines"]:
-            text = "".join(span["text"] for span in line["spans"]).strip()
-            if text:
-                lines.append((text, _box(fitz.Rect(line["bbox"]))))
-        if not lines:
-            continue
-        key = "\n".join(text for text, _ in lines)
-        out[key] = [box for _, box in lines]
-    return out
-
-
 def _header_tokens(text: str) -> set[str]:
     return set(re.findall(r"\w+", text.lower()))
 
@@ -186,15 +171,45 @@ def _table_header_match(page: fitz.Page, tb: TableBlock, rect: fitz.Rect) -> flo
     return round(len(needed & inside_words) / len(needed), 2)
 
 
-def _raw_page_blocks(page: fitz.Page) -> list[tuple[fitz.Rect, str]]:
-    out: list[tuple[fitz.Rect, str]] = []
-    for b in page.get_text("blocks"):
-        if b[6] != 0:
+def _native_page_blocks(page: fitz.Page) -> list[tuple[fitz.Rect, str, list[list[float]]]]:
+    """Blocs natifs avec leur texte et les boîtes des lignes réellement porteuses de texte.
+
+    La boîte du bloc est l'union des boîtes de ses lignes non vides : les lignes
+    d'espaces (parfois rattachées à l'autre colonne par PyMuPDF) sont ignorées.
+    """
+    out: list[tuple[fitz.Rect, str, list[list[float]]]] = []
+    for block in page.get_text("dict")["blocks"]:
+        if block.get("type") != 0:
             continue
-        text = "\n".join(line.strip() for line in b[4].splitlines() if line.strip())
-        if text.strip():
-            out.append((fitz.Rect(b[:4]), text))
+        line_texts: list[str] = []
+        line_boxes: list[list[float]] = []
+        for line in block.get("lines", []):
+            text = "".join(span.get("text", "") for span in line.get("spans", [])).strip()
+            if not text:
+                continue
+            span_boxes = [
+                fitz.Rect(span["bbox"])
+                for span in line.get("spans", [])
+                if span.get("text", "").strip()
+            ]
+            if not span_boxes:
+                continue
+            box = fitz.Rect(span_boxes[0])
+            for extra in span_boxes[1:]:
+                box |= extra
+            line_texts.append(text)
+            line_boxes.append(_box(box))
+        if not line_texts:
+            continue
+        tight = union(line_boxes)
+        if tight is None:
+            continue
+        out.append((fitz.Rect(*tight), "\n".join(line_texts), line_boxes))
     return out
+
+
+def _raw_page_blocks(page: fitz.Page) -> list[tuple[fitz.Rect, str]]:
+    return [(rect, text) for rect, text, _ in _native_page_blocks(page)]
 
 
 def _detect_boilerplate_keys(doc: fitz.Document) -> set[str]:
@@ -239,6 +254,51 @@ def _table_seems_merged(raw_rows: list[list[str | None]]) -> bool:
         if multi_in_row >= 2:
             multiline_cells += 1
     return multiline_cells > 0
+
+
+def _merge_vertical_fragments(
+    table: Any, raw_rows: list[list[str | None]]
+) -> list[list[str | None]]:
+    """Recombine row slices caused by background fills inside one merged cell."""
+    rows = [list(row) for row in raw_rows]
+    if len(rows) != len(table.rows):
+        return rows
+
+    table_width = max(1.0, float(table.bbox[2]) - float(table.bbox[0]))
+    merged: list[list[str | None]] = []
+    last_spans_columns = False
+    for row, table_row in zip(rows, table.rows):
+        cells = list(table_row.cells)
+        cleaned = [_clean_cell(c) for c in row]
+        non_empty = [j for j, value in enumerate(cleaned) if value]
+        if not non_empty:
+            continue
+
+        fragment = False
+        if non_empty == [0] and len(cells) > 1:
+            others_missing = all(cells[j] is None for j in range(1, len(cells)))
+            first = cells[0]
+            width_ratio = (
+                (first[2] - first[0]) / table_width if first is not None else 1.0
+            )
+            fragment = others_missing and width_ratio < 0.85
+
+        if fragment and len(merged) >= 2 and last_spans_columns:
+            left = _clean_cell(merged[-1][0])
+            merged[-1][0] = f"{left} {cleaned[0]}".strip()
+        else:
+            merged.append(list(row))
+            last_spans_columns = len(non_empty) > 1
+    return merged
+
+
+def _native_candidate_rows(
+    table: Any, text_strategy: bool = False
+) -> tuple[list[list[str]], list[list[str | None]]]:
+    raw_rows = table.extract()
+    if not text_strategy:
+        raw_rows = _merge_vertical_fragments(table, raw_rows)
+    return _postprocess_rows(raw_rows, text_strategy), raw_rows
 
 
 def _looks_incomplete_header(cell: str) -> bool:
@@ -341,6 +401,20 @@ def _extract_native_tables(
         finder = None
     candidates = list(finder.tables) if finder and finder.tables else []
 
+    # Les remplissages de fond créent de fausses lignes horizontales : on essaie
+    # aussi la stratégie stricte, puis on garde la structure la plus cohérente.
+    strict_tables: list[Any] = []
+    if candidates:
+        try:
+            strict_finder = page.find_tables(
+                vertical_strategy="lines", horizontal_strategy="lines_strict"
+            )
+            strict_tables = (
+                list(strict_finder.tables) if strict_finder and strict_finder.tables else []
+            )
+        except Exception:
+            strict_tables = []
+
     # Retry with text-based row splitting when rows look collapsed.
     need_text_strategy = any(
         _table_seems_merged(t.extract()) and t.row_count < 8 for t in candidates
@@ -357,21 +431,47 @@ def _extract_native_tables(
 
     for table in candidates:
         rect = fitz.Rect(table.bbox)
-        raw_rows = table.extract()
+        default_rows, default_raw = _native_candidate_rows(table)
+        default_valid = _validate_table(default_rows)
+
+        strict_candidate = max(
+            (t for t in strict_tables if _iou(fitz.Rect(t.bbox), rect) > 0.7),
+            key=lambda t: t.row_count,
+            default=None,
+        )
+        rows = default_rows
+        chosen_table = table
+        used_strict = False
+        if strict_candidate is not None:
+            strict_rows, _ = _native_candidate_rows(strict_candidate)
+            strict_valid = _validate_table(strict_rows)
+            prefer_strict = strict_valid and (
+                not default_valid
+                or len(strict_rows) >= max(3, int(0.8 * len(default_rows)))
+            )
+            if prefer_strict:
+                rows = strict_rows
+                chosen_table = strict_candidate
+                used_strict = True
+
         used_text = False
-        if _table_seems_merged(raw_rows) and table.row_count < 8:
+        if _table_seems_merged(default_raw) and table.row_count < 8:
             replacement = max(
                 (t for t in text_tables if _iou(fitz.Rect(t.bbox), rect) > 0.7),
                 key=lambda t: t.row_count,
                 default=None,
             )
             if replacement is not None and replacement.row_count > table.row_count:
-                raw_rows = replacement.extract()
-                used_text = True
+                text_rows, _ = _native_candidate_rows(replacement, text_strategy=True)
+                if _validate_table(text_rows):
+                    rows = text_rows
+                    chosen_table = table
+                    used_text = True
 
-        rows = _postprocess_rows(raw_rows, used_text)
         if not _validate_table(rows):
             continue
+        if used_strict:
+            rect = fitz.Rect(chosen_table.bbox)
         if any(_iou(rect, existing_rect) > 0.5 for _, existing_rect in tables):
             continue
 
@@ -396,7 +496,7 @@ _AMOUNT_RE = re.compile(r"\b\d[\d\s.,]*\s*(?:euros?|€|%)\b", re.IGNORECASE)
 
 def _extract_borderless_tables(
     page: fitz.Page,
-    body_items: list[tuple[fitz.Rect, str]],
+    body_items: list[tuple[fitz.Rect, str, list[list[float]]]],
     existing_rects: list[fitz.Rect],
     num_page: int,
 ) -> list[tuple[TableBlock, fitz.Rect, list[int]]]:
@@ -404,7 +504,7 @@ def _extract_borderless_tables(
     width = page.rect.width
     amount_indices = [
         i
-        for i, (rect, text) in enumerate(body_items)
+        for i, (rect, text, _) in enumerate(body_items)
         if len(text) <= 90
         and _AMOUNT_RE.search(text)
         and not any((rect & tr).get_area() > 0.2 * rect.get_area() for tr in existing_rects)
@@ -448,7 +548,7 @@ def _extract_borderless_tables(
         col_x1 = width if in_right else width * 0.50
 
         region_indices: list[int] = []
-        for i, (rect, text) in enumerate(body_items):
+        for i, (rect, text, _) in enumerate(body_items):
             if i in cluster:
                 region_indices.append(i)
                 continue
@@ -470,7 +570,7 @@ def _extract_borderless_tables(
             for i in region_indices:
                 if i in amount_set or i in used_labels:
                     continue
-                r, t = body_items[i]
+                r, t, _ = body_items[i]
                 if r.x0 < arect.x0 - 5 and r.y0 <= arect.y1 and r.y1 >= arect.y0:
                     if re.fullmatch(r"[•·\-–\s]+", t):
                         continue
@@ -483,7 +583,7 @@ def _extract_borderless_tables(
         for i in region_indices:
             if i in amount_set or i in used_labels:
                 continue
-            r, t = body_items[i]
+            r, t, _ = body_items[i]
             if re.fullmatch(r"[•·\-–\s]+", t):
                 continue
             events.append((r.y0, [t, ""]))
@@ -492,7 +592,7 @@ def _extract_borderless_tables(
         rows = [row for _, row in events if any(row)]
 
         caption = None
-        for i, (r, t) in enumerate(body_items):
+        for i, (r, t, _) in enumerate(body_items):
             if i in region_indices:
                 continue
             if r.x0 >= col_x0 - 5 and r.x1 <= col_x1 + 5 and r.y0 < y_first and r.y0 >= y_first - 45:
@@ -609,6 +709,45 @@ def _sort_two_column_items(
     ordered = _order_items(rect_items, page_width)
     index_by_id = {id(rect_items[i]): i for i in range(len(rect_items))}
     return [items[index_by_id[id(it)]] for it in ordered if id(it) in index_by_id]
+
+
+def _deoverlap_ocr_lines(
+    raw_lines: list[dict[str, Any]], width: float, height: float
+) -> None:
+    """Ramène les lignes OCR dans la page et supprime leurs chevauchements verticaux.
+
+    RapidOCR produit des quadrillages légèrement plus hauts que l'interligne ; sans
+    ajustement, deux paragraphes voisins se chevauchent visuellement. On partage
+    l'intersection au milieu entre deux lignes d'une même colonne.
+    """
+    for line in raw_lines:
+        line["x0"] = max(0.0, min(width, line["x0"]))
+        line["x1"] = max(0.0, min(width, line["x1"]))
+        line["y0"] = max(0.0, min(height, line["y0"]))
+        line["y1"] = max(0.0, min(height, line["y1"]))
+        if line["x1"] <= line["x0"] or line["y1"] <= line["y0"]:
+            line["x1"] = max(line["x0"] + 1.0, min(width, line["x1"]))
+            line["y1"] = max(line["y0"] + 1.0, min(height, line["y1"]))
+
+    ordered = sorted(raw_lines, key=lambda item: (item["y0"] + item["y1"]) / 2.0)
+    for i, a in enumerate(ordered):
+        for b in ordered[i + 1 :]:
+            if b["y0"] >= a["y1"]:
+                continue
+            wa = a["x1"] - a["x0"]
+            wb = b["x1"] - b["x0"]
+            if wa <= 0 or wb <= 0:
+                continue
+            overlap_x = min(a["x1"], b["x1"]) - max(a["x0"], b["x0"])
+            if overlap_x < 0.5 * min(wa, wb):
+                continue
+            if a["y0"] > b["y0"]:
+                a, b = b, a
+            overlap_bottom = min(a["y1"], b["y1"])
+            if b["y0"] < overlap_bottom:
+                mid = (b["y0"] + overlap_bottom) / 2.0
+                a["y1"] = min(a["y1"], mid)
+                b["y0"] = max(b["y0"], mid)
 
 
 def _looks_like_ocr_heading(text: str) -> bool:
@@ -785,7 +924,8 @@ class HybridPDFExtractor:
                     cands = getattr(p, "_furniture_candidates", [])
                     matched_texts = {txt for txt, k in cands if k in repeated_keys}
                     if matched_texts:
-                        p.boilerplate.extend(sorted(matched_texts))
+                        moved = [b for b in p.blocks if b.text in matched_texts]
+                        p.boilerplate.extend(moved)
                         p.blocks = [b for b in p.blocks if b.text not in matched_texts]
                         p.flow = [item for item in p.flow if not (isinstance(item, TextBlock) and item.text in matched_texts)]
 
@@ -808,8 +948,8 @@ class HybridPDFExtractor:
         width = page.rect.width
 
         boilerplate: list[TextBlock] = []
-        body_items: list[tuple[fitz.Rect, str]] = []
-        for rect, text in _raw_page_blocks(page):
+        body_items: list[tuple[fitz.Rect, str, list[list[float]]]] = []
+        for rect, text, line_boxes in _native_page_blocks(page):
             if _is_boilerplate(rect, text, height, boilerplate_keys):
                 boilerplate.append(
                     TextBlock(
@@ -819,12 +959,12 @@ class HybridPDFExtractor:
                         status="ok",
                         method="native",
                         bbox=_box(rect),
+                        line_bboxes=line_boxes,
                     )
                 )
             else:
-                body_items.append((rect, text))
+                body_items.append((rect, text, line_boxes))
 
-        line_map = _line_rect_map(page)
         native_tables = _extract_native_tables(page, num_page)
         table_rects = [rect for _, rect in native_tables]
 
@@ -838,12 +978,18 @@ class HybridPDFExtractor:
 
         bbox_warnings: list[dict[str, Any]] = []
         for tb, rect in native_tables:
+            # Les tableaux sans filets ont des en-têtes synthétiques ("Libellé", "Montant") :
+            # le contrôle ne s'applique qu'aux en-têtes réellement présents dans la page.
+            if tb.extraction_method == "borderless_alignment":
+                tb.header_match = None
+                continue
             tb.header_match = _table_header_match(page, tb, rect)
             if tb.header_match is not None and tb.header_match < 0.5:
                 bbox_warnings.append(
                     {
                         "code": "TABLE_BBOX_MISMATCH",
                         "count": 1,
+                        "num_page": num_page,
                         "page": num_page,
                         "message": (
                             f"En-têtes du tableau page {num_page} retrouvés à {tb.header_match:.0%} "
@@ -852,17 +998,11 @@ class HybridPDFExtractor:
                     }
                 )
 
-        overlap = 0
-        for i in range(len(body_items)):
-            for j in range(i + 1, len(body_items)):
-                if iou(_box(body_items[i][0]), _box(body_items[j][0])) > 0.1:
-                    overlap += 1
-
         items: list[_Item] = []
         for tb, rect in native_tables:
             items.append(_Item(kind="table", rect=rect, obj=tb))
 
-        for i, (rect, text) in enumerate(body_items):
+        for i, (rect, text, line_boxes) in enumerate(body_items):
             if i in borderless_used:
                 continue
             if any((rect & tr).get_area() > 0.35 * max(rect.get_area(), 1.0) for tr in table_rects):
@@ -873,9 +1013,15 @@ class HybridPDFExtractor:
                 confidence=1.0,
                 status="ok",
                 bbox=_box(rect),
-                line_bboxes=line_map.get(text, []),
+                line_bboxes=line_boxes,
             )
             items.append(_Item(kind="block", rect=rect, obj=block))
+
+        overlap = 0
+        for i in range(len(items)):
+            for j in range(i + 1, len(items)):
+                if iou(_box(items[i].rect), _box(items[j].rect)) > 0.1:
+                    overlap += 1
 
         ordered = _order_items(items, width)
         flow: list[TextBlock | TableBlock] = [it.obj for it in ordered]
@@ -889,6 +1035,8 @@ class HybridPDFExtractor:
             tables=tables,
             boilerplate=boilerplate,
             flow=flow,
+            width=width,
+            height=height,
             bbox_warnings=bbox_warnings,
             overlap_pairs=overlap,
         )
@@ -914,6 +1062,8 @@ class HybridPDFExtractor:
                 is_scanned=True,
                 blocks=[block],
                 flow=[block],
+                width=page.rect.width,
+                height=page.rect.height,
             )
 
         raw_lines: list[dict[str, Any]] = []
@@ -936,6 +1086,8 @@ class HybridPDFExtractor:
                 rescued = _rescue_ocr_line(self.ocr, img, line, raw_lines)
                 line["text"] = rescued["text"]
                 line["score"] = rescued["score"]
+
+        _deoverlap_ocr_lines(raw_lines, float(pix.width), float(pix.height))
 
         ocr_items: list[tuple[float, float, float, float, tuple[str, float]]] = []
         furniture_candidates: list[tuple[str, str]] = []
@@ -970,6 +1122,8 @@ class HybridPDFExtractor:
                 is_scanned=True,
                 blocks=[block],
                 flow=[block],
+                width=page.rect.width,
+                height=page.rect.height,
             )
 
         ordered = _sort_two_column_items(ocr_items, float(pix.width))
@@ -1046,6 +1200,8 @@ class HybridPDFExtractor:
             blocks=blocks,
             tables=[],
             flow=list(blocks),
+            width=page.rect.width,
+            height=page.rect.height,
         )
         if self.vlm_tables is not None:
             # Modèle de vision seulement si l'OCR local est douteux (coût maîtrisé).

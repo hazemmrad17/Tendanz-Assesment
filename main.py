@@ -6,38 +6,15 @@ import argparse
 import json
 from pathlib import Path
 
-from src.evaluator import evaluate_document
 from src.vlm_policy import VlmBudget
 from src.vlm_tables import GroqTableExtractor
 from src.extractor import HybridPDFExtractor
-from src.parser import parse_document
+from src.pipeline import extract_document
 
 
-def process_pdf(pdf_path: Path, output_dir: Path, extractor: HybridPDFExtractor, budget_summary: dict | None = None) -> Path:
+def process_pdf(pdf_path: Path, output_dir: Path, extractor: HybridPDFExtractor) -> Path:
     """Extract, parse, evaluate, and save JSON for a single PDF."""
-    pages, mode = extractor.extract(str(pdf_path))
-    budget_summary = extractor.vlm_budget.summary() if extractor.vlm_tables is not None else None
-    doc = parse_document(pages, str(pdf_path), mode)
-    doc.quality_report = evaluate_document(doc)
-    vlm_errors = [err for page in pages for err in page.extraction_errors]
-    if vlm_errors:
-        doc.quality_report["warnings"] = [*doc.quality_report["warnings"], *vlm_errors]
-    geometry_warnings = [w for page in pages for w in page.bbox_warnings]
-    overlap_total = sum(page.overlap_pairs for page in pages)
-    if geometry_warnings:
-        doc.quality_report["warnings"] = [*doc.quality_report["warnings"], *geometry_warnings]
-    if overlap_total:
-        doc.quality_report["warnings"] = [
-            *doc.quality_report["warnings"],
-            {
-                "code": "BLOCK_OVERLAP",
-                "count": overlap_total,
-                "message": f"{overlap_total} paire(s) de blocs natifs se chevauchent (boîtes conservées, aucune suppression).",
-            },
-        ]
-    vlm_notes = [f"page {page.num_page}: {note}" for page in pages for note in page.vlm_notes]
-    if vlm_notes or budget_summary is not None:
-        doc.quality_report["vlm"] = {"usage": budget_summary, "notes": vlm_notes}
+    doc, _pages, mode = extract_document(pdf_path, extractor)
 
     output_dir.mkdir(parents=True, exist_ok=True)
     out_path = output_dir / f"{pdf_path.stem}.json"

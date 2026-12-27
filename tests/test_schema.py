@@ -4,6 +4,8 @@ import json
 import os
 import unittest
 
+import jsonschema
+
 from src.models import Clause, DocumentMetadata, Element, ExtractedDocument, Section, TextBlock
 
 
@@ -13,6 +15,7 @@ class SchemaTests(unittest.TestCase):
         with open(schema_path, encoding="utf-8") as fh:
             schema = json.load(fh)
         self.assertIn("metadata", schema["required"])
+        self.assertEqual(schema["properties"]["metadata"]["properties"]["schema_version"]["type"], "string")
 
         doc = ExtractedDocument(
             metadata=DocumentMetadata(
@@ -55,9 +58,23 @@ class SchemaTests(unittest.TestCase):
             self.assertIn(key, doc)
         for key in schema["properties"]["metadata"]["required"]:
             self.assertIn(key, doc["metadata"])
+        self.assertEqual(doc["metadata"]["schema_version"], "1.2")
+        self.assertEqual(doc["metadata"]["page_sizes"], [])
         blk = doc["sections"][0]["block"][0]
         self.assertIsNone(blk["confidence"])
         self.assertEqual(blk["method"], "native")
+        self.assertEqual(blk["order"], 0)
+        self.assertIn("id", blk)
+        self.assertNotIn("line_bboxes", blk)
+
+        errors = list(jsonschema.Draft202012Validator(schema).iter_errors(doc))
+        self.assertEqual(errors, [])
+
+        invalid = json.loads(json.dumps(doc))
+        invalid["quality_report"]["warnings"][0]["unexpected"] = True
+        self.assertTrue(
+            list(jsonschema.Draft202012Validator(schema).iter_errors(invalid))
+        )
 
 
 if __name__ == "__main__":

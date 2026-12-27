@@ -8,10 +8,7 @@ from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import parse_qs, urlparse
 
-import numpy as np
-from PIL import Image
 import pymupdf as fitz
-from rapidocr import RapidOCR
 
 ROOT = Path(__file__).resolve().parent.parent
 if str(ROOT) not in sys.path:
@@ -19,15 +16,6 @@ if str(ROOT) not in sys.path:
 FRONTEND_DIR = ROOT / "frontend"
 OUTPUT_DIR = ROOT / "output"
 
-_OCR_ENGINE: RapidOCR | None = None
-_BBOX_CACHE: dict[tuple[str, int], dict] = {}
-
-
-def _get_ocr() -> RapidOCR:
-    global _OCR_ENGINE
-    if _OCR_ENGINE is None:
-        _OCR_ENGINE = RapidOCR()
-    return _OCR_ENGINE
 
 def _discover_docs() -> dict[str, Path]:
     docs: dict[str, Path] = {}
@@ -105,61 +93,6 @@ class ViewerHandler(SimpleHTTPRequestHandler):
             self.wfile.write(png_bytes)
             return
 
-        if parsed.path == "/api/bboxes":
-            doc_name = qs.get("doc", ["CG2SR"])[0]
-            page_num = int(qs.get("page", ["1"])[0])
-            cache_key = (doc_name, page_num)
-            if cache_key in _BBOX_CACHE:
-                self._send_json(_BBOX_CACHE[cache_key])
-                return
-
-            pdf_path = DOCS.get(doc_name)
-            if not pdf_path or not pdf_path.exists():
-                self.send_error(404, "PDF not found")
-                return
-            doc = fitz.open(str(pdf_path))
-            if page_num < 1 or page_num > len(doc):
-                doc.close()
-                self.send_error(400, "Page out of range")
-                return
-            page = doc[page_num - 1]
-            w, h = page.rect.width, page.rect.height
-            boxes = []
-            for b in page.get_text("blocks"):
-                x0, y0, x1, y1, text, _, btype = b
-                if btype == 0 and text.strip():
-                    boxes.append({
-                        "x0": round(x0 / w, 4),
-                        "y0": round(y0 / h, 4),
-                        "x1": round(x1 / w, 4),
-                        "y1": round(y1 / h, 4),
-                        "text": text.strip()[:120],
-                    })
-
-            if not boxes:
-                pix = page.get_pixmap(matrix=fitz.Matrix(150 / 72.0, 150 / 72.0), alpha=False)
-                img = Image.frombytes("RGB", [pix.width, pix.height], pix.samples)
-                res = _get_ocr()(np.array(img))
-                pw, ph = float(pix.width), float(pix.height)
-                if res and getattr(res, "boxes", None) is not None:
-                    for box, txt in zip(res.boxes, res.txts):
-                        xs = [pt[0] for pt in box]
-                        ys = [pt[1] for pt in box]
-                        if str(txt).strip():
-                            boxes.append({
-                                "x0": round(float(min(xs)) / pw, 4),
-                                "y0": round(float(min(ys)) / ph, 4),
-                                "x1": round(float(max(xs)) / pw, 4),
-                                "y1": round(float(max(ys)) / ph, 4),
-                                "text": str(txt).strip()[:120],
-                            })
-
-            doc.close()
-            payload = {"width": w, "height": h, "boxes": boxes}
-            _BBOX_CACHE[cache_key] = payload
-            self._send_json(payload)
-            return
-
         super().do_GET()
 
     def do_POST(self) -> None:
@@ -171,8 +104,6 @@ class ViewerHandler(SimpleHTTPRequestHandler):
             if not pdf_path or not pdf_path.exists():
                 self.send_error(404, "PDF not found")
                 return
-            for k in [k for k in _BBOX_CACHE if k[0] == doc_name]:
-                del _BBOX_CACHE[k]
             self._run_and_cache(pdf_path, doc_name)
             self._send_json({"doc": doc_name})
             return
@@ -196,14 +127,9 @@ class ViewerHandler(SimpleHTTPRequestHandler):
         self._send_json({"doc": safe_stem})
 
     def _run_and_cache(self, pdf_path: Path, stem: str) -> None:
-        from src.evaluator import evaluate_document
-        from src.extractor import HybridPDFExtractor
-        from src.parser import parse_document
+        from src.pipeline import extract_document
 
-        extractor = HybridPDFExtractor()
-        pages, mode = extractor.extract(str(pdf_path))
-        doc = parse_document(pages, str(pdf_path), mode)
-        doc.quality_report = evaluate_document(doc)
+        doc, _pages, _mode = extract_document(pdf_path)
         OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
         (OUTPUT_DIR / f"{stem}.json").write_text(
             json.dumps(doc.to_dict(), ensure_ascii=False, indent=2), encoding="utf-8"

@@ -175,13 +175,41 @@ def _merge_with_rects(lines: list[str], rects: list) -> tuple[list[str], list]:
     return merged, merged_rects
 
 
-def _fill_bbox(node) -> list | None:
-    """Boîte d'un nœud = union de son titre, de ses blocs, de ses tableaux et de ses enfants."""
-    parts = [node.bbox] + [b.bbox for b in node.block] + [t.bbox for t in node.tables]
+def _fill_page_boxes(node) -> list[dict]:
+    """Boîtes agrégées par page : titre + blocs + tableaux + descendants de la page.
+
+    Le champ `bbox` d'un nœud reste sa propre boîte (son titre) sur `num_page` ;
+    il ne mélange jamais les coordonnées de pages différentes.
+    """
+    per_page: dict[int, list] = {}
+
+    def add(page, box) -> None:
+        if page and box:
+            per_page.setdefault(int(page), []).append(box)
+
+    own_box = node.bbox
+    add(node.num_page, own_box)
+    for block in node.block:
+        add(block.num_page, block.bbox)
+    for table in node.tables:
+        add(table.num_page, table.bbox)
     for child in [*getattr(node, "clauses", []), *getattr(node, "elements", [])]:
-        parts.append(_fill_bbox(child))
-    node.bbox = union(parts)
-    return node.bbox
+        for child_box in _fill_page_boxes(child):
+            add(child_box["num_page"], child_box["bbox"])
+
+    page_boxes = []
+    for page in sorted(per_page):
+        box = union(per_page[page])
+        if box:
+            page_boxes.append({"num_page": page, "bbox": box})
+    node.page_boxes = page_boxes
+    if own_box is None:
+        own_box = next(
+            (item["bbox"] for item in page_boxes if item["num_page"] == node.num_page),
+            None,
+        )
+    node.bbox = own_box
+    return page_boxes
 
 
 def _is_toc_page(pages_lines: list[str]) -> bool:
@@ -215,6 +243,15 @@ def _extract_metadata(
         with open(pdf_path, "rb") as fh:
             sha256 = hashlib.sha256(fh.read()).hexdigest()
 
+    page_sizes = [
+        {
+            "num_page": page.num_page,
+            "width": round(float(page.width), 1),
+            "height": round(float(page.height), 1),
+        }
+        for page in pages
+    ]
+
     return DocumentMetadata(
         num_police_mere=pol_match.group(1) if pol_match else None,
         reference=ref_match.group(1) if ref_match else None,
@@ -222,6 +259,7 @@ def _extract_metadata(
         source_sha256=sha256,
         total_pages=len(pages),
         extraction_mode=mode,  # type: ignore[arg-type]
+        page_sizes=page_sizes,
     )
 
 
@@ -494,19 +532,23 @@ def parse_document(
 
     def append_block(tb: TextBlock) -> None:
         if current_element is not None:
-            current_element.block.append(tb)
+            node = current_element
         elif current_clause is not None:
-            current_clause.block.append(tb)
+            node = current_clause
         else:
-            ensure_section(tb.num_page).block.append(tb)
+            node = ensure_section(tb.num_page)
+        tb.order = len(node.block) + len(node.tables)
+        node.block.append(tb)
 
     def append_table(tbl: TableBlock) -> None:
         if current_element is not None:
-            current_element.tables.append(tbl)
+            node = current_element
         elif current_clause is not None:
-            current_clause.tables.append(tbl)
+            node = current_clause
         else:
-            ensure_section(tbl.num_page).tables.append(tbl)
+            node = ensure_section(tbl.num_page)
+        tbl.order = len(node.block) + len(node.tables)
+        node.tables.append(tbl)
 
     for page in pages:
         flow: list[TextBlock | TableBlock] = page.flow or [
@@ -555,6 +597,8 @@ def parse_document(
                         num_page=page.num_page,
                         confidence=confidence,
                         status=status,
+                        method=text_blocks[0].method,
+                        bbox=union(blk.bbox for blk in text_blocks),
                     )
                 )
             sections.append(toc_section)
@@ -591,6 +635,7 @@ def parse_document(
                     num_page=item.num_page,
                     confidence=item.confidence,
                     status=item.status,
+                    method=item.method,
                     bbox=union(buffer_rects),
                     line_bboxes=[r for r in buffer_rects if r is not None],
                 )
@@ -686,27 +731,38 @@ def parse_document(
 
     _normalize_document_titles(sections, _build_title_vocab(pages))
     _postprocess_hierarchy(sections, toc_article_parent)
-    for sec in sections:
-        _fill_bbox(sec)
     page_furniture = [
         {"text": blk.text, "num_page": blk.num_page, "role": "header_or_footer", "bbox": blk.bbox}
         for page in pages
         for blk in page.boilerplate
     ]
     num_re = re.compile(r"^\s*((?:Article|ANNEXE)\s+\d+|\d+(?:\.\d+)*|[IVXLCDM]+(?=\s*[-–:.]))\b", re.IGNORECASE)
+
+    def assign_content_ids(node) -> None:
+        for i, block in enumerate(node.block, 1):
+            block.id = f"{node.id}.b{i}"
+        for i, table in enumerate(node.tables, 1):
+            table.id = f"{node.id}.t{i}"
+
     for s_idx, sec in enumerate(sections, 1):
         sec.id = f"s{s_idx}"
         m = num_re.match(sec.titre)
         sec.numbering = m.group(1).strip() if m else None
+        assign_content_ids(sec)
         for c_idx, cls in enumerate(sec.clauses, 1):
             cls.id = f"{sec.id}.c{c_idx}"
             cls.parent_id = sec.id
             m = num_re.match(cls.titre)
             cls.numbering = m.group(1).strip() if m else None
+            assign_content_ids(cls)
             for e_idx, el in enumerate(cls.elements, 1):
                 el.id = f"{cls.id}.e{e_idx}"
                 el.parent_id = cls.id
                 m = num_re.match(el.titre)
                 el.numbering = m.group(1).strip() if m else None
+                assign_content_ids(el)
+
+    for sec in sections:
+        _fill_page_boxes(sec)
 
     return ExtractedDocument(metadata=metadata, sections=sections, page_furniture=page_furniture)

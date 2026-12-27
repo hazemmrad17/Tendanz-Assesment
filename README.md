@@ -28,7 +28,7 @@ python eval/run_eval.py
 ```
 
 Résultats actuels :
-- **Tests :** `42 passed`
+- **Tests :** `54 passed`
 - **CG3auto (natif, 28 pages) :** `section_recall = 1.0`, `article_parent_accuracy = 1.0` (`28/28`), `tables = 7/7`, `F1 = 0.9986`
 - **CG2SR (scanné, 5 pages) :** `section_recall = 1.0`, `clause_recall = 1.0`, `clause_precision = 1.0`, `mean_cer = 0.0047`
 
@@ -40,13 +40,15 @@ python frontend/server.py
 
 Ouvrir `http://localhost:8765` dans le navigateur :
 - Navigation par document (`CG2SR`, `CG3auto`, ou PDF importés via **Upload PDF**).
-- Miniatures de pages, zoom, et inspecteur structuré (`Section → Clause → Element → Content`).
-- Clic sur `⚠ alerte(s) — voir` pour sauter directement au bloc signalé.
+- Rendu piloté par le JSON v1.2 : coordonnées en points PDF, boîtes par page (`page_boxes`) et aucun rappel OCR côté visionneuse.
+- Inspecteur hiérarchique (`Section → Clause → Element → Content`) trié par `order`, avec survol et sélection synchronisés arbre ↔ PDF.
+- Calques **Blocs**, **Tableaux**, **Structure** et **En-têtes/pieds**, miniatures de pages et zoom.
+- La pastille `⚠ alerte(s) — voir` ouvre la liste des avertissements et permet de sauter à la page concernée.
 
 ## Structure du dépôt
 
-- `src/` : extracteur hybride (`extractor.py`), parseur hiérarchique (`parser.py`), modèles (`models.py`), évaluation (`evaluator.py`), politique/extraction VLM (`vlm_policy.py`, `vlm_tables.py`).
-- `schema/document.schema.json` : schéma JSON formel (v1.1) avec `id`, `parent_id`, `numbering`, `content[]`, `bbox` et `warnings[]` structurés.
+- `src/` : extracteur hybride (`extractor.py`), parseur hiérarchique (`parser.py`), pipeline partagé (`pipeline.py`), modèles (`models.py`), évaluation (`evaluator.py`), politique/extraction VLM (`vlm_policy.py`, `vlm_tables.py`).
+- `schema/document.schema.json` : schéma JSON formel (v1.2) avec `order`, `id`, `parent_id`, `numbering`, `page_sizes`, `page_boxes`, `warnings[]` structurés et sans fuite de `line_bboxes`.
 - `eval/` : références gold et script d'évaluation (`run_eval.py`).
-- `tests/` : suite de tests unitaires, invariants et géométrie (`42 passed`).
+- `tests/` : suite de tests unitaires, invariants, schéma et géométrie (`54 passed`).
 - `frontend/` : serveur local et interface Material 3 (`server.py`, `index.html`).

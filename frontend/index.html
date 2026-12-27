@@ -22,8 +22,6 @@
     import '@material/web/button/text-button.js';
     import '@material/web/icon/icon.js';
     import '@material/web/iconbutton/icon-button.js';
-    import '@material/web/select/outlined-select.js';
-    import '@material/web/select/select-option.js';
     import '@material/web/divider/divider.js';
   </script>
   <style>
@@ -35,12 +33,18 @@
       --md-sys-color-outline-variant: #dadce0;
       --md-sys-color-on-surface: #1f1f1f;
       --md-sys-color-on-surface-variant: #5f6368;
+      --c-section: #6750a4;
+      --c-clause: #0b57d0;
+      --c-element: #00796b;
+      --c-block: #455a64;
+      --c-table: #b26a00;
+      --c-furniture: #80868b;
+      --c-warning: #b06000;
+      --c-error: #b3261e;
       font-family: 'Roboto', sans-serif;
     }
 
-    * {
-      box-sizing: border-box;
-    }
+    * { box-sizing: border-box; }
 
     body {
       margin: 0;
@@ -64,472 +68,256 @@
       gap: 12px;
       flex-shrink: 0;
     }
-
-    .topbar-left,
-    .topbar-center,
-    .topbar-right {
-      display: flex;
-      align-items: center;
-      gap: 10px;
+    .topbar-left, .topbar-center, .topbar-right { display: flex; align-items: center; gap: 10px; }
+    .topbar-center { position: relative; }
+    .doc-meta { font-size: 13px; color: var(--md-sys-color-on-surface-variant); }
+    .warning-panel {
+      position: absolute; top: 42px; left: 50%; transform: translateX(-50%);
+      width: min(720px, 86vw); max-height: 360px; overflow-y: auto;
+      background: #ffffff; border: 1px solid var(--md-sys-color-outline-variant);
+      border-radius: 12px; box-shadow: 0 6px 24px rgba(0, 0, 0, 0.18);
+      padding: 6px; z-index: 200; display: flex; flex-direction: column; gap: 2px;
     }
-
-    .doc-meta {
-      font-size: 13px;
-      color: var(--md-sys-color-on-surface-variant);
+    .warning-panel[hidden] { display: none; }
+    .warning-item {
+      display: grid; grid-template-columns: auto 1fr auto; gap: 10px; align-items: start;
+      width: 100%; text-align: left; padding: 9px 10px; border: none; border-radius: 8px;
+      background: transparent; cursor: pointer; font-family: inherit; color: inherit;
     }
+    .warning-item:hover { background: #fef7e0; }
+    .warning-code { font-family: monospace; font-size: 11px; color: #b06000; white-space: nowrap; }
+    .warning-message { font-size: 12px; line-height: 1.4; color: #3c4043; }
+    .warning-page { font-size: 11px; color: #5f6368; white-space: nowrap; }
 
-    .m3-dropdown {
-      position: relative;
-      display: inline-block;
-    }
+    .m3-dropdown { position: relative; display: inline-block; }
     .m3-select {
-      min-width: 210px;
-      height: 38px;
-      padding: 0 34px 0 12px;
-      border: 1px solid #747775;
-      border-radius: 8px;
+      min-width: 210px; height: 38px; padding: 0 34px 0 12px;
+      border: 1px solid #747775; border-radius: 8px;
       background: #ffffff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='%235f6368'%3E%3Cpath d='M7 10l5 5 5-5z'/%3E%3C/svg%3E") no-repeat right 8px center;
-      font-family: 'Roboto', sans-serif;
-      font-size: 14px;
-      font-weight: 500;
-      color: #1f1f1f;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      user-select: none;
+      font-family: 'Roboto', sans-serif; font-size: 14px; font-weight: 500; color: #1f1f1f;
+      cursor: pointer; display: flex; align-items: center; user-select: none;
       transition: border-color 0.15s, box-shadow 0.15s, background-color 0.15s;
     }
-    .m3-select:hover {
-      border-color: #1f1f1f;
-      background-color: #f8f9fa;
-    }
-    .m3-dropdown.open .m3-select {
-      border-color: #1a73e8;
-      box-shadow: 0 0 0 1px #1a73e8;
-    }
+    .m3-select:hover { border-color: #1f1f1f; background-color: #f8f9fa; }
+    .m3-dropdown.open .m3-select { border-color: #1a73e8; box-shadow: 0 0 0 1px #1a73e8; }
     .m3-menu {
-      display: none;
-      position: absolute;
-      top: calc(100% + 4px);
-      left: 0;
-      min-width: 240px;
-      background: #f3f6fc;
-      border-radius: 12px;
-      padding: 6px;
-      box-shadow: 0 4px 16px rgba(0,0,0,0.16), 0 1px 4px rgba(0,0,0,0.08);
-      z-index: 100;
+      display: none; position: absolute; top: calc(100% + 4px); left: 0; min-width: 240px;
+      background: #f3f6fc; border-radius: 12px; padding: 6px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.16), 0 1px 4px rgba(0, 0, 0, 0.08); z-index: 100;
     }
-    .m3-dropdown.open .m3-menu {
-      display: block;
-    }
+    .m3-dropdown.open .m3-menu { display: block; }
     .m3-menu-item {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 10px 12px;
-      border-radius: 8px;
-      font-size: 14px;
-      font-weight: 500;
-      color: #1f1f1f;
-      cursor: pointer;
-      transition: background-color 0.12s;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 10px 12px; border-radius: 8px; font-size: 14px; font-weight: 500;
+      color: #1f1f1f; cursor: pointer; transition: background-color 0.12s;
     }
-    .m3-menu-item:hover {
-      background: #e1e5ea;
-    }
-    .m3-menu-item.selected {
-      background: #d3e3fd;
-      color: #041e49;
-    }
-    .m3-menu-item .material-symbols-outlined {
-      font-size: 18px;
-      color: #0b57d0;
-    }
+    .m3-menu-item:hover { background: #e1e5ea; }
+    .m3-menu-item.selected { background: #d3e3fd; color: #041e49; }
+    .m3-menu-item .material-symbols-outlined { font-size: 18px; color: #0b57d0; }
 
-    .m3-select:hover {
-      border-color: #1f1f1f;
-      background-color: #f8f9fa;
+    md-outlined-button, md-filled-button {
+      --md-outlined-button-container-shape: 8px; --md-filled-button-container-shape: 8px;
+      display: inline-flex; align-items: center; justify-content: center; height: 38px;
+      padding: 0 16px; border-radius: 8px; font-size: 14px; font-weight: 500;
+      cursor: pointer; user-select: none; white-space: nowrap;
     }
-
-    .m3-select:focus {
-      border-color: #1a73e8;
-      box-shadow: 0 0 0 1px #1a73e8;
+    md-outlined-button { border: 1px solid #747775; background: #ffffff; color: #1a73e8; }
+    md-outlined-button:hover { background: #f0f4f9; }
+    md-filled-button, #finishBtn {
+      --md-filled-button-container-color: #137333; --md-filled-button-label-text-color: #ffffff;
+      background: #137333; color: #ffffff; border: none;
     }
+    md-filled-button:hover, #finishBtn:hover { background: #0f5c29; }
 
-    .m3-select option {
-      font-family: 'Roboto', sans-serif;
-      font-size: 14px;
-      padding: 8px 12px;
-      background: #ffffff;
-      color: #1f1f1f;
-    }
+    /* Workspace */
+    .workspace { flex: 1; display: grid; grid-template-columns: 84px 1fr 520px; min-height: 0; }
 
-    md-outlined-button,
-    md-filled-button {
-      --md-outlined-button-container-shape: 8px;
-      --md-filled-button-container-shape: 8px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      height: 38px;
-      padding: 0 16px;
-      border-radius: 8px;
-      font-size: 14px;
-      font-weight: 500;
-      cursor: pointer;
-      user-select: none;
-      white-space: nowrap;
-    }
-
-    md-outlined-button {
-      border: 1px solid #747775;
-      background: #ffffff;
-      color: #1a73e8;
-    }
-
-    md-outlined-button:hover {
-      background: #f0f4f9;
-    }
-
-    md-filled-button,
-    #finishBtn {
-      --md-filled-button-container-color: #137333;
-      --md-filled-button-label-text-color: #ffffff;
-      background: #137333;
-      color: #ffffff;
-      border: none;
-    }
-
-    md-filled-button:hover,
-    #finishBtn:hover {
-      background: #0f5c29;
-    }
-
-    /* 3-Pane Workspace */
-    .workspace {
-      flex: 1;
-      display: grid;
-      grid-template-columns: 84px 1fr 480px;
-      min-height: 0;
-    }
-
-    /* Left Thumbnail Rail */
+    /* Thumbnail Rail */
     .thumb-rail {
-      background: var(--md-sys-color-surface);
-      border-right: 1px solid var(--md-sys-color-outline-variant);
-      overflow-y: auto;
-      padding: 10px 8px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      align-items: center;
+      background: var(--md-sys-color-surface); border-right: 1px solid var(--md-sys-color-outline-variant);
+      overflow-y: auto; padding: 10px 8px; display: flex; flex-direction: column;
+      gap: 10px; align-items: center;
     }
-
     .thumb-item {
-      width: 60px;
-      cursor: pointer;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 4px;
-      padding: 3px;
-      border-radius: 6px;
-      border: 2px solid transparent;
+      width: 60px; cursor: pointer; display: flex; flex-direction: column; align-items: center;
+      gap: 4px; padding: 3px; border-radius: 6px; border: 2px solid transparent;
     }
+    .thumb-item.active { border-color: #137333; background: #e6f4ea; }
+    .thumb-item img { width: 100%; border: 1px solid var(--md-sys-color-outline-variant); border-radius: 3px; display: block; }
+    .thumb-item span { font-size: 11px; color: var(--md-sys-color-on-surface-variant); font-weight: 500; }
 
-    .thumb-item.active {
-      border-color: #137333;
-      background: #e6f4ea;
-    }
-
-    .thumb-item img {
-      width: 100%;
-      border: 1px solid var(--md-sys-color-outline-variant);
-      border-radius: 3px;
-      display: block;
-    }
-
-    .thumb-item span {
-      font-size: 11px;
-      color: var(--md-sys-color-on-surface-variant);
-      font-weight: 500;
-    }
-
-    /* Center Document Canvas */
+    /* Canvas */
     .canvas-pane {
-      position: relative;
-      background: #e8eaed;
-      overflow: auto;
-      display: flex;
-      justify-content: center;
-      align-items: flex-start;
-      padding: 20px;
+      position: relative; background: #e8eaed; overflow: auto; display: flex;
+      justify-content: center; align-items: flex-start; padding: 20px 20px 96px;
     }
-
     .page-stage {
-      position: relative;
-      background: #ffffff;
-      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.14);
-      transform-origin: top center;
-      transition: transform 0.15s ease;
+      position: relative; width: 780px; max-width: 100%; background: #ffffff;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.14); transform-origin: top center;
+      transition: transform 0.15s ease; --inv-zoom: 1;
     }
-
-    .page-stage img {
-      display: block;
-      width: 100%;
-      height: auto;
-      max-width: 780px;
-    }
-
-    .bbox-overlay {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      pointer-events: none;
-    }
+    .page-stage img { display: block; width: 100%; height: auto; }
+    .bbox-overlay { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
 
     .bbox {
-      fill: rgba(255, 235, 59, 0.22);
-      stroke: #9aa0a6;
-      stroke-width: 0.18;
-      stroke-dasharray: 0.6 0.4;
+      --c: var(--c-block);
+      fill: none;
+      stroke: var(--c);
+      stroke-width: calc(1.35px * var(--inv-zoom, 1));
+      vector-effect: non-scaling-stroke;
       pointer-events: all;
       cursor: pointer;
+      opacity: 0.9;
+      transition: opacity 0.12s ease, stroke-width 0.12s ease;
     }
+    .bbox.type-section, .bbox.level-section { --c: var(--c-section); }
+    .bbox.type-clause, .bbox.level-clause { --c: var(--c-clause); }
+    .bbox.type-element, .bbox.level-element { --c: var(--c-element); }
+    .bbox.type-block { --c: var(--c-block); }
+    .bbox.type-table { --c: var(--c-table); }
+    .bbox.type-furniture { --c: var(--c-furniture); pointer-events: none; }
+    .bbox.status-low_confidence { stroke-dasharray: 5 3; }
+    .bbox.status-unreadable { stroke-dasharray: 2 3; stroke: var(--c-error); }
 
-    .bbox.type-section {
-      fill: rgba(123, 31, 162, 0.10);
-      stroke: #7b1fa2;
-    }
-
-    .bbox.type-clause {
-      fill: rgba(26, 115, 232, 0.12);
-      stroke: #1a73e8;
-    }
-
-    .bbox.type-table {
-      fill: rgba(230, 81, 0, 0.14);
-      stroke: #e65100;
-    }
-
-    .bbox.active {
-      fill: rgba(255, 235, 59, 0.48);
-      stroke: #137333;
-      stroke-width: 0.45;
-      stroke-dasharray: none;
-    }
-
-    /* Floating Dark Zoom Toolbar */
-    .zoom-bar {
-      position: fixed;
-      bottom: 20px;
-      left: calc(84px + (100vw - 564px) / 2);
-      transform: translateX(-50%);
-      background: #202124;
-      color: #ffffff;
-      border-radius: 8px;
-      padding: 4px 10px;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.28);
-      z-index: 20;
-      font-size: 13px;
-    }
-
-    .zoom-bar button {
-      background: transparent;
-      border: none;
-      color: #ffffff;
-      cursor: pointer;
-      padding: 4px 8px;
-      border-radius: 4px;
-      font-size: 14px;
-    }
-
-    .zoom-bar button:hover {
-      background: rgba(255, 255, 255, 0.12);
-    }
-
-    /* Right Review Inspector */
-    .inspector-pane {
-      background: var(--md-sys-color-surface);
-      border-left: 1px solid var(--md-sys-color-outline-variant);
-      display: flex;
-      flex-direction: column;
-      min-height: 0;
-    }
-
-    .inspector-header {
-      padding: 10px 16px;
-      border-bottom: 1px solid var(--md-sys-color-outline-variant);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 12px;
-      color: var(--md-sys-color-on-surface-variant);
-    }
-
-    .inspector-body {
-      flex: 1;
-      overflow-y: auto;
-      padding: 0 0 24px 0;
-    }
-
-    .group-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 12px 16px 8px;
-      background: #fafafa;
-      border-bottom: 1px solid #eceff1;
-      border-top: 1px solid #eceff1;
-      position: sticky;
-      top: 0;
-      z-index: 5;
-      cursor: pointer;
-      user-select: none;
-    }
-
-    .group-header:hover {
-      background: #f1f3f4;
-    }
-
-    .group-left {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      min-width: 0;
-    }
-
-    .group-chevron {
-      font-size: 18px;
-      color: #5f6368;
-      transition: transform 0.15s ease;
-    }
-
-    .group-block.collapsed .group-chevron {
-      transform: rotate(-90deg);
-    }
-
-    .group-block.collapsed .group-items {
+    .bbox.structure {
       display: none;
+      fill: none;
+      stroke-dasharray: 6 4;
+      stroke-width: calc(1.4px * var(--inv-zoom, 1));
+      pointer-events: stroke;
+      opacity: 0.7;
+    }
+    .bbox-overlay.show-structure .bbox.structure,
+    .bbox.structure.is-active,
+    .bbox.structure.is-ancestor,
+    .bbox.structure.is-hover { display: inline; }
+
+    .bbox.type-furniture { stroke-dasharray: 2 3; }
+    .bbox.is-dimmed { opacity: 0.16; }
+    .bbox.is-descendant { opacity: 0.9; stroke-width: calc(2px * var(--inv-zoom, 1)); }
+    .bbox.is-ancestor { opacity: 0.75; }
+    .bbox.is-active {
+      fill: var(--c);
+      fill-opacity: 0.16;
+      stroke-width: calc(2.6px * var(--inv-zoom, 1));
+      opacity: 1;
+    }
+    .bbox.structure.is-active { fill-opacity: 0.06; stroke-width: calc(2.4px * var(--inv-zoom, 1)); }
+    .bbox.is-hover {
+      fill: var(--c);
+      fill-opacity: 0.10;
+      stroke-width: calc(2.4px * var(--inv-zoom, 1));
+      opacity: 1;
+    }
+    .bbox-overlay.has-hover .bbox:not(.is-hover):not(.is-active):not(.is-ancestor):not(.is-descendant) {
+      opacity: 0.18;
     }
 
-    .group-count {
-      font-size: 11px;
-      color: #5f6368;
-      background: #e8eaed;
-      padding: 1px 6px;
-      border-radius: 10px;
+    /* Layer chips + zoom */
+    .layer-bar {
+      position: fixed; bottom: 64px; left: calc(84px + (100vw - 604px) / 2);
+      transform: translateX(-50%); background: rgba(255, 255, 255, 0.96);
+      border: 1px solid var(--md-sys-color-outline-variant); border-radius: 20px;
+      padding: 4px 8px; display: flex; align-items: center; gap: 4px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.14); z-index: 20; font-size: 12px;
     }
-
-    .group-title {
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--md-sys-color-on-surface);
-      max-width: 300px;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .group-action {
-      font-size: 12px;
-      color: #137333;
-      cursor: pointer;
-      font-weight: 500;
-      background: none;
-      border: none;
-      padding: 2px 6px;
-    }
-
-    .field-row {
-      display: grid;
-      grid-template-columns: 24px 130px 1fr;
-      gap: 8px;
-      padding: 10px 16px;
-      border-bottom: 1px solid #f1f3f4;
-      align-items: start;
-      cursor: pointer;
-      transition: background 0.1s;
-    }
-
-    .field-row:hover,
-    .field-row.active {
-      background: #f1f8e9;
-    }
-    .field-row.flagged {
-      background: #fef7e0;
-      border-left: 4px solid #f9ab00;
-      padding-left: 12px;
-    }
-
-    .status-icon {
-      font-size: 16px;
-      color: #137333;
-      margin-top: 2px;
-    }
-
-    .status-icon.pending {
-      color: #9aa0a6;
-    }
-
-    .field-label {
-      font-size: 12px;
+    .layer-chip {
+      display: inline-flex; align-items: center; gap: 4px; padding: 4px 9px;
+      border-radius: 14px; cursor: pointer; user-select: none; font-weight: 500;
       color: var(--md-sys-color-on-surface-variant);
-      line-height: 1.4;
-      word-break: break-word;
     }
+    .layer-chip:hover { background: #f1f3f4; }
+    .layer-chip input { accent-color: #1a73e8; margin: 0; }
+    .layer-chip:has(input:checked) { background: #e8f0fe; color: #174ea6; }
 
-    .field-meta {
-      display: flex;
-      gap: 4px;
-      margin-top: 4px;
-      flex-wrap: wrap;
+    .zoom-bar {
+      position: fixed; bottom: 20px; left: calc(84px + (100vw - 604px) / 2);
+      transform: translateX(-50%); background: #202124; color: #ffffff;
+      border-radius: 8px; padding: 4px 10px; display: flex; align-items: center; gap: 6px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.28); z-index: 20; font-size: 13px;
     }
+    .zoom-bar button {
+      background: transparent; border: none; color: #ffffff; cursor: pointer;
+      padding: 4px 8px; border-radius: 4px; font-size: 14px;
+    }
+    .zoom-bar button:hover { background: rgba(255, 255, 255, 0.12); }
 
-    .mini-tag {
-      font-size: 10px;
-      padding: 1px 5px;
-      border-radius: 4px;
-      background: #f1f3f4;
-      color: #5f6368;
+    /* Inspector / tree */
+    .inspector-pane {
+      background: var(--md-sys-color-surface); border-left: 1px solid var(--md-sys-color-outline-variant);
+      display: flex; flex-direction: column; min-height: 0;
     }
+    .inspector-header {
+      padding: 10px 16px; border-bottom: 1px solid var(--md-sys-color-outline-variant);
+      display: flex; justify-content: space-between; align-items: center; gap: 10px;
+      font-size: 12px; color: var(--md-sys-color-on-surface-variant);
+    }
+    #selectionInfo { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: #137333; font-weight: 500; }
+    .inspector-body { flex: 1; overflow-y: auto; padding: 0 0 24px 0; }
 
-    .field-value {
-      font-size: 13px;
-      line-height: 1.45;
-      color: var(--md-sys-color-on-surface);
-      white-space: pre-wrap;
+    .tree-node { border-bottom: 1px solid #eef1f3; }
+    .node-header {
+      display: flex; align-items: center; gap: 6px; padding: 9px 12px 9px 8px;
+      background: #fafbfc; border-top: 1px solid #eceff1; cursor: pointer; user-select: none;
+      position: sticky; top: 0; z-index: 4;
     }
+    .level-clause > .node-header { background: #f5f8fd; padding-left: 20px; }
+    .level-element > .node-header { background: #f6faf9; padding-left: 32px; }
+    .node-header:hover { background: #eef3f7; }
+    .chev-btn {
+      background: none; border: none; padding: 0; cursor: pointer; display: inline-flex;
+      color: #5f6368; border-radius: 50%; width: 24px; height: 24px; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .chev-btn:hover { background: #e1e5ea; }
+    .chev-btn .material-symbols-outlined { font-size: 18px; transition: transform 0.15s ease; }
+    .tree-node.collapsed > .node-header .chev-btn .material-symbols-outlined { transform: rotate(-90deg); }
+    .tree-node.collapsed > .node-body { display: none; }
+    .node-title { font-size: 13px; font-weight: 700; color: var(--md-sys-color-on-surface); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; flex: 1; }
+    .level-clause > .node-header .node-title { font-weight: 600; }
+    .level-element > .node-header .node-title { font-weight: 500; }
+    .node-meta { font-size: 11px; color: #5f6368; white-space: nowrap; }
 
-    .field-value[contenteditable="true"]:focus {
-      outline: 2px solid #1a73e8;
-      border-radius: 4px;
-      padding: 2px 4px;
-      background: #ffffff;
+    .level-badge, .mini-tag {
+      font-size: 10px; padding: 1px 6px; border-radius: 8px; font-weight: 600;
+      background: #eef1f3; color: #5f6368; white-space: nowrap;
     }
+    .level-badge.level-section, .mini-tag.kind-section { background: #f0e9fa; color: var(--c-section); }
+    .level-badge.level-clause, .mini-tag.kind-clause { background: #e8f0fe; color: var(--c-clause); }
+    .level-badge.level-element, .mini-tag.kind-element { background: #e0f2f0; color: var(--c-element); }
+    .mini-tag.kind-block { background: #eceff1; color: var(--c-block); }
+    .mini-tag.kind-table { background: #fff1dc; color: var(--c-table); }
 
-    table.mini-table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 11px;
-      margin-top: 4px;
-    }
+    .node-header.relation-active { background: #e6f4ea; box-shadow: inset 3px 0 0 #137333; }
+    .node-header.relation-ancestor { background: #f1f8e9; }
+    .node-header.relation-descendant { background: #f8fbf6; }
 
-    table.mini-table th,
-    table.mini-table td {
-      border: 1px solid #dadce0;
-      padding: 3px 5px;
-      text-align: left;
+    .leaf-row {
+      display: grid; grid-template-columns: 22px 1fr; gap: 6px;
+      padding: 8px 12px 8px 26px; border-top: 1px solid #f4f6f7;
+      cursor: pointer; transition: background 0.1s; align-items: start;
     }
-
-    table.mini-table th {
-      background: #f8f9fa;
-      font-weight: 600;
+    .level-clause .leaf-row { padding-left: 38px; }
+    .level-element .leaf-row { padding-left: 52px; }
+    .leaf-row:hover, .leaf-row.hovered { background: #f1f8e9; }
+    .leaf-row.relation-active { background: #e6f4ea; box-shadow: inset 3px 0 0 #137333; }
+    .leaf-row.relation-ancestor { background: #f6fbf3; }
+    .leaf-row.relation-descendant { background: #f7fbf4; }
+    .status-icon { font-size: 16px; color: #137333; margin-top: 2px; }
+    .status-icon.pending { color: #f9ab00; }
+    .status-icon.unreadable { color: var(--c-error); }
+    .leaf-body { min-width: 0; }
+    .leaf-meta { display: flex; gap: 4px; flex-wrap: wrap; margin-bottom: 4px; align-items: center; }
+    .id-tag { font-family: monospace; font-weight: 400; }
+    .leaf-text {
+      font-size: 13px; line-height: 1.45; white-space: pre-wrap; word-break: break-word;
+      color: var(--md-sys-color-on-surface); border-radius: 4px; padding: 1px 2px;
     }
+    .leaf-text[contenteditable="true"]:focus { outline: 2px solid #1a73e8; background: #ffffff; }
+    .leaf-table-wrap { overflow-x: auto; }
+    table.mini-table { width: 100%; border-collapse: collapse; font-size: 11px; margin-top: 2px; }
+    table.mini-table th, table.mini-table td { border: 1px solid #dadce0; padding: 3px 5px; text-align: left; vertical-align: top; }
+    table.mini-table th { background: #f8f9fa; font-weight: 600; }
   </style>
 </head>
 
@@ -546,6 +334,7 @@
     </div>
     <div class="topbar-center">
       <span id="qualitySummary" class="doc-meta">Chargement...</span>
+      <div class="warning-panel" id="warningPanel" hidden></div>
     </div>
     <div class="topbar-right">
       <md-outlined-button id="exportBtn">Export JSON</md-outlined-button>
@@ -559,8 +348,16 @@
     <section class="canvas-pane">
       <div class="page-stage" id="pageStage">
         <img id="pageImg" alt="PDF Page" />
-        <svg class="bbox-overlay" id="bboxSvg" viewBox="0 0 100 100" preserveAspectRatio="none"></svg>
+        <svg class="bbox-overlay" id="bboxSvg" preserveAspectRatio="none"></svg>
       </div>
+
+      <div class="layer-bar" id="layerBar">
+        <label class="layer-chip"><input type="checkbox" data-layer="blocks" checked /> Blocs</label>
+        <label class="layer-chip"><input type="checkbox" data-layer="tables" checked /> Tableaux</label>
+        <label class="layer-chip"><input type="checkbox" data-layer="structure" /> Structure</label>
+        <label class="layer-chip"><input type="checkbox" data-layer="furniture" /> En-têtes/pieds</label>
+      </div>
+
       <div class="zoom-bar">
         <button id="zoomOut" title="Zoom out">−</button>
         <span id="zoomLabel">100%</span>
@@ -572,6 +369,7 @@
     <aside class="inspector-pane">
       <div class="inspector-header">
         <span id="pageTitle">Page 1</span>
+        <span id="selectionInfo"></span>
       </div>
       <div class="inspector-body" id="extractedContainer"></div>
     </aside>
@@ -588,17 +386,37 @@
     const extractedContainer = document.getElementById('extractedContainer');
     const qualitySummary = document.getElementById('qualitySummary');
     const pageTitle = document.getElementById('pageTitle');
+    const selectionInfo = document.getElementById('selectionInfo');
     const zoomLabel = document.getElementById('zoomLabel');
+    const layerBar = document.getElementById('layerBar');
+    const warningPanel = document.getElementById('warningPanel');
 
     let currentDoc = 'CG2SR';
     let currentPage = 1;
     let totalPages = 1;
     let docJson = null;
-    let allItems = [];
     let zoom = 1.0;
+
+    let pageSizes = new Map();
+    let sectionsTree = [];
+    const nodeById = new Map();
+    const leafById = new Map();
+    const allLeaves = [];
+    const allNodes = [];
+    let selectedId = null;
+    const layers = { blocks: true, tables: true, structure: false, furniture: false };
+
+    const esc = (value) => String(value ?? '').replace(/[&<>"']/g, (ch) => ({
+      '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
+    }[ch]));
+
+    function kindLabel(kind) {
+      return { section: 'Section', clause: 'Clause', element: 'Élément', block: 'Bloc', table: 'Tableau' }[kind] || kind;
+    }
 
     function applyZoom() {
       pageStage.style.transform = `scale(${zoom})`;
+      pageStage.style.setProperty('--inv-zoom', String(1 / zoom));
       zoomLabel.textContent = `${Math.round(zoom * 100)}%`;
     }
     document.getElementById('zoomIn').addEventListener('click', () => { zoom = Math.min(2.0, zoom + 0.15); applyZoom(); });
@@ -609,13 +427,17 @@
       e.stopPropagation();
       docDropdown.classList.toggle('open');
     });
-    document.addEventListener('click', () => docDropdown.classList.remove('open'));
+    document.addEventListener('click', () => {
+      docDropdown.classList.remove('open');
+      warningPanel.hidden = true;
+    });
+    warningPanel.addEventListener('click', (event) => event.stopPropagation());
 
     function renderDocMenu(docs) {
       docSelectBtn.textContent = currentDoc;
       docMenu.innerHTML = docs.map(d => `
-        <div class="m3-menu-item ${d === currentDoc ? 'selected' : ''}" data-doc="${d}">
-          <span>${d}</span>
+        <div class="m3-menu-item ${d === currentDoc ? 'selected' : ''}" data-doc="${esc(d)}">
+          <span>${esc(d)}</span>
           ${d === currentDoc ? '<span class="material-symbols-outlined">check</span>' : ''}
         </div>
       `).join('');
@@ -637,50 +459,397 @@
       await loadDocument();
     }
 
+    function buildModel() {
+      pageSizes = new Map();
+      for (const size of (docJson.metadata?.page_sizes || [])) {
+        pageSizes.set(Number(size.num_page), { width: Number(size.width), height: Number(size.height) });
+      }
+      sectionsTree = [];
+      nodeById.clear();
+      leafById.clear();
+      allLeaves.length = 0;
+      allNodes.length = 0;
+
+      const makeLeaf = (item, kind, parent, fallbackIndex) => {
+        const id = item.id || `${parent.id}.${kind === 'table' ? 't' : 'b'}_${fallbackIndex}`;
+        item.id = id;
+        const leaf = {
+          id, kind, data: item, parent,
+          num_page: Number(item.num_page || 1),
+          bbox: Array.isArray(item.bbox) ? item.bbox : null,
+          order: Number.isFinite(Number(item.order)) ? Number(item.order) : 0,
+          text: item.text ?? '',
+        };
+        leafById.set(id, leaf);
+        allLeaves.push(leaf);
+        return leaf;
+      };
+
+      const makeNode = (data, kind, parent) => {
+        const node = {
+          id: data.id || `${kind}-${allNodes.length}`,
+          kind, data, parent,
+          num_page: Number(data.num_page || 1),
+          content: [], children: [],
+        };
+        data.id = node.id;
+        nodeById.set(node.id, node);
+        allNodes.push(node);
+        const blocks = (data.block || []).map((item, i) => makeLeaf(item, 'block', node, i + 1));
+        const tables = (data.tables || []).map((item, i) => makeLeaf(item, 'table', node, i + 1));
+        node.content = [...blocks, ...tables].sort((a, b) => {
+          if (a.order !== b.order) return a.order - b.order;
+          return a.kind === 'block' ? -1 : 1;
+        });
+        return node;
+      };
+
+      for (const sec of (docJson.sections || [])) {
+        const secNode = makeNode(sec, 'section', null);
+        for (const cl of (sec.clauses || [])) {
+          const clauseNode = makeNode(cl, 'clause', secNode);
+          secNode.children.push(clauseNode);
+          for (const el of (cl.elements || [])) {
+            const elementNode = makeNode(el, 'element', clauseNode);
+            clauseNode.children.push(elementNode);
+          }
+        }
+        sectionsTree.push(secNode);
+      }
+    }
+
+    function tableHtml(table) {
+      const headers = (table.headers || []).map(h => `<th>${esc(h)}</th>`).join('');
+      const rows = (table.rows || []).map(r => `<tr>${(r || []).map(c => `<td>${esc(c)}</td>`).join('')}</tr>`).join('');
+      return `<div class="leaf-table-wrap"><table class="mini-table"><thead><tr>${headers}</tr></thead><tbody>${rows}</tbody></table></div>`;
+    }
+
+    function renderTree() {
+      if (!docJson) return;
+      const leafRow = (leaf) => {
+        const status = leaf.data.status || 'ok';
+        const isOk = status === 'ok';
+        const icon = isOk ? 'check' : (status === 'unreadable' ? 'error' : 'help');
+        const iconClass = isOk ? '' : (status === 'unreadable' ? 'unreadable' : 'pending');
+        const conf = leaf.data.confidence != null ? Number(leaf.data.confidence).toFixed(3) : 'natif';
+        const method = leaf.data.method || leaf.data.extraction_method || 'native';
+        const valueHtml = leaf.kind === 'table'
+          ? tableHtml(leaf.data)
+          : `<div class="leaf-text" contenteditable="true" data-edit-id="${esc(leaf.id)}">${esc(leaf.text)}</div>`;
+        return `
+          <div class="leaf-row" data-select="${esc(leaf.id)}" data-leaf-id="${esc(leaf.id)}">
+            <span class="material-symbols-outlined status-icon ${iconClass}">${icon}</span>
+            <div class="leaf-body">
+              <div class="leaf-meta">
+                <span class="mini-tag kind-${leaf.kind}">${kindLabel(leaf.kind)}</span>
+                <span class="mini-tag">p.${leaf.num_page}</span>
+                <span class="mini-tag">${esc(method)}</span>
+                <span class="mini-tag">${conf}</span>
+                <span class="mini-tag id-tag">${esc(leaf.id)}</span>
+              </div>
+              ${valueHtml}
+            </div>
+          </div>`;
+      };
+
+      const renderNode = (node) => {
+        const count = leafCount(node);
+        return `
+          <div class="tree-node level-${node.kind}" data-node-id="${esc(node.id)}">
+            <div class="node-header" data-select="${esc(node.id)}">
+              <button class="chev-btn" type="button" title="Plier/déplier" data-toggle>
+                <span class="material-symbols-outlined">expand_more</span>
+              </button>
+              <span class="level-badge level-${node.kind}">${kindLabel(node.kind)}</span>
+              <span class="node-title" title="${esc(node.data.titre || '')}">${esc(node.data.titre || '(sans titre)')}</span>
+              <span class="node-meta">p.${node.num_page} · ${count}</span>
+            </div>
+            <div class="node-body">
+              ${node.content.map(leafRow).join('')}
+              ${node.children.map(renderNode).join('')}
+            </div>
+          </div>`;
+      };
+
+      extractedContainer.innerHTML = sectionsTree.map(renderNode).join('') ||
+        '<p style="padding:16px;color:#5f6368;">Aucun contenu extrait.</p>';
+
+      extractedContainer.querySelectorAll('[data-toggle]').forEach(btn => {
+        btn.addEventListener('click', (event) => {
+          event.stopPropagation();
+          btn.closest('.tree-node')?.classList.toggle('collapsed');
+        });
+      });
+      extractedContainer.querySelectorAll('.node-header[data-select]').forEach(header => {
+        const id = header.dataset.select;
+        header.addEventListener('click', () => selectItem(id, { switchPage: true, scrollTree: false }));
+        header.addEventListener('mouseenter', () => setHover(id, true));
+        header.addEventListener('mouseleave', () => setHover(id, false));
+      });
+      extractedContainer.querySelectorAll('.leaf-row[data-select]').forEach(row => {
+        const id = row.dataset.select;
+        row.addEventListener('click', (event) => {
+          if (event.target.closest('[contenteditable="true"]') && event.detail > 1) return;
+          selectItem(id, { switchPage: true, scrollTree: false });
+        });
+        row.addEventListener('mouseenter', () => setHover(id, true));
+        row.addEventListener('mouseleave', () => setHover(id, false));
+      });
+      extractedContainer.querySelectorAll('[data-edit-id]').forEach(el => {
+        el.addEventListener('input', () => {
+          const leaf = leafById.get(el.dataset.editId);
+          if (leaf) {
+            leaf.text = el.textContent || '';
+            leaf.data.text = leaf.text;
+          }
+        });
+      });
+      applyTreeSelection();
+    }
+
+    function leafCount(node) {
+      return node.content.length + node.children.reduce((sum, child) => sum + leafCount(child), 0);
+    }
+
+    function parentOf(id) {
+      return (leafById.get(id) || nodeById.get(id))?.parent || null;
+    }
+
+    function isAncestorOf(ancestorId, descendantId) {
+      if (!ancestorId || !descendantId || ancestorId === descendantId) return false;
+      let current = parentOf(descendantId);
+      while (current) {
+        if (current.id === ancestorId) return true;
+        current = current.parent;
+      }
+      return false;
+    }
+
+    function relationToSelection(id) {
+      if (!selectedId || !id) return null;
+      if (id === selectedId) return 'active';
+      if (isAncestorOf(id, selectedId)) return 'ancestor';
+      if (isAncestorOf(selectedId, id)) return 'descendant';
+      return null;
+    }
+
+    function applyTreeSelection() {
+      extractedContainer.querySelectorAll('[data-select]').forEach(el => {
+        const relation = relationToSelection(el.dataset.select);
+        el.classList.toggle('relation-active', relation === 'active');
+        el.classList.toggle('relation-ancestor', relation === 'ancestor');
+        el.classList.toggle('relation-descendant', relation === 'descendant');
+      });
+      if (!selectedId) {
+        selectionInfo.textContent = '';
+        return;
+      }
+      const leaf = leafById.get(selectedId);
+      const node = nodeById.get(selectedId);
+      selectionInfo.textContent = leaf ? `${leaf.id}` : (node ? `${node.id} · ${node.data.titre || ''}` : selectedId);
+    }
+
+    function revealTreeRow(id) {
+      const row = extractedContainer.querySelector(`[data-select="${CSS.escape(id)}"]`);
+      if (!row) return;
+      let el = row;
+      while (el) {
+        if (el.classList?.contains('tree-node')) el.classList.remove('collapsed');
+        el = el.parentElement;
+      }
+      requestAnimationFrame(() => row.scrollIntoView({ behavior: 'smooth', block: 'center' }));
+    }
+
+    async function selectItem(id, { switchPage = true, scrollTree = true } = {}) {
+      if (!leafById.has(id) && !nodeById.has(id)) return;
+      selectedId = id;
+      applyTreeSelection();
+      const leaf = leafById.get(id);
+      const node = nodeById.get(id);
+      const targetPage = leaf ? leaf.num_page : (node ? node.num_page : currentPage);
+      if (switchPage && targetPage !== currentPage) {
+        currentPage = targetPage;
+        renderThumbnails();
+        await renderPage();
+      } else {
+        renderOverlay();
+      }
+      if (scrollTree) revealTreeRow(id);
+    }
+
+    function setHover(id, on) {
+      if (!id) return;
+      bboxSvg.classList.toggle('has-hover', on);
+      bboxSvg.querySelectorAll(`.bbox[data-id="${CSS.escape(id)}"]`).forEach(rect => {
+        rect.classList.toggle('is-hover', on);
+      });
+      extractedContainer.querySelectorAll(`[data-select="${CSS.escape(id)}"]`).forEach(row => {
+        row.classList.toggle('hovered', on);
+      });
+    }
+
+    function nodeBoxForPage(node, page) {
+      const explicit = (node.data.page_boxes || []).find(item => Number(item.num_page) === page);
+      if (explicit && Array.isArray(explicit.bbox)) return explicit.bbox;
+      const boxes = [];
+      if (Number(node.data.num_page) === page && Array.isArray(node.data.bbox)) boxes.push(node.data.bbox);
+      for (const leaf of node.content) {
+        if (leaf.num_page === page && leaf.bbox) boxes.push(leaf.bbox);
+      }
+      for (const child of node.children) {
+        const childBox = nodeBoxForPage(child, page);
+        if (childBox) boxes.push(childBox);
+      }
+      if (!boxes.length) return null;
+      return [
+        Math.min(...boxes.map(b => b[0])), Math.min(...boxes.map(b => b[1])),
+        Math.max(...boxes.map(b => b[2])), Math.max(...boxes.map(b => b[3])),
+      ];
+    }
+
+    function renderOverlay() {
+      if (!docJson) return;
+      const size = pageSizes.get(currentPage) || { width: 595.28, height: 841.89 };
+      bboxSvg.setAttribute('viewBox', `0 0 ${size.width} ${size.height}`);
+      bboxSvg.setAttribute('preserveAspectRatio', 'none');
+      bboxSvg.classList.toggle('show-structure', layers.structure);
+      bboxSvg.classList.remove('has-hover');
+
+      const rectHtml = (entry, extraClass = '') => {
+        const relation = relationToSelection(entry.id);
+        const classes = ['bbox', ...extraClass.split(' ').filter(Boolean)];
+        if (entry.structure) classes.push('structure', `level-${entry.kind}`);
+        else classes.push(`type-${entry.kind}`);
+        if (entry.status) classes.push(`status-${entry.status}`);
+        if (relation) classes.push(`is-${relation}`);
+        else if (selectedId && entry.id) classes.push('is-dimmed');
+        const [x0, y0, x1, y1] = entry.bbox;
+        return `<rect class="${classes.join(' ')}" data-id="${esc(entry.id || '')}" x="${x0}" y="${y0}" width="${Math.max(0.2, x1 - x0)}" height="${Math.max(0.2, y1 - y0)}"></rect>`;
+      };
+
+      const parts = [];
+      parts.push('<g class="layer layer-furniture">');
+      if (layers.furniture) {
+        for (const item of (docJson.page_furniture || [])) {
+          if (Number(item.num_page) === currentPage && Array.isArray(item.bbox)) {
+            parts.push(rectHtml({ kind: 'furniture', bbox: item.bbox, id: null }, 'furniture'));
+          }
+        }
+      }
+      parts.push('</g>');
+
+      parts.push('<g class="layer layer-structure">');
+      for (const node of allNodes) {
+        const box = nodeBoxForPage(node, currentPage);
+        if (box) parts.push(rectHtml({ kind: node.kind, id: node.id, structure: true, bbox: box }, ''));
+      }
+      parts.push('</g>');
+
+      const leaves = allLeaves.filter(leaf => leaf.num_page === currentPage && leaf.bbox &&
+        ((leaf.kind === 'block' && layers.blocks) || (leaf.kind === 'table' && layers.tables)));
+      const rank = (leaf) => {
+        const relation = relationToSelection(leaf.id);
+        if (relation === 'active') return 3;
+        if (relation === 'descendant' || relation === 'ancestor') return 2;
+        return selectedId ? 0 : 1;
+      };
+      leaves.sort((a, b) => rank(a) - rank(b));
+      parts.push('<g class="layer layer-leaves">');
+      for (const leaf of leaves) {
+        parts.push(rectHtml({
+          kind: leaf.kind, id: leaf.id, bbox: leaf.bbox,
+          status: leaf.data.status || 'ok',
+        }, 'leaf'));
+      }
+      parts.push('</g>');
+      bboxSvg.innerHTML = parts.join('');
+
+      bboxSvg.querySelectorAll('.bbox[data-id]').forEach(rect => {
+        const id = rect.dataset.id;
+        if (!id) return;
+        rect.addEventListener('mouseenter', () => setHover(id, true));
+        rect.addEventListener('mouseleave', () => setHover(id, false));
+        rect.addEventListener('click', (event) => {
+          event.stopPropagation();
+          selectItem(id, { switchPage: false, scrollTree: true });
+        });
+      });
+    }
+
     async function loadDocument() {
       const res = await fetch(`/api/json?doc=${encodeURIComponent(currentDoc)}`);
       docJson = await res.json();
       totalPages = docJson.metadata.total_pages || 1;
       currentPage = 1;
+      selectedId = null;
+      buildModel();
+
       const qr = docJson.quality_report || {};
-      const warnCount = (qr.warnings || []).length;
-      const schemaVer = docJson.metadata.schema_version || '1.0';
-      const warnTitle = (qr.warnings || []).map(w => w.message || w.code).join('\n');
-      qualitySummary.innerHTML = `${docJson.metadata.source_file} · Schema v${schemaVer} · ${docJson.metadata.extraction_mode} · Confiance: ${qr.overall_confidence ?? 'N/A'}${warnCount ? ` · <button id="warnPill" title="${warnTitle.replace(/"/g, '&quot;')}" style="background:#fef7e0;color:#b06000;border:1px solid #f9ab00;border-radius:12px;padding:2px 8px;font-size:12px;font-weight:500;cursor:pointer;">⚠ ${warnCount} alerte(s) — voir</button>` : ''}`;
+      const warnings = qr.warnings || [];
+      const warnCount = warnings.length;
+      const schemaVer = docJson.metadata.schema_version || '1.2';
+      const warnTitle = warnings.map(w => w.message || w.code).join('\n');
+      qualitySummary.innerHTML = `${esc(docJson.metadata.source_file)} · Schema v${esc(schemaVer)} · ${esc(docJson.metadata.extraction_mode)} · Confiance: ${qr.overall_confidence ?? 'N/A'}${warnCount ? ` · <button id="warnPill" title="${esc(warnTitle)}" style="background:#fef7e0;color:#b06000;border:1px solid #f9ab00;border-radius:12px;padding:2px 8px;font-size:12px;font-weight:500;cursor:pointer;">⚠ ${warnCount} alerte(s) — voir</button>` : ''}`;
+      warningPanel.hidden = true;
+      renderWarningPanel(warnings);
       const warnPill = document.getElementById('warnPill');
       if (warnPill) {
-        warnPill.addEventListener('click', async () => {
-          let suspectIdx = allItems.findIndex(it => it.status && it.status !== 'ok');
-          if (suspectIdx < 0 && qr.warnings && qr.warnings.length) {
-            const msg = qr.warnings[0].message || '';
-            const m = msg.match(/'([^']+)'/);
-            if (m) {
-              const needle = m[1].toLowerCase();
-              suspectIdx = allItems.findIndex(it => (it.text || '').toLowerCase().includes(needle));
-            }
-          }
-          if (suspectIdx < 0) return;
-          const targetPage = Number(allItems[suspectIdx].num_page || 1);
-          if (targetPage !== currentPage) {
-            currentPage = targetPage;
-            renderThumbnails();
-            await renderPage();
-          }
-          extractedContainer.querySelectorAll('.field-row.flagged').forEach(el => el.classList.remove('flagged'));
-          const row = extractedContainer.querySelector(`.field-row[data-idx="${suspectIdx}"]`);
-          if (row) {
-            const grp = row.closest('.group-block');
-            if (grp) grp.classList.remove('collapsed');
-            row.classList.add('flagged');
-            row.scrollIntoView({ behavior: 'smooth', block: 'center' });
-            highlightPair(String(suspectIdx), null, true);
-          }
+        warnPill.addEventListener('click', (event) => {
+          event.stopPropagation();
+          warningPanel.hidden = !warningPanel.hidden;
         });
       }
+
+      applyZoom();
       renderThumbnails();
-      allItems = collectAllItems();
-      renderInspector(allItems);
+      renderTree();
       await renderPage();
+    }
+
+    function warningPages(warning) {
+      const raw = Array.isArray(warning.pages) ? warning.pages : [];
+      const pages = raw.map(Number).filter(page => Number.isInteger(page) && page > 0);
+      if (pages.length) return [...new Set(pages)];
+      const single = Number(warning.num_page ?? warning.page ?? 0);
+      return Number.isInteger(single) && single > 0 ? [single] : [];
+    }
+
+    function renderWarningPanel(warnings) {
+      warningPanel.innerHTML = warnings.map((warning, index) => {
+        const pages = warningPages(warning);
+        const pageLabel = pages.length ? pages.map(page => `p.${page}`).join(', ') : '';
+        return `
+          <button class="warning-item" type="button" data-warning-index="${index}">
+            <span class="warning-code">${esc(warning.code || 'ALERTE')}</span>
+            <span class="warning-message">${esc(warning.message || '')}</span>
+            <span class="warning-page">${esc(pageLabel)}</span>
+          </button>`;
+      }).join('');
+      warningPanel.querySelectorAll('.warning-item').forEach(item => {
+        item.addEventListener('click', () => {
+          const warning = warnings[Number(item.dataset.warningIndex)];
+          jumpToWarning(warning);
+          warningPanel.hidden = true;
+        });
+      });
+    }
+
+    function jumpToWarning(warning) {
+      if (!warning) return;
+      if (warning.target_id && (leafById.has(warning.target_id) || nodeById.has(warning.target_id))) {
+        selectItem(warning.target_id, { switchPage: true, scrollTree: true });
+        return;
+      }
+      const pages = warningPages(warning);
+      const page = pages[0] ?? 0;
+      if (page && page !== currentPage) {
+        currentPage = page;
+        renderThumbnails();
+        renderPage();
+        return;
+      }
+      const suspect = allLeaves.find(leaf => leaf.data.status && leaf.data.status !== 'ok');
+      if (suspect) selectItem(suspect.id, { switchPage: true, scrollTree: true });
     }
 
     function renderThumbnails() {
@@ -692,194 +861,26 @@
         </div>
       `).join('');
       thumbRail.querySelectorAll('.thumb-item').forEach(el => {
-        el.addEventListener('click', () => {
+        el.addEventListener('click', async () => {
           currentPage = Number(el.dataset.page);
           renderThumbnails();
-          renderPage();
+          await renderPage();
         });
       });
-    }
-
-    function collectAllItems() {
-      const items = [];
-      const pushNode = (node, kind, groupTitle, label) => {
-        const prefix = node.id ? `[${node.id}] ` : '';
-        if (Array.isArray(node.content) && node.content.length) {
-          for (const c of node.content) {
-            items.push({ ...c, type: c.type === 'table' ? 'table' : 'block', kind: c.type === 'table' ? 'table' : kind, group: groupTitle, label: prefix + label });
-          }
-          return;
-        }
-        for (const b of (node.block || [])) items.push({ type: 'block', kind, group: groupTitle, label: prefix + label, ...b });
-        for (const t of (node.tables || [])) items.push({ type: 'table', kind: 'table', group: groupTitle, label: prefix + label, ...t });
-      };
-      for (const sec of (docJson.sections || [])) {
-        pushNode(sec, 'section', sec.titre, sec.titre);
-        for (const cl of (sec.clauses || [])) {
-          pushNode(cl, 'clause', sec.titre, cl.titre);
-          for (const el of (cl.elements || [])) {
-            pushNode(el, 'block', sec.titre, `${cl.titre} › ${el.titre}`);
-          }
-        }
-      }
-      return items;
-    }
-
-    function renderInspector(items) {
-      if (!items.length) {
-        extractedContainer.innerHTML = '<p style="padding:16px;color:#5f6368;">Aucun bloc extrait pour cette page.</p>';
-        return;
-      }
-      const groups = new Map();
-      items.forEach((item, idx) => {
-        if (!groups.has(item.group)) groups.set(item.group, []);
-        groups.get(item.group).push({ item, idx });
-      });
-      let html = '';
-      for (const [groupTitle, entries] of groups.entries()) {
-        html += `
-          <div class="group-block">
-            <div class="group-header">
-              <div class="group-left">
-                <span class="material-symbols-outlined group-chevron">expand_more</span>
-                <span class="group-title" title="${groupTitle}">${groupTitle}</span>
-              </div>
-              <span class="group-count">${entries.length}</span>
-            </div>
-            <div class="group-items">
-        `;
-        for (const { item, idx } of entries) {
-          const isOk = item.status === 'ok';
-          const conf = item.confidence != null ? item.confidence : 'natif';
-          const method = item.method || item.extraction_method || 'native';
-          const valueHtml = item.type === 'table'
-            ? `<table class="mini-table">
-                <thead><tr>${(item.headers || []).map(h => `<th>${h}</th>`).join('')}</tr></thead>
-                <tbody>${(item.rows || []).slice(0, 6).map(r => `<tr>${r.map(c => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody>
-               </table>`
-            : `<div class="field-value" contenteditable="true">${(item.text || '').replace(/</g, '&lt;')}</div>`;
-          html += `
-            <div class="field-row" data-idx="${idx}" data-page="${item.num_page || 1}">
-              <span class="material-symbols-outlined status-icon ${isOk ? '' : 'pending'}">${isOk ? 'check' : 'help'}</span>
-              <div class="field-label">
-                <div>${item.label}</div>
-                <div class="field-meta">
-                  <span class="mini-tag">p.${item.num_page || 1}</span>
-                  <span class="mini-tag">${method}</span>
-                  <span class="mini-tag">${conf}</span>
-                </div>
-              </div>
-              <div>${valueHtml}</div>
-            </div>
-          `;
-        }
-        html += `</div></div>`;
-      }
-      extractedContainer.innerHTML = html;
-      extractedContainer.querySelectorAll('.group-header').forEach(hdr => {
-        hdr.addEventListener('click', () => {
-          hdr.closest('.group-block').classList.toggle('collapsed');
-        });
-      });
-      extractedContainer.querySelectorAll('.field-row').forEach(row => {
-        row.addEventListener('mouseenter', () => highlightPair(row.dataset.idx, null, true));
-        row.addEventListener('mouseleave', () => highlightPair(row.dataset.idx, null, false));
-        row.addEventListener('click', () => {
-          const targetPage = Number(row.dataset.page || 1);
-          if (targetPage !== currentPage) {
-            currentPage = targetPage;
-            renderThumbnails();
-            renderPage();
-          }
-        });
-      });
-    }
-
-    function findMatchingItemIndex(boxText, items) {
-      const norm = s => (s || '').toLowerCase().replace(/\s+/g, ' ').trim().slice(0, 40);
-      const target = norm(boxText);
-      if (!target) return -1;
-      return items.findIndex(it => {
-        const hay = norm(it.text || (it.headers || []).join(' '));
-        return hay && (hay.includes(target.slice(0, 20)) || target.includes(hay.slice(0, 20)));
-      });
-    }
-
-    function highlightPair(itemIdx, boxIdx, active) {
-      if (itemIdx !== undefined && itemIdx !== '-1' && itemIdx !== null) {
-        extractedContainer.querySelectorAll(`.field-row[data-idx="${itemIdx}"]`).forEach(el => el.classList.toggle('active', active));
-        bboxSvg.querySelectorAll(`.bbox[data-idx="${itemIdx}"]`).forEach(el => el.classList.toggle('active', active));
-      } else if (boxIdx !== undefined && boxIdx !== null) {
-        bboxSvg.querySelectorAll(`.bbox[data-box="${boxIdx}"]`).forEach(el => el.classList.toggle('active', active));
-      }
-    }
-
-    function findBestItemMatch(boxText, pageItems) {
-      const tokenize = s => new Set((s || '').toLowerCase().replace(/[^\wà-ÿ]+/g, ' ').trim().split(/\s+/).filter(w => w.length > 2));
-      const bTokens = tokenize(boxText);
-      if (!bTokens.size) return -1;
-      let bestIdx = -1;
-      let bestScore = 0;
-      for (let i = 0; i < pageItems.length; i++) {
-        const it = pageItems[i].it;
-        const hay = it.text || (it.headers || []).join(' ');
-        const hTokens = tokenize(hay);
-        if (!hTokens.size) continue;
-        let overlap = 0;
-        for (const t of bTokens) if (hTokens.has(t)) overlap++;
-        const score = overlap / Math.min(bTokens.size, hTokens.size);
-        if (score > bestScore && score >= 0.35) {
-          bestScore = score;
-          bestIdx = i;
-        }
-      }
-      return bestIdx;
     }
 
     async function renderPage() {
       pageTitle.textContent = `Page ${currentPage} / ${totalPages}`;
       pageImg.src = `/api/page?doc=${encodeURIComponent(currentDoc)}&page=${currentPage}`;
-      bboxSvg.innerHTML = '';
-
-      const bbRes = await fetch(`/api/bboxes?doc=${encodeURIComponent(currentDoc)}&page=${currentPage}`);
-      if (!bbRes.ok) return;
-      const { boxes } = await bbRes.json();
-
-      const pageItems = allItems
-        .map((it, idx) => ({ it, idx }))
-        .filter(({ it }) => (it.num_page || 1) === currentPage);
-
-      const grouped = new Map();
-      for (const b of boxes) {
-        const localIdx = findBestItemMatch(b.text, pageItems);
-        if (localIdx < 0) continue;
-        const { it, idx } = pageItems[localIdx];
-        const prev = grouped.get(idx);
-        const sameCol = prev && Math.abs(((prev.x0 + prev.x1) / 2) - ((b.x0 + b.x1) / 2)) < 0.25;
-        if (!prev) {
-          grouped.set(idx, { idx, kind: it.kind, x0: b.x0, y0: b.y0, x1: b.x1, y1: b.y1, label: it.label });
-        } else if (sameCol) {
-          prev.x0 = Math.min(prev.x0, b.x0);
-          prev.y0 = Math.min(prev.y0, b.y0);
-          prev.x1 = Math.max(prev.x1, b.x1);
-          prev.y1 = Math.max(prev.y1, b.y1);
-        }
-      }
-
-      bboxSvg.innerHTML = Array.from(grouped.values()).map((b, i) => {
-        const x = b.x0 * 100, y = b.y0 * 100, w = (b.x1 - b.x0) * 100, h = (b.y1 - b.y0) * 100;
-        return `<rect class="bbox type-${b.kind}" data-idx="${b.idx}" data-box="${i}" x="${x}" y="${y}" width="${w}" height="${h}"><title>${(b.label || '').replace(/"/g, '&quot;')}</title></rect>`;
-      }).join('');
-
-      bboxSvg.querySelectorAll('.bbox').forEach(rect => {
-        rect.addEventListener('mouseenter', () => highlightPair(rect.dataset.idx, rect.dataset.box, true));
-        rect.addEventListener('mouseleave', () => highlightPair(rect.dataset.idx, rect.dataset.box, false));
-        rect.addEventListener('click', () => {
-          const row = extractedContainer.querySelector(`.field-row[data-idx="${rect.dataset.idx}"]`);
-          if (row) row.scrollIntoView({ behavior: 'smooth', block: 'center' });
-        });
-      });
+      renderOverlay();
     }
+
+    layerBar.querySelectorAll('input[data-layer]').forEach(input => {
+      input.addEventListener('change', () => {
+        layers[input.dataset.layer] = input.checked;
+        renderOverlay();
+      });
+    });
 
     document.getElementById('exportBtn').addEventListener('click', () => {
       if (!docJson) return;

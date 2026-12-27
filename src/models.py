@@ -24,6 +24,9 @@ class TextBlock:
     bbox: list[float] | None = None
     # Boîtes des lignes du bloc, utilisées par le parser ; jamais écrites dans le JSON.
     line_bboxes: list[list[float]] = field(default_factory=list, repr=False)
+    # Position dans l'ordre de lecture du nœud parent.
+    order: int = 0
+    id: str = ""
 
 
 @dataclass
@@ -40,6 +43,9 @@ class TableBlock:
     extraction_method: str = "native_grid"
     # Part des en-têtes retrouvés à l'intérieur de la boîte du tableau (contrôle de cohérence).
     header_match: float | None = None
+    # Position dans l'ordre de lecture du nœud parent.
+    order: int = 0
+    id: str = ""
 
 
 @dataclass
@@ -52,6 +58,8 @@ class Element:
     id: str = ""
     numbering: str | None = None
     parent_id: str = ""
+    # Boîte agrégée par page (titre + blocs + tableaux + descendants).
+    page_boxes: list[dict[str, Any]] = field(default_factory=list)
     block: list[TextBlock] = field(default_factory=list)
     tables: list[TableBlock] = field(default_factory=list)
 
@@ -66,6 +74,7 @@ class Clause:
     id: str = ""
     numbering: str | None = None
     parent_id: str = ""
+    page_boxes: list[dict[str, Any]] = field(default_factory=list)
     block: list[TextBlock] = field(default_factory=list)
     tables: list[TableBlock] = field(default_factory=list)
     elements: list[Element] = field(default_factory=list)
@@ -80,6 +89,7 @@ class Section:
     bbox: list[float] | None = None
     id: str = ""
     numbering: str | None = None
+    page_boxes: list[dict[str, Any]] = field(default_factory=list)
     block: list[TextBlock] = field(default_factory=list)
     tables: list[TableBlock] = field(default_factory=list)
     clauses: list[Clause] = field(default_factory=list)
@@ -91,7 +101,7 @@ class DocumentMetadata:
 
     num_police_mere: str | None = None
     reference: str | None = None
-    schema_version: str = "1.1"
+    schema_version: str = "1.2"
     lang: str = "fr"
     date_extraction: str = field(
         default_factory=lambda: datetime.now(timezone.utc).isoformat(timespec="seconds")
@@ -100,6 +110,7 @@ class DocumentMetadata:
     source_sha256: str = ""
     total_pages: int = 0
     extraction_mode: Literal["native", "scanned", "hybrid"] = "native"
+    page_sizes: list[dict[str, Any]] = field(default_factory=list)
 
 
 @dataclass
@@ -114,4 +125,16 @@ class ExtractedDocument:
 
     def to_dict(self) -> dict[str, Any]:
         """Serialize the extracted document to a JSON-compatible dictionary."""
-        return asdict(self)
+        data = asdict(self)
+
+        def strip_internal(node: Any) -> None:
+            if isinstance(node, dict):
+                node.pop("line_bboxes", None)
+                for value in node.values():
+                    strip_internal(value)
+            elif isinstance(node, list):
+                for value in node:
+                    strip_internal(value)
+
+        strip_internal(data)
+        return data

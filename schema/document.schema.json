@@ -8,9 +8,11 @@
     "page_furniture",
     "quality_report"
   ],
+  "additionalProperties": false,
   "properties": {
     "metadata": {
       "type": "object",
+      "additionalProperties": false,
       "required": [
         "schema_version",
         "lang",
@@ -18,7 +20,8 @@
         "source_file",
         "source_sha256",
         "total_pages",
-        "extraction_mode"
+        "extraction_mode",
+        "page_sizes"
       ],
       "properties": {
         "num_police_mere": {
@@ -59,6 +62,32 @@
             "scanned",
             "hybrid"
           ]
+        },
+        "page_sizes": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "num_page",
+              "width",
+              "height"
+            ],
+            "properties": {
+              "num_page": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "width": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "height": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              }
+            }
+          }
         }
       }
     },
@@ -66,10 +95,12 @@
       "type": "array",
       "items": {
         "type": "object",
+        "additionalProperties": false,
         "required": [
           "id",
           "titre",
           "num_page",
+          "page_boxes",
           "block",
           "tables",
           "clauses"
@@ -91,6 +122,9 @@
             "type": "integer",
             "minimum": 1
           },
+          "page_boxes": {
+            "$ref": "#/$defs/pageBoxList"
+          },
           "block": {
             "$ref": "#/$defs/blockList"
           },
@@ -101,11 +135,13 @@
             "type": "array",
             "items": {
               "type": "object",
+              "additionalProperties": false,
               "required": [
                 "id",
                 "parent_id",
                 "titre",
                 "num_page",
+                "page_boxes",
                 "block",
                 "tables",
                 "elements"
@@ -130,6 +166,9 @@
                   "type": "integer",
                   "minimum": 1
                 },
+                "page_boxes": {
+                  "$ref": "#/$defs/pageBoxList"
+                },
                 "block": {
                   "$ref": "#/$defs/blockList"
                 },
@@ -140,11 +179,13 @@
                   "type": "array",
                   "items": {
                     "type": "object",
+                    "additionalProperties": false,
                     "required": [
                       "id",
                       "parent_id",
                       "titre",
                       "num_page",
+                      "page_boxes",
                       "block",
                       "tables"
                     ],
@@ -168,6 +209,9 @@
                         "type": "integer",
                         "minimum": 1
                       },
+                      "page_boxes": {
+                        "$ref": "#/$defs/pageBoxList"
+                      },
                       "block": {
                         "$ref": "#/$defs/blockList"
                       },
@@ -175,52 +219,49 @@
                         "$ref": "#/$defs/tableList"
                       },
                       "bbox": {
-                        "type": [
-                          "array",
-                          "null"
-                        ],
-                        "items": {
-                          "type": "number"
-                        },
-                        "minItems": 4,
-                        "maxItems": 4,
-                        "description": "Boîte englobante en points PDF, origine haut-gauche : [x0, y0, x1, y1]."
+                        "$ref": "#/$defs/bbox"
                       }
                     }
                   }
                 },
                 "bbox": {
-                  "type": [
-                    "array",
-                    "null"
-                  ],
-                  "items": {
-                    "type": "number"
-                  },
-                  "minItems": 4,
-                  "maxItems": 4,
-                  "description": "Boîte englobante en points PDF, origine haut-gauche : [x0, y0, x1, y1]."
+                  "$ref": "#/$defs/bbox"
                 }
               }
             }
           },
           "bbox": {
-            "type": [
-              "array",
-              "null"
-            ],
-            "items": {
-              "type": "number"
-            },
-            "minItems": 4,
-            "maxItems": 4,
-            "description": "Boîte englobante en points PDF, origine haut-gauche : [x0, y0, x1, y1]."
+            "$ref": "#/$defs/bbox"
           }
         }
       }
     },
     "page_furniture": {
-      "type": "array"
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "text",
+          "num_page",
+          "role"
+        ],
+        "properties": {
+          "text": {
+            "type": "string"
+          },
+          "num_page": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "role": {
+            "type": "string"
+          },
+          "bbox": {
+            "$ref": "#/$defs/bbox"
+          }
+        }
+      }
     },
     "quality_report": {
       "type": "object",
@@ -229,6 +270,7 @@
           "type": "array",
           "items": {
             "type": "object",
+            "additionalProperties": false,
             "required": [
               "code",
               "message",
@@ -244,6 +286,31 @@
               "count": {
                 "type": "integer",
                 "minimum": 0
+              },
+              "num_page": {
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              },
+              "page": {
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              },
+              "pages": {
+                "type": "array",
+                "items": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              },
+              "target_id": {
+                "type": [
+                  "string",
+                  "null"
+                ]
               }
             }
           }
@@ -252,11 +319,47 @@
     }
   },
   "$defs": {
+    "bbox": {
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "type": "number"
+      },
+      "minItems": 4,
+      "maxItems": 4,
+      "description": "Boîte englobante en points PDF, origine haut-gauche : [x0, y0, x1, y1]."
+    },
+    "pageBoxList": {
+      "type": "array",
+      "description": "Boîtes agrégées par page (jamais de fusion entre pages).",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "num_page",
+          "bbox"
+        ],
+        "properties": {
+          "num_page": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "bbox": {
+            "$ref": "#/$defs/bbox"
+          }
+        }
+      }
+    },
     "blockList": {
       "type": "array",
       "items": {
         "type": "object",
+        "additionalProperties": false,
         "required": [
+          "id",
+          "order",
           "text",
           "num_page",
           "confidence",
@@ -264,6 +367,14 @@
           "method"
         ],
         "properties": {
+          "id": {
+            "type": "string"
+          },
+          "order": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Position dans l'ordre de lecture du nœud parent (blocs et tableaux mélangés)."
+          },
           "text": {
             "type": "string"
           },
@@ -294,16 +405,7 @@
             ]
           },
           "bbox": {
-            "type": [
-              "array",
-              "null"
-            ],
-            "items": {
-              "type": "number"
-            },
-            "minItems": 4,
-            "maxItems": 4,
-            "description": "Boîte englobante en points PDF, origine haut-gauche : [x0, y0, x1, y1]."
+            "$ref": "#/$defs/bbox"
           }
         }
       }
@@ -312,12 +414,23 @@
       "type": "array",
       "items": {
         "type": "object",
+        "additionalProperties": false,
         "required": [
+          "id",
+          "order",
           "num_page",
           "headers",
           "rows"
         ],
         "properties": {
+          "id": {
+            "type": "string"
+          },
+          "order": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Position dans l'ordre de lecture du nœud parent (blocs et tableaux mélangés)."
+          },
           "num_page": {
             "type": "integer",
             "minimum": 1
@@ -353,16 +466,7 @@
             "type": "string"
           },
           "bbox": {
-            "type": [
-              "array",
-              "null"
-            ],
-            "items": {
-              "type": "number"
-            },
-            "minItems": 4,
-            "maxItems": 4,
-            "description": "Boîte englobante en points PDF, origine haut-gauche : [x0, y0, x1, y1]."
+            "$ref": "#/$defs/bbox"
           },
           "extraction_method": {
             "type": "string"
@@ -373,8 +477,7 @@
               "null"
             ],
             "minimum": 0,
-            "maximum": 1,
-            "description": "Part des en-têtes retrouvés dans la boîte du tableau."
+            "maximum": 1
           }
         }
       }

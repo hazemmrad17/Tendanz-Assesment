@@ -99,10 +99,39 @@ class CG3autoInvariantTests(unittest.TestCase):
             self.assertTrue(table["rows"])
             for row in table["rows"]:
                 self.assertEqual(len(row), len(table["headers"]))
+                self.assertTrue(any(cell.strip() for cell in row), row)
         borderless = [t for t in tables if t["extraction_method"] == "borderless_alignment"]
         self.assertEqual(len(borderless), 2)
         self.assertTrue(any("euros" in cell for t in borderless for row in t["rows"] for cell in row))
         self.assertEqual(self.data["quality_report"]["table_integrity_score"], 1.0)
+
+    def test_native_tables_keep_real_layout(self):
+        tables = [
+            table
+            for section in self.data["sections"]
+            for clause in section.get("clauses", [])
+            for element in clause.get("elements", [])
+            for table in [*clause.get("tables", []), *element.get("tables", [])]
+        ] + [table for section in self.data["sections"] for table in section.get("tables", [])]
+
+        page14 = next(t for t in tables if t["num_page"] == 14)
+        self.assertEqual(page14["headers"][0], "Qui peut résilier ?")
+        self.assertEqual(len(page14["headers"]), 3)
+        self.assertEqual(len(page14["rows"]), 12)
+        self.assertFalse(any(row[0] == "Qui peut résilier ?" for row in page14["rows"]))
+
+        page15 = next(t for t in tables if t["num_page"] == 15)
+        self.assertIn("(suite)", page15["headers"][0])
+        self.assertFalse(any(row[0] == "(suite)" for row in page15["rows"]))
+        self.assertEqual(len(page15["rows"]), 7)
+
+        page21 = next(t for t in tables if t["num_page"] == 21)
+        self.assertEqual(page21["headers"], ["Bases juridiques", "Finalités de traitement"])
+        self.assertEqual(len(page21["rows"]), 4)
+        self.assertIn("Exécution", page21["rows"][0][0])
+        self.assertIn("Consentement", page21["rows"][0][0])
+        self.assertNotIn("Complémentaire", [row[0] for row in page21["rows"]])
+        self.assertTrue(all(row[1] for row in page21["rows"]))
 
     def test_fiche_subsections_are_clauses(self):
         fiche = self.find_section("Fiche")

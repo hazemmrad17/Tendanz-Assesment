@@ -37,3 +37,18 @@ def iou(a: Sequence[float], b: Sequence[float]) -> float:
 def px_to_points(box: Sequence[float], zoom: float) -> Box:
     """Convertit une boîte en pixels de rendu (zoom = pixels par point) en points PDF."""
     return [round(v / zoom, 1) for v in box]
+
+
+def clamp_box(box: Sequence[float] | None, width: float, height: float) -> Box | None:
+    """Ramène une boîte dans la page [0, width] x [0, height]."""
+    if box is None:
+        return None
+    x0, x1 = sorted((float(box[0]), float(box[2])))
+    y0, y1 = sorted((float(box[1]), float(box[3])))
+    x0 = max(0.0, min(width, x0))
+    x1 = max(0.0, min(width, x1))
+    y0 = max(0.0, min(height, y0))
+    y1 = max(0.0, min(height, y1))
+    if x1 <= x0 or y1 <= y0:
+        return None
+    return [round(x0, 1), round(y0, 1), round(x1, 1), round(y1, 1)]

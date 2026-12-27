@@ -110,28 +110,71 @@ def evaluate_document(doc: ExtractedDocument) -> dict[str, Any]:
     long_tokens = LONG_TOKEN_RE.findall(all_text)
     long_token_ratio = round(len(long_tokens) / max(len(words), 1), 4)
 
-    warnings: list[str] = []
+    warnings: list[dict[str, Any]] = []
     if text_coverage_ratio < 1.0:
         missing = sorted(set(range(1, total_pages + 1)) - pages_with_content)
-        warnings.append(f"Pages without extracted content: {missing}")
-    if low_conf_blocks > 0:
-        warnings.append(f"{low_conf_blocks} block(s) flagged as low_confidence (<0.75).")
-    if unreadable_blocks > 0:
-        warnings.append(f"{unreadable_blocks} block(s) flagged as unreadable (<0.45).")
-    if duplicate_section_titles:
         warnings.append(
-            f"Duplicate section titles: {sorted(set(duplicate_section_titles))[:5]}"
+            {
+                "code": "PAGES_WITHOUT_CONTENT",
+                "message": f"Pages without extracted content: {missing}",
+                "count": len(missing),
+                "pages": missing,
+            }
+        )
+    if low_conf_blocks > 0:
+        warnings.append(
+            {
+                "code": "LOW_CONFIDENCE_BLOCKS",
+                "message": f"{low_conf_blocks} block(s) flagged as low_confidence (<0.75).",
+                "count": low_conf_blocks,
+            }
+        )
+    if unreadable_blocks > 0:
+        warnings.append(
+            {
+                "code": "UNREADABLE_BLOCKS",
+                "message": f"{unreadable_blocks} block(s) flagged as unreadable (<0.45).",
+                "count": unreadable_blocks,
+            }
+        )
+    if duplicate_section_titles:
+        unique_titles = sorted(set(duplicate_section_titles))
+        warnings.append(
+            {
+                "code": "DUPLICATE_SECTION_TITLES",
+                "message": f"Duplicate section titles: {unique_titles[:5]}",
+                "count": len(unique_titles),
+            }
         )
     if section_numbers:
         expected = list(range(min(section_numbers), max(section_numbers) + 1))
         missing_nums = sorted(set(expected) - set(section_numbers))
         if missing_nums:
-            warnings.append(f"Missing numbered section(s): {missing_nums}")
+            warnings.append(
+                {
+                    "code": "MISSING_SECTION_NUMBERS",
+                    "message": f"Missing numbered section(s): {missing_nums}",
+                    "count": len(missing_nums),
+                }
+            )
         if section_numbers != sorted(section_numbers):
-            warnings.append("Numbered sections are not in ascending order.")
+            warnings.append(
+                {
+                    "code": "SECTION_ORDER",
+                    "message": "Numbered sections are not in ascending order.",
+                    "count": 1,
+                }
+            )
     if mismatched_clause_numbers:
         warnings.append(
-            f"Clause numbering does not match parent section: {mismatched_clause_numbers[:5]}"
+            {
+                "code": "CLAUSE_NUMBER_MISMATCH",
+                "message": (
+                    "Clause numbering does not match parent section: "
+                    f"{mismatched_clause_numbers[:5]}"
+                ),
+                "count": len(mismatched_clause_numbers),
+            }
         )
     if long_token_ratio > 0.005 or len(long_tokens) >= 20:
         warnings.append(
