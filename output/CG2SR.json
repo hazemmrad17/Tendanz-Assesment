@@ -4,7 +4,7 @@
     "reference": "AC486550",
     "schema_version": "1.1",
     "lang": "fr",
-    "date_extraction": "2026-12-27T14:04:35+00:00",
+    "date_extraction": "2026-12-27T14:25:26+00:00",
     "source_file": "CG2SR.pdf",
     "source_sha256": "da516cd9989ad4b2d0667b37fddfc4bbaa46ba4830b051d847100ec83d08a044",
     "total_pages": 5,
@@ -765,9 +765,9 @@
           ]
         },
         {
-          "text": "Aucune formalité médicale n'est exigée en cas de souscription au contrat, qu'elle que soit le niveau de garantiés choisi.",
+          "text": "Aucune formalité médicale n’est exigée en cas de souscription au contrat, qu'elle que soit le niveau de garantiés choisi.",
           "num_page": 1,
-          "confidence": 0.981,
+          "confidence": 0.982,
           "status": "ok",
           "method": "native",
           "bbox": [
@@ -1749,7 +1749,7 @@
         {
           "text": "Seules sont garanties les dépenses de santé engagées entre les dates d'effet et de résiliation du contrat.",
           "num_page": 2,
-          "confidence": 0.994,
+          "confidence": 0.99,
           "status": "ok",
           "method": "native",
           "bbox": [
@@ -2635,7 +2635,7 @@
               ]
             },
             {
-              "text": "« 16 - COTISATIONS ». S'il s'agit d'une ristourne en faveur de l'assuré, celle-ci lui sera réglée sous réserve de l'absence d’arriéré de prime à compenser.",
+              "text": "« 16 - COTISATIONS ». S'il s'agit d'une ristourne en faveur de l'assuré, celle-ci lui sera réglée sous réserve de l’absence d’arriéré de prime à compenser.",
               "num_page": 3,
               "confidence": 0.973,
               "status": "ok",
@@ -2790,7 +2790,7 @@
         38.9,
         26.7,
         579.2,
-        819.5
+        804.6
       ],
       "id": "s16",
       "numbering": "15",
@@ -3040,7 +3040,7 @@
             {
               "text": "Si un événement survient en cours d’année entraînant la perte de la qualité d'ayant droit, l'assuré doit le déclarer par écrit dans les 15 jours suivant cet événement. La modification du contrat prendra effet, sous réserve de la production des pièces justifiant de la date de l'événement et de la fin des conditions permettant d'être désigné comme ayant droit :",
               "num_page": 3,
-              "confidence": 0.987,
+              "confidence": 0.985,
               "status": "ok",
               "method": "native",
               "bbox": [
@@ -3143,7 +3143,7 @@
               ]
             },
             {
-              "text": "Si un des ayants droit ne remplissait plus les conditions prévues pour être Bénéficiaire,les garanties ces seraient de plein droit et sans formalité pour celui-ci. Dans ce cas, un nouveau contrat leur sera proposé s'ils le souhaitent, qui tiendra compte des garanties et conditions antérieures à la résiliation.",
+              "text": "Si un des ayants droit ne remplissait plus les conditions prévues pour être Bénéficiaire,les garanties ces seraient de plein droit et sans formalité pour celui-ci. Dans ce cas, un nouveau contrat leur sera proposé s'ils le la résiliation.",
               "num_page": 3,
               "confidence": 0.956,
               "status": "ok",
@@ -3171,36 +3171,15 @@
           "titre": "15.2 - Ajustement sur la cotisation",
           "num_page": 3,
           "bbox": [
-            38.9,
+            40.6,
             26.7,
             579.2,
-            819.5
+            804.6
           ],
           "id": "s16.c3",
           "numbering": "15.2",
           "parent_id": "s16",
           "block": [
-            {
-              "text": "En cas d’ajout ou de sortie d’ayant droit, a cotisation sera ajustée en",
-              "num_page": 3,
-              "confidence": 0.971,
-              "status": "ok",
-              "method": "native",
-              "bbox": [
-                38.9,
-                795.7,
-                297.2,
-                819.5
-              ],
-              "line_bboxes": [
-                [
-                  38.9,
-                  795.7,
-                  297.2,
-                  819.5
-                ]
-              ]
-            },
             {
               "text": "conséquence à compter de la date d'effet de l'avenant constatant cette modification. La différence de cotisation sera mentionnée dans l'avenant.",
               "num_page": 3,
@@ -4798,9 +4777,9 @@
           ]
         },
         {
-          "text": "L'interruption de la prescription de l'action peut, en outre, résulter de l'envoi d'une lettre recommandée avec accusé de réception adressée par l'assureur à l'assuré en ce qui concerne l'action en paiement de la prime et par l'assuré à l'assureur en ce qui concerne le règlement de l’indemnité.",
+          "text": "L'interruption de la prescription de l'action peut, en outre, résulter de l'’envoi d’une lettre recommandée avec accusé de réception adressée par l'assureur à l'assuré en ce qui concerne l'action en paiement de la prime et par l'assuré à l'assureur en ce qui concerne le règlement de l’indemnité.",
           "num_page": 4,
-          "confidence": 0.983,
+          "confidence": 0.973,
           "status": "ok",
           "method": "native",
           "bbox": [
@@ -5040,9 +5019,9 @@
           "parent_id": "s22",
           "block": [
             {
-              "text": "Pour toute réclamation relative à la gestion de son contrat, ses cotisations ou encore ses sinistres, l'assuré doit s'adresser prioritairement à son interlocuteur habituel qui est en mesure de lui fournir toutes informations et explications : POP Santé - BP 39 84170 MONTEUX Si l'assuré ne reçoit pas une réponse satisfaisante, il peut adresser sa réclamation écrite (mentionnant les références du dossier concerné et accompagnée d'une copie des éventuelles pièces justificatives) à :",
+              "text": "Pour toute réclamation relative à la gestion de son contrat, ses cotisations ou encore ses sinistres, l'assuré doit s’adresser prioritairement à son interlocuteur habituel qui est en mesure de lui fournir toutes informations et explications : POP Santé - BP 39 84170 MONTEUX Si l'assuré ne reçoit pas une réponse satisfaisante, il peut adresser sa réclamation écrite (mentionnant les références du dossier concerné et accompagnée d'une copie des éventuelles pièces justificatives) à :",
               "num_page": 4,
-              "confidence": 0.986,
+              "confidence": 0.985,
               "status": "ok",
               "method": "native",
               "bbox": [
@@ -5747,7 +5726,7 @@
         29.2,
         327.7,
         573.7,
-        800.4
+        816.1
       ],
       "id": "s26",
       "numbering": "25",
@@ -5863,7 +5842,7 @@
             29.2,
             566.4,
             573.3,
-            800.4
+            816.1
           ],
           "id": "s26.c2",
           "numbering": "25.2",
@@ -5975,23 +5954,23 @@
               ]
             },
             {
-              "text": "Louveciennes Cedex, et/ou à Monsieur le Médiateur de la Chambre Syndicale des Courtiers en Assurances (CSCA), 91",
+              "text": "LouveciCde,ouMonsurMdiaturdelaChamreSdicaledesCurAsuances(CSCA),91ueSainLaar009Paris. sur le registre italien des groupes d'’assurances sous le numéro 026.",
               "num_page": 5,
-              "confidence": 0.986,
+              "confidence": 0.751,
               "status": "ok",
               "method": "native",
               "bbox": [
                 29.2,
                 785.1,
                 361.5,
-                800.4
+                816.1
               ],
               "line_bboxes": [
                 [
                   29.2,
                   785.1,
                   361.5,
-                  800.4
+                  816.1
                 ]
               ]
             }
@@ -6004,10 +5983,10 @@
   ],
   "page_furniture": [],
   "quality_report": {
-    "overall_confidence": 0.9841,
+    "overall_confidence": 0.9832,
     "confidence_basis": "ocr",
     "text_coverage_ratio": 1.0,
-    "total_characters": 39692,
+    "total_characters": 39592,
     "structure": {
       "sections": 26,
       "clauses": 25,
@@ -6016,11 +5995,11 @@
     },
     "table_integrity_score": null,
     "reliability": {
-      "ok_blocks": 245,
+      "ok_blocks": 244,
       "low_confidence_blocks": 0,
       "unreadable_blocks": 0
     },
-    "suspicious_long_tokens": 1,
+    "suspicious_long_tokens": 2,
     "warnings": [
       {
         "code": "SPLIT_WORDS",
