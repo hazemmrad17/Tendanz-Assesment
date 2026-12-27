@@ -4,6 +4,9 @@ from __future__ import annotations
 
 import json
 import sys
+import threading
+import time
+import uuid
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import parse_qs, urlparse
@@ -27,6 +30,126 @@ def _discover_docs() -> dict[str, Path]:
 
 
 DOCS = _discover_docs()
+_JOBS: dict[str, dict] = {}
+_JOBS_LOCK = threading.Lock()
+
+
+def _progress_percent(stage: str, current: int, total: int) -> int:
+    if stage == "prepare":
+        return 2
+    if stage == "extract":
+        if total <= 0:
+            return 3
+        return min(95, 3 + int(round(92 * current / total)))
+    if stage == "parse":
+        return 96
+    if stage == "evaluate":
+        return 98
+    if stage == "save":
+        return 99
+    if stage == "done":
+        return 100
+    return 0
+
+
+def _update_job(job_id: str, **changes) -> None:
+    with _JOBS_LOCK:
+        job = _JOBS.get(job_id)
+        if job is None:
+            return
+        job.update(changes)
+        job["updated_at"] = time.time()
+
+
+def _prune_jobs_locked() -> None:
+    if len(_JOBS) <= 60:
+        return
+    finished = sorted(
+        (job.get("updated_at", 0.0), job_id)
+        for job_id, job in _JOBS.items()
+        if job.get("status") in {"done", "error"}
+    )
+    for _, job_id in finished[: max(1, len(_JOBS) - 40)]:
+        _JOBS.pop(job_id, None)
+
+
+def _run_job(job_id: str, pdf_path: Path, stem: str) -> None:
+    _update_job(
+        job_id,
+        status="running",
+        stage="prepare",
+        percent=2,
+        message="Préparation du document...",
+    )
+
+    def on_progress(stage: str, current: int, total: int, message: str) -> None:
+        _update_job(
+            job_id,
+            stage=stage,
+            current=current,
+            total=total,
+            percent=_progress_percent(stage, current, total),
+            message=message,
+        )
+
+    try:
+        from src.pipeline import extract_document
+
+        doc, _pages, _mode = extract_document(pdf_path, progress=on_progress)
+        _update_job(
+            job_id,
+            stage="save",
+            percent=99,
+            message="Enregistrement du JSON...",
+        )
+        OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
+        (OUTPUT_DIR / f"{stem}.json").write_text(
+            json.dumps(doc.to_dict(), ensure_ascii=False, indent=2), encoding="utf-8"
+        )
+        DOCS[stem] = pdf_path
+        _update_job(
+            job_id,
+            status="done",
+            stage="done",
+            percent=100,
+            message="Extraction terminée",
+            error=None,
+        )
+    except Exception as exc:
+        print(f"[ERROR] Extraction failed for {stem}: {exc}", file=sys.stderr)
+        _update_job(
+            job_id,
+            status="error",
+            stage="error",
+            message=f"Échec de l'extraction : {exc}",
+            error=str(exc),
+        )
+
+
+def _start_job(pdf_path: Path, stem: str) -> str:
+    job_id = uuid.uuid4().hex[:12]
+    with _JOBS_LOCK:
+        _prune_jobs_locked()
+        _JOBS[job_id] = {
+            "id": job_id,
+            "doc": stem,
+            "filename": pdf_path.name,
+            "status": "queued",
+            "stage": "prepare",
+            "current": 0,
+            "total": 0,
+            "percent": 1,
+            "message": "Préparation du document...",
+            "error": None,
+            "updated_at": time.time(),
+        }
+    threading.Thread(
+        target=_run_job,
+        args=(job_id, pdf_path, stem),
+        daemon=True,
+        name=f"extract-{stem}",
+    ).start()
+    return job_id
 
 
 class ViewerHandler(SimpleHTTPRequestHandler):
@@ -53,6 +176,16 @@ class ViewerHandler(SimpleHTTPRequestHandler):
                 if pdf.exists() and (OUTPUT_DIR / f"{name}.json").exists()
             ]
             self._send_json({"docs": available})
+            return
+
+        if parsed.path == "/api/job":
+            job_id = qs.get("id", [""])[0]
+            with _JOBS_LOCK:
+                job = dict(_JOBS[job_id]) if job_id in _JOBS else None
+            if job is None:
+                self._send_json({"error": "Job not found"}, status=404)
+                return
+            self._send_json(job)
             return
 
         if parsed.path == "/api/json":
@@ -104,8 +237,8 @@ class ViewerHandler(SimpleHTTPRequestHandler):
             if not pdf_path or not pdf_path.exists():
                 self.send_error(404, "PDF not found")
                 return
-            self._run_and_cache(pdf_path, doc_name)
-            self._send_json({"doc": doc_name})
+            job_id = _start_job(pdf_path, doc_name)
+            self._send_json({"doc": doc_name, "job": job_id})
             return
 
         if parsed.path != "/api/upload":
@@ -122,22 +255,13 @@ class ViewerHandler(SimpleHTTPRequestHandler):
         unseen_dir.mkdir(parents=True, exist_ok=True)
         pdf_path = unseen_dir / f"{safe_stem}.pdf"
         pdf_path.write_bytes(data)
-        self._run_and_cache(pdf_path, safe_stem)
         DOCS[safe_stem] = pdf_path
-        self._send_json({"doc": safe_stem})
+        job_id = _start_job(pdf_path, safe_stem)
+        self._send_json({"doc": safe_stem, "job": job_id})
 
-    def _run_and_cache(self, pdf_path: Path, stem: str) -> None:
-        from src.pipeline import extract_document
-
-        doc, _pages, _mode = extract_document(pdf_path)
-        OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
-        (OUTPUT_DIR / f"{stem}.json").write_text(
-            json.dumps(doc.to_dict(), ensure_ascii=False, indent=2), encoding="utf-8"
-        )
-
-    def _send_json(self, payload: dict) -> None:
+    def _send_json(self, payload: dict, status: int = 200) -> None:
         raw = json.dumps(payload, ensure_ascii=False).encode("utf-8")
-        self.send_response(200)
+        self.send_response(status)
         self.send_header("Content-Type", "application/json; charset=utf-8")
         self.send_header("Content-Length", str(len(raw)))
         self.end_headers()

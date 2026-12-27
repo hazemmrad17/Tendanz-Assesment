@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import re
+from collections.abc import Callable
 from dataclasses import dataclass, field
 from typing import Any
 
@@ -29,6 +30,8 @@ TOP_MARGIN_RATIO = 0.07
 BOTTOM_MARGIN_RATIO = 0.09
 BORDERLESS_MIN_ROWS = 3
 
+ProgressCallback = Callable[[str, int, int, str], None]
+
 
 @dataclass
 class PageContent:
@@ -50,6 +53,8 @@ class PageContent:
     # Avertissements de géométrie (ex. en-têtes absents de la boîte d'un tableau) et paires de blocs qui se chevauchent.
     bbox_warnings: list[dict[str, Any]] = field(default_factory=list)
     overlap_pairs: int = 0
+    # Blocs OCR situés dans les marges, candidats à devenir en-tête/pied de page.
+    furniture_candidates: list[tuple[TextBlock, str]] = field(default_factory=list)
 
 
 @dataclass
@@ -68,6 +73,21 @@ class _Item:
     @property
     def center_x(self) -> float:
         return (self.rect.x0 + self.rect.x1) / 2.0
+
+
+def _emit_progress(
+    progress: ProgressCallback | None,
+    stage: str,
+    current: int,
+    total: int,
+    message: str,
+) -> None:
+    if progress is None:
+        return
+    try:
+        progress(stage, current, total, message)
+    except Exception:
+        pass
 
 
 def _status_from_confidence(conf: float) -> BlockStatus:
@@ -881,19 +901,40 @@ class HybridPDFExtractor:
             self._ocr = RapidOCR()
         return self._ocr
 
-    def extract(self, pdf_path: str) -> tuple[list[PageContent], str]:
+    def extract(
+        self, pdf_path: str, progress: ProgressCallback | None = None
+    ) -> tuple[list[PageContent], str]:
         """Extract all pages from a PDF and return (pages, extraction_mode)."""
+        _emit_progress(progress, "prepare", 0, 0, "Ouverture du PDF...")
         doc = fitz.open(pdf_path)
+        total_pages = len(doc)
+        _emit_progress(
+            progress, "prepare", 0, total_pages, "Préparation du document..."
+        )
         _remove_hidden_text(doc)
+        _emit_progress(
+            progress,
+            "prepare",
+            0,
+            total_pages,
+            "Détection des en-têtes et pieds de page...",
+        )
         boilerplate_keys = _detect_boilerplate_keys(doc)
 
         pages_out: list[PageContent] = []
         native_count = 0
         scanned_count = 0
 
-        for idx in range(len(doc)):
+        for idx in range(total_pages):
             num_page = idx + 1
             fitz_page = doc[idx]
+            _emit_progress(
+                progress,
+                "extract",
+                idx,
+                total_pages,
+                f"Analyse de la page {num_page}/{total_pages}...",
+            )
             raw_text = fitz_page.get_text("text").strip()
 
             if len(raw_text) >= MIN_NATIVE_CHARS_PER_PAGE:
@@ -906,6 +947,13 @@ class HybridPDFExtractor:
                 page_content = self._extract_scanned_page(fitz_page, num_page)
 
             pages_out.append(page_content)
+            _emit_progress(
+                progress,
+                "extract",
+                num_page,
+                total_pages,
+                f"Page {num_page}/{total_pages} analysée",
+            )
 
         doc.close()
 
@@ -913,7 +961,7 @@ class HybridPDFExtractor:
             key_page_counts: dict[str, int] = {}
             for p in pages_out:
                 if p.is_scanned:
-                    for key in {k for _, k in getattr(p, "_furniture_candidates", [])}:
+                    for _block, key in p.furniture_candidates:
                         key_page_counts[key] = key_page_counts.get(key, 0) + 1
             min_pages = max(3, (scanned_count + 1) // 2)
             repeated_keys = {k for k, c in key_page_counts.items() if c >= min_pages}
@@ -921,13 +969,16 @@ class HybridPDFExtractor:
                 for p in pages_out:
                     if not p.is_scanned:
                         continue
-                    cands = getattr(p, "_furniture_candidates", [])
-                    matched_texts = {txt for txt, k in cands if k in repeated_keys}
-                    if matched_texts:
-                        moved = [b for b in p.blocks if b.text in matched_texts]
-                        p.boilerplate.extend(moved)
-                        p.blocks = [b for b in p.blocks if b.text not in matched_texts]
-                        p.flow = [item for item in p.flow if not (isinstance(item, TextBlock) and item.text in matched_texts)]
+                    matched = [
+                        block
+                        for block, key in p.furniture_candidates
+                        if key in repeated_keys
+                    ]
+                    if matched:
+                        matched_ids = {id(block) for block in matched}
+                        p.boilerplate.extend(matched)
+                        p.blocks = [b for b in p.blocks if id(b) not in matched_ids]
+                        p.flow = [item for item in p.flow if id(item) not in matched_ids]
 
         if native_count > 0 and scanned_count > 0:
             mode = "hybrid"
@@ -1090,17 +1141,10 @@ class HybridPDFExtractor:
         _deoverlap_ocr_lines(raw_lines, float(pix.width), float(pix.height))
 
         ocr_items: list[tuple[float, float, float, float, tuple[str, float]]] = []
-        furniture_candidates: list[tuple[str, str]] = []
-        img_h = float(pix.height) if pix.height else 1.0
         for line in raw_lines:
             cleaned = fix_ordinals(repair_ocr_spacing(" ".join(line["text"].split())))
             if not cleaned:
                 continue
-            y_rel = ((line["y0"] + line["y1"]) / 2.0) / img_h
-            if y_rel < 0.08 or y_rel > 0.92:
-                norm_key = re.sub(r"\s+", " ", re.sub(r"\d", "0", cleaned.lower())).strip()
-                if norm_key:
-                    furniture_candidates.append((cleaned, norm_key))
             ocr_items.append(
                 (
                     line["x0"],
@@ -1194,14 +1238,42 @@ class HybridPDFExtractor:
 
         flush_block()
 
+        page_width = page.rect.width
+        page_height = page.rect.height
+        top_limit = page_height * TOP_MARGIN_RATIO
+        bottom_limit = page_height * (1 - BOTTOM_MARGIN_RATIO)
+        boilerplate: list[TextBlock] = []
+        body_blocks: list[TextBlock] = []
+        furniture_candidates: list[tuple[TextBlock, str]] = []
+        for block in blocks:
+            bbox = block.bbox
+            in_bottom = bool(bbox and bbox[1] > bottom_limit)
+            in_top = bool(bbox and bbox[3] < top_limit)
+            if (
+                bbox
+                and in_bottom
+                and bbox[0] < page_width * 0.25
+                and bbox[2] > page_width * 0.5
+            ):
+                boilerplate.append(block)
+                continue
+            if bbox and (in_bottom or in_top):
+                key = _normalize_boilerplate(block.text)
+                if key:
+                    furniture_candidates.append((block, key))
+            body_blocks.append(block)
+        blocks = body_blocks
+
         page_content = PageContent(
             num_page=num_page,
             is_scanned=True,
             blocks=blocks,
             tables=[],
+            boilerplate=boilerplate,
+            furniture_candidates=furniture_candidates,
             flow=list(blocks),
-            width=page.rect.width,
-            height=page.rect.height,
+            width=page_width,
+            height=page_height,
         )
         if self.vlm_tables is not None:
             # Modèle de vision seulement si l'OCR local est douteux (coût maîtrisé).

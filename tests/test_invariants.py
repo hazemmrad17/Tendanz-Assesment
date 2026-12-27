@@ -191,6 +191,80 @@ class CG2SRInvariantTests(unittest.TestCase):
         self.assertLess(report["overall_confidence"], 1.0)
         self.assertGreater(report["suspicious_long_tokens"], 0)
 
+    def test_scanned_footer_is_page_furniture_not_body(self):
+        furniture = [
+            item for item in self.data["page_furniture"]
+            if item["num_page"] == 5 and "registre" in item["text"].lower()
+        ]
+        self.assertEqual(len(furniture), 1)
+        self.assertGreater(furniture[0]["bbox"][1], 760)
+
+        def body_blocks(node):
+            yield from node.get("block", [])
+            for clause in node.get("clauses", []):
+                yield from body_blocks(clause)
+                for element in clause.get("elements", []):
+                    yield from body_blocks(element)
+
+        texts = [
+            block["text"]
+            for section in self.data["sections"]
+            for block in body_blocks(section)
+            if block["num_page"] == 5
+        ]
+        self.assertFalse(any("csca" in text.lower() for text in texts))
+
+    def test_warning_has_existing_target_block(self):
+        warnings = [
+            w for w in self.data["quality_report"]["warnings"]
+            if w["code"] == "SPLIT_WORDS"
+        ]
+        self.assertEqual(len(warnings), 1)
+        target_id = warnings[0].get("target_id")
+        self.assertTrue(target_id)
+        leaf_ids = set()
+
+        def collect(node):
+            leaf_ids.update(block["id"] for block in node.get("block", []))
+            for clause in node.get("clauses", []):
+                collect(clause)
+                for element in clause.get("elements", []):
+                    collect(element)
+
+        for section in self.data["sections"]:
+            collect(section)
+        self.assertIn(target_id, leaf_ids)
+        self.assertEqual(warnings[0]["page"], 1)
+
+
+@unittest.skipUnless((ROOT / "output" / "CG3auto.json").exists(), "output/CG3auto.json not generated")
+class CG3autoWarningTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        with (ROOT / "output" / "CG3auto.json").open(encoding="utf-8") as f:
+            cls.data = json.load(f)
+
+    def test_overlap_warning_targets_an_overlapping_block(self):
+        warning = next(
+            w for w in self.data["quality_report"]["warnings"]
+            if w["code"] == "BLOCK_OVERLAP"
+        )
+        target_id = warning.get("target_id")
+        self.assertTrue(target_id)
+        leaf_ids = set()
+
+        def collect(node):
+            leaf_ids.update(block["id"] for block in node.get("block", []))
+            for clause in node.get("clauses", []):
+                collect(clause)
+                for element in clause.get("elements", []):
+                    collect(element)
+
+        for section in self.data["sections"]:
+            collect(section)
+        self.assertIn(target_id, leaf_ids)
+        self.assertEqual(warning["page"], 7)
+
 
 if __name__ == "__main__":
     unittest.main()

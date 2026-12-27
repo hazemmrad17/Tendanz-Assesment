@@ -4,7 +4,7 @@
     "reference": "AC486550",
     "schema_version": "1.2",
     "lang": "fr",
-    "date_extraction": "2026-12-27T20:09:11+00:00",
+    "date_extraction": "2026-12-27T22:23:35+00:00",
     "source_file": "CG2SR.pdf",
     "source_sha256": "da516cd9989ad4b2d0667b37fddfc4bbaa46ba4830b051d847100ec83d08a044",
     "total_pages": 5,
@@ -4957,10 +4957,10 @@
         {
           "num_page": 5,
           "bbox": [
-            29.2,
+            311.6,
             327.7,
             573.7,
-            816.1
+            741.9
           ]
         }
       ],
@@ -5072,10 +5072,10 @@
             {
               "num_page": 5,
               "bbox": [
-                29.2,
+                311.6,
                 566.4,
                 573.3,
-                816.1
+                741.9
               ]
             }
           ],
@@ -5154,21 +5154,6 @@
               ],
               "order": 4,
               "id": "s26.c2.b5"
-            },
-            {
-              "text": "LouveciCde,ouMonsurMdiaturdelaChamreSdicaledesCurAsuances(CSCA),91ueSainLaar009Paris. sur le registre italien des groupes d'’assurances sous le numéro 026.",
-              "num_page": 5,
-              "confidence": 0.751,
-              "status": "ok",
-              "method": "ocr",
-              "bbox": [
-                29.2,
-                785.1,
-                361.5,
-                816.1
-              ],
-              "order": 5,
-              "id": "s26.c2.b6"
             }
           ],
           "tables": [],
@@ -5177,12 +5162,24 @@
       ]
     }
   ],
-  "page_furniture": [],
+  "page_furniture": [
+    {
+      "text": "LouveciCde,ouMonsurMdiaturdelaChamreSdicaledesCurAsuances(CSCA),91ueSainLaar009Paris. sur le registre italien des groupes d'’assurances sous le numéro 026.",
+      "num_page": 5,
+      "role": "header_or_footer",
+      "bbox": [
+        29.2,
+        785.1,
+        361.5,
+        816.1
+      ]
+    }
+  ],
   "quality_report": {
-    "overall_confidence": 0.9832,
+    "overall_confidence": 0.9841,
     "confidence_basis": "ocr",
     "text_coverage_ratio": 1.0,
-    "total_characters": 39592,
+    "total_characters": 39437,
     "structure": {
       "sections": 26,
       "clauses": 25,
@@ -5191,16 +5188,19 @@
     },
     "table_integrity_score": null,
     "reliability": {
-      "ok_blocks": 244,
+      "ok_blocks": 243,
       "low_confidence_blocks": 0,
       "unreadable_blocks": 0
     },
-    "suspicious_long_tokens": 2,
+    "suspicious_long_tokens": 1,
     "warnings": [
       {
         "code": "SPLIT_WORDS",
         "message": "OCR split-word risk: 26 suspicious fragment pair(s) (0.40% of words). Examples: 'rue Pi', 'Pi ll', 'im ma', 'ma tri', 'tri culé'.",
-        "count": 26
+        "count": 26,
+        "target_id": "s1.b8",
+        "num_page": 1,
+        "page": 1
       }
     ]
   }

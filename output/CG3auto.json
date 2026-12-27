@@ -4,7 +4,7 @@
     "reference": "EQLOV3800M",
     "schema_version": "1.2",
     "lang": "fr",
-    "date_extraction": "2026-12-27T20:09:31+00:00",
+    "date_extraction": "2026-12-27T21:16:01+00:00",
     "source_file": "CG3auto.pdf",
     "source_sha256": "1619969a61a41e4da0fde0c9aff252f9e470370ca05b5ebf57f578ab0ad2bf5f",
     "total_pages": 28,
@@ -15447,7 +15447,9 @@
           8,
           10
         ],
-        "message": "5 paire(s) de blocs natifs se chevauchent (boîtes conservées, aucune suppression)."
+        "message": "5 paire(s) de blocs natifs se chevauchent (boîtes conservées, aucune suppression).",
+        "target_id": "s4.c2.b2",
+        "page": 7
       }
     ]
   }
