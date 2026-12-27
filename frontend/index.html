@@ -942,11 +942,29 @@
       }
       warningPanel.hidden = true;
       renderWarningPanel(warnings);
+      let warnCursor = -1;
       const warnPill = document.getElementById('warnPill');
       if (warnPill) {
-        warnPill.addEventListener('click', (event) => {
+        warnPill.addEventListener('click', async (event) => {
           event.stopPropagation();
           warningPanel.hidden = !warningPanel.hidden;
+          const flagged = Array.from(leafById.values()).filter(it => it.status && it.status !== 'ok');
+          if (flagged.length) {
+            warnCursor = (warnCursor + 1) % flagged.length;
+            const target = flagged[warnCursor];
+            warnPill.textContent = `⚠ ${warnCount} alerte(s) · ${warnCursor + 1}/${flagged.length}`;
+            const p = Number(target.num_page || 1);
+            if (p !== currentPage) {
+              currentPage = p;
+              renderThumbnails();
+              await renderPage();
+            }
+            const row = document.querySelector(`[data-leaf-id="${target.id}"]`);
+            if (row) {
+              row.scrollIntoView({ behavior: 'smooth', block: 'center' });
+              row.classList.add('active');
+            }
+          }
         });
       }
 
