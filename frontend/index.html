@@ -1104,7 +1104,14 @@
       if (btn) { btn.textContent = '✨ Analyzing...'; btn.disabled = true; }
       try {
         const res = await fetch(`/api/vlm-fix?doc=${encodeURIComponent(currentDoc)}&page=${pageNum}`, { method: 'POST' });
-        const data = await res.json();
+        const rawText = await res.text();
+        let data;
+        try {
+          data = JSON.parse(rawText);
+        } catch {
+          alert(`VLM endpoint returned non-JSON (${res.status}). Make sure you restarted python frontend/server.py.`);
+          return;
+        }
         if (!res.ok) { alert(`VLM error: ${data.error || res.status}`); return; }
         const paras = data.paragraphs || [];
         if (!paras.length) { alert('VLM returned no text paragraphs for this page.'); return; }
