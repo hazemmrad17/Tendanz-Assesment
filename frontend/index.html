@@ -381,6 +381,7 @@
       <input type="file" id="pdfUpload" accept=".pdf" style="display:none" />
       <md-outlined-button id="uploadBtn">Upload PDF</md-outlined-button>
       <md-outlined-button id="rescanBtn">Rescan</md-outlined-button>
+      <md-outlined-button id="deleteBtn">Delete</md-outlined-button>
     </div>
     <div class="topbar-center">
       <span id="qualitySummary" class="doc-meta">Chargement...</span>
@@ -1185,6 +1186,14 @@
       a.href = URL.createObjectURL(blob);
       a.download = `${currentDoc}.json`;
       a.click();
+    });
+    document.getElementById('deleteBtn').addEventListener('click', async () => {
+      if (!currentDoc) return;
+      if (!confirm(`Delete scan for "${currentDoc}"?`)) return;
+      const res = await fetch(`/api/delete?doc=${encodeURIComponent(currentDoc)}`, { method: 'POST' });
+      if (!res.ok) { alert(`Delete failed (${res.status})`); return; }
+      currentDoc = '';
+      await init();
     });
     document.getElementById('rescanBtn').addEventListener('click', async () => {
       if (!currentDoc) return;

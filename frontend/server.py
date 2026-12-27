@@ -279,6 +279,21 @@ class ViewerHandler(SimpleHTTPRequestHandler):
             self._send_json({"saved": True})
             return
 
+        if parsed.path == "/api/delete":
+            doc_name = qs.get("doc", [""])[0]
+            if not doc_name:
+                self._send_json({"error": "Missing doc"}, status=400)
+                return
+            json_path = OUTPUT_DIR / f"{doc_name}.json"
+            if json_path.exists():
+                json_path.unlink()
+            pdf_path = DOCS.get(doc_name)
+            if pdf_path and pdf_path.exists() and (ROOT / "unseen") in pdf_path.parents:
+                pdf_path.unlink()
+                DOCS.pop(doc_name, None)
+            self._send_json({"deleted": doc_name})
+            return
+
         if parsed.path == "/api/rescan":
             doc_name = qs.get("doc", [""])[0]
             pdf_path = DOCS.get(doc_name)
