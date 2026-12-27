@@ -100,18 +100,54 @@ def tables_from_model_output(raw: str, num_page: int) -> VlmResult:
     return result
 
 
+DEFAULT_OPENROUTER_MODEL = "google/gemma-4-31b-it:free"
+
+
+class _OpenRouterClient:
+    """Minimal OpenAI-compatible client for OpenRouter using urllib."""
+
+    def __init__(self, api_key: str) -> None:
+        self.api_key = api_key
+        self.chat = self
+        self.completions = self
+
+    def create(self, *, model: str, messages: list[dict[str, Any]], temperature: float = 0.0, max_tokens: int = 4096) -> Any:
+        import urllib.request
+        body = json.dumps({"model": model, "messages": messages, "temperature": temperature, "max_tokens": max_tokens}).encode("utf-8")
+        req = urllib.request.Request(
+            "https://openrouter.ai/api/v1/chat/completions",
+            data=body,
+            headers={
+                "Authorization": f"Bearer {self.api_key}",
+                "Content-Type": "application/json",
+            },
+            method="POST",
+        )
+        with urllib.request.urlopen(req, timeout=90) as resp:
+            payload = json.loads(resp.read().decode("utf-8"))
+        content = payload["choices"][0]["message"]["content"]
+        return type("Resp", (), {"choices": [type("Choice", (), {"message": type("Msg", (), {"content": content})()})()]})()
+
+
 class GroqTableExtractor:
-    """Appel au modèle de vision Groq. Le client est injectable pour les tests."""
+    """Appel au modèle de vision (Groq ou OpenRouter). Le client est injectable pour les tests."""
 
     def __init__(self, model: str | None = None, client: Any | None = None) -> None:
-        self.model = model or os.environ.get("GROQ_VLM_MODEL", DEFAULT_MODEL)
         if client is None:
-            api_key = os.environ.get("GROQ_API_KEY")
-            if not api_key:
-                raise RuntimeError("GROQ_API_KEY is not set; VLM table extraction is disabled.")
-            from groq import Groq
+            or_key = os.environ.get("OPENROUTER_API_KEY")
+            groq_key = os.environ.get("GROQ_API_KEY")
+            if or_key:
+                self.model = model or os.environ.get("OPENROUTER_VLM_MODEL", DEFAULT_OPENROUTER_MODEL)
+                client = _OpenRouterClient(api_key=or_key)
+            elif groq_key:
+                self.model = model or os.environ.get("GROQ_VLM_MODEL", DEFAULT_MODEL)
+                from groq import Groq
 
-            client = Groq(api_key=api_key)
+                client = Groq(api_key=groq_key)
+            else:
+                raise RuntimeError("OPENROUTER_API_KEY or GROQ_API_KEY is not set; VLM table extraction is disabled.")
+        else:
+            self.model = model or os.environ.get("GROQ_VLM_MODEL", DEFAULT_MODEL)
         self.client = client
 
     def extract_page(self, png_bytes: bytes, num_page: int) -> VlmResult:

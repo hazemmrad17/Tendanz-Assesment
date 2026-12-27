@@ -7,6 +7,7 @@ venv/
 *.zip
 .DS_Store
 Thumbs.db
+.env
 Study_Case_Extraction_Documentaire.pdf
 
 # Public insurer documents: kept locally, not versioned
