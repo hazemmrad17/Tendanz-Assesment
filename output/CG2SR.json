@@ -4,7 +4,7 @@
     "reference": "AC486550",
     "schema_version": "1.1",
     "lang": "fr",
-    "date_extraction": "2026-12-27T10:02:07+00:00",
+    "date_extraction": "2026-12-27T14:04:35+00:00",
     "source_file": "CG2SR.pdf",
     "source_sha256": "da516cd9989ad4b2d0667b37fddfc4bbaa46ba4830b051d847100ec83d08a044",
     "total_pages": 5,
@@ -14,6 +14,12 @@
     {
       "titre": "PRÉAMBULE",
       "num_page": 1,
+      "bbox": [
+        26.6,
+        25.0,
+        286.7,
+        280.2
+      ],
       "id": "s1",
       "numbering": null,
       "block": [
@@ -22,77 +28,231 @@
           "num_page": 1,
           "confidence": 0.988,
           "status": "ok",
-          "method": "native"
+          "method": "native",
+          "bbox": [
+            27.1,
+            46.2,
+            286.7,
+            77.6
+          ],
+          "line_bboxes": [
+            [
+              27.1,
+              46.2,
+              286.7,
+              77.6
+            ]
+          ]
         },
         {
           "text": "Cette convention se compose des documents suivants :",
           "num_page": 1,
           "confidence": 0.979,
           "status": "ok",
-          "method": "native"
+          "method": "native",
+          "bbox": [
+            27.5,
+            75.5,
+            229.2,
+            86.5
+          ],
+          "line_bboxes": [
+            [
+              27.5,
+              75.5,
+              229.2,
+              86.5
+            ]
+          ]
         },
         {
           "text": "- Les présentes Dispositions Générales, qui définissent les garanties, les engagements réciproques ainsi que les dispositions relatives à la vie du contrat,",
           "num_page": 1,
           "confidence": 0.989,
           "status": "ok",
-          "method": "native"
+          "method": "native",
+          "bbox": [
+            27.1,
+            85.2,
+            285.8,
+            115.7
+          ],
+          "line_bboxes": [
+            [
+              27.1,
+              85.2,
+              285.8,
+              115.7
+            ]
+          ]
         },
         {
           "text": "- Le certificat de souscription, qui retrace les éléments personnels de l’assuré, ses déclarations et les garanties qu'il a souscrites.",
           "num_page": 1,
           "confidence": 0.981,
           "status": "ok",
-          "method": "native"
+          "method": "native",
+          "bbox": [
+            27.1,
+            114.9,
+            285.8,
+            134.4
+          ],
+          "line_bboxes": [
+            [
+              27.1,
+              114.9,
+              285.8,
+              134.4
+            ]
+          ]
         },
         {
           "text": "- Le tableau des garanties qui détaille l'ensemble des postes de remboursement et leurs montants.",
           "num_page": 1,
           "confidence": 0.986,
           "status": "ok",
-          "method": "native"
+          "method": "native",
+          "bbox": [
+            27.1,
+            134.0,
+            285.8,
+            153.0
+          ],
+          "line_bboxes": [
+            [
+              27.1,
+              134.0,
+              285.8,
+              153.0
+            ]
+          ]
         },
         {
           "text": "L'ensemble de ces documents constitue de façon indissociable le contrat auquel les parties s’engagent ; elles ne pourront se prévaloir de l'un d'entre eux séparément de tous les autres.",
           "num_page": 1,
           "confidence": 0.978,
           "status": "ok",
-          "method": "native"
+          "method": "native",
+          "bbox": [
+            26.6,
+            152.6,
+            286.2,
+            182.3
+          ],
+          "line_bboxes": [
+            [
+              26.6,
+              152.6,
+              286.2,
+              182.3
+            ]
+          ]
         },
         {
           "text": "L'assureur des garanties Frais de Santé est :",
           "num_page": 1,
           "confidence": 0.979,
           "status": "ok",
-          "method": "native"
+          "method": "native",
+          "bbox": [
+            27.5,
+            184.8,
+            189.4,
+            194.6
+          ],
+          "line_bboxes": [
+            [
+              27.5,
+              184.8,
+              189.4,
+              194.6
+            ]
+          ]
         },
         {
           "text": "L'ÉQUITÉ - SA au capital de 22 469 320 euros. Entreprise régie par le Code des assurances - 572 084 697 RCS Paris. Siège Social : 2 rue Pi ll et-Will 75009 Paris. Société appartenant au Groupe Generali im ma tri- culé sur le registre italien des groupes d'assurances sous le numéro 026.",
           "num_page": 1,
           "confidence": 0.972,
           "status": "ok",
-          "method": "native"
+          "method": "native",
+          "bbox": [
+            27.1,
+            196.3,
+            285.8,
+            236.1
+          ],
+          "line_bboxes": [
+            [
+              27.1,
+              196.3,
+              285.8,
+              236.1
+            ]
+          ]
         },
         {
           "text": "L'assureur délègue la gestion au gestionnaire :",
           "num_page": 1,
           "confidence": 0.985,
           "status": "ok",
-          "method": "native"
+          "method": "native",
+          "bbox": [
+            27.1,
+            238.7,
+            196.2,
+            248.4
+          ],
+          "line_bboxes": [
+            [
+              27.1,
+              238.7,
+              196.2,
+              248.4
+            ]
+          ]
         },
         {
           "text": "POP Santé - BP 39 - 84170 MONTEUX.",
           "num_page": 1,
           "confidence": 0.99,
           "status": "ok",
-          "method": "native"
+          "method": "native",
+          "bbox": [
+            27.5,
+            248.0,
+            173.3,
+            256.5
+          ],
+          "line_bboxes": [
+            [
+              27.5,
+              248.0,
+              173.3,
+              256.5
+            ]
+          ]
         },
         {
           "text": "La convention est soumise à la Loi Française et toute action judiciaire y af fér en te sera du ressort exclusif des tribunaux français.",
           "num_page": 1,
           "confidence": 0.982,
           "status": "ok",
-          "method": "native"
+          "method": "native",
+          "bbox": [
+            27.1,
+            260.7,
+            285.8,
+            280.2
+          ],
+          "line_bboxes": [
+            [
+              27.1,
+              260.7,
+              285.8,
+              280.2
+            ]
+          ]
         }
       ],
       "tables": [],
@@ -101,6 +261,12 @@
     {
       "titre": "1 - OBJET DU CONTRAT",
       "num_page": 1,
+      "bbox": [
+        27.1,
+        285.3,
+        285.8,
+        403.2
+      ],
       "id": "s2",
       "numbering": "1",
       "block": [
@@ -109,21 +275,63 @@
           "num_page": 1,
           "confidence": 0.987,
           "status": "ok",
-          "method": "native"
+          "method": "native",
+          "bbox": [
+            27.1,
+            301.8,
+            285.8,
+            350.2
+          ],
+          "line_bboxes": [
+            [
+              27.1,
+              301.8,
+              285.8,
+              350.2
+            ]
+          ]
         },
         {
           "text": "Par Régime Obligatoire, on entend le régime français d'assurance maladie auquel l'assuré est obligatoirement rattaché en fonction de sa situation professionnelle.",
           "num_page": 1,
           "confidence": 0.99,
           "status": "ok",
-          "method": "native"
+          "method": "native",
+          "bbox": [
+            27.1,
+            352.7,
+            285.4,
+            381.1
+          ],
+          "line_bboxes": [
+            [
+              27.1,
+              352.7,
+              285.4,
+              381.1
+            ]
+          ]
         },
         {
           "text": "Par Régime Complémentaire, on entend Organisme qui prend en charge les frais de santé en complément des organismes de Régime Obligatoire.",
           "num_page": 1,
           "confidence": 0.988,
           "status": "ok",
-          "method": "native"
+          "method": "native",
+          "bbox": [
+            27.1,
+            384.5,
+            285.0,
+            403.2
+          ],
+          "line_bboxes": [
+            [
+              27.1,
+              384.5,
+              285.0,
+              403.2
+            ]
+          ]
         }
       ],
       "tables": [],
@@ -132,6 +340,12 @@
     {
       "titre": "2 - CONDITIONS DE SOUSCRIPTION",
       "num_page": 1,
+      "bbox": [
+        26.6,
+        409.5,
+        285.8,
+        512.5
+      ],
       "id": "s3",
       "numbering": "2",
       "block": [
@@ -140,35 +354,105 @@
           "num_page": 1,
           "confidence": 0.991,
           "status": "ok",
-          "method": "native"
+          "method": "native",
+          "bbox": [
+            27.1,
+            425.6,
+            285.8,
+            445.1
+          ],
+          "line_bboxes": [
+            [
+              27.1,
+              425.6,
+              285.8,
+              445.1
+            ]
+          ]
         },
         {
           "text": "- résider en France,",
           "num_page": 1,
           "confidence": 0.974,
           "status": "ok",
-          "method": "native"
+          "method": "native",
+          "bbox": [
+            26.6,
+            444.7,
+            99.8,
+            454.5
+          ],
+          "line_bboxes": [
+            [
+              26.6,
+              444.7,
+              99.8,
+              454.5
+            ]
+          ]
         },
         {
           "text": "- être affiliés ou ayants droit d'un affilié à un Régime Obligatoire français d'assurance maladie,",
           "num_page": 1,
           "confidence": 0.976,
           "status": "ok",
-          "method": "native"
+          "method": "native",
+          "bbox": [
+            26.6,
+            454.5,
+            285.0,
+            473.1
+          ],
+          "line_bboxes": [
+            [
+              26.6,
+              454.5,
+              285.0,
+              473.1
+            ]
+          ]
         },
         {
           "text": "- bénéficier d'un Régime Complémentaire, prenant en charge les dépenses de santé en complément de celles du Régime Obligatoire,",
           "num_page": 1,
           "confidence": 0.985,
           "status": "ok",
-          "method": "native"
+          "method": "native",
+          "bbox": [
+            26.6,
+            473.1,
+            285.0,
+            492.6
+          ],
+          "line_bboxes": [
+            [
+              26.6,
+              473.1,
+              285.0,
+              492.6
+            ]
+          ]
         },
         {
           "text": "- être âgées à la date de signature de la demande de souscription d'au plus 67 ans.",
           "num_page": 1,
           "confidence": 0.985,
           "status": "ok",
-          "method": "native"
+          "method": "native",
+          "bbox": [
+            26.6,
+            492.6,
+            285.4,
+            512.5
+          ],
+          "line_bboxes": [
+            [
+              26.6,
+              492.6,
+              285.4,
+              512.5
+            ]
+          ]
         }
       ],
       "tables": [],
@@ -177,6 +461,12 @@
     {
       "titre": "3 - MODALITÉS DE SOUSCRIPTION",
       "num_page": 1,
+      "bbox": [
+        26.2,
+        26.3,
+        569.9,
+        806.3
+      ],
       "id": "s4",
       "numbering": "3",
       "block": [
@@ -185,105 +475,315 @@
           "num_page": 1,
           "confidence": 0.992,
           "status": "ok",
-          "method": "native"
+          "method": "native",
+          "bbox": [
+            26.6,
+            534.6,
+            285.4,
+            562.6
+          ],
+          "line_bboxes": [
+            [
+              26.6,
+              534.6,
+              285.4,
+              562.6
+            ]
+          ]
         },
         {
           "text": "Il pourra désigner ses éventuels ayants droit, à la condition qu'ils respectent les conditions de souscription définies à l'article 2, parmi :",
           "num_page": 1,
           "confidence": 0.982,
           "status": "ok",
-          "method": "native"
+          "method": "native",
+          "bbox": [
+            26.6,
+            565.5,
+            285.4,
+            584.6
+          ],
+          "line_bboxes": [
+            [
+              26.6,
+              565.5,
+              285.4,
+              584.6
+            ]
+          ]
         },
         {
           "text": "• son conjoint,",
           "num_page": 1,
           "confidence": 0.964,
           "status": "ok",
-          "method": "native"
+          "method": "native",
+          "bbox": [
+            27.1,
+            587.6,
+            79.5,
+            597.8
+          ],
+          "line_bboxes": [
+            [
+              27.1,
+              587.6,
+              79.5,
+              597.8
+            ]
+          ]
         },
         {
           "text": "- personne avec laquelle il est marié, non divorcé et non séparé de corps judiciairement",
           "num_page": 1,
           "confidence": 0.993,
           "status": "ok",
-          "method": "native"
+          "method": "native",
+          "bbox": [
+            26.6,
+            596.9,
+            265.5,
+            616.0
+          ],
+          "line_bboxes": [
+            [
+              26.6,
+              596.9,
+              265.5,
+              616.0
+            ]
+          ]
         },
         {
           "text": "- son concu bin, sous réserve de la production d'un justificatif de concubinage ou de vie commune",
           "num_page": 1,
           "confidence": 0.989,
           "status": "ok",
-          "method": "native"
+          "method": "native",
+          "bbox": [
+            26.6,
+            616.4,
+            255.0,
+            635.9
+          ],
+          "line_bboxes": [
+            [
+              26.6,
+              616.4,
+              255.0,
+              635.9
+            ]
+          ]
         },
         {
           "text": "- son partenaire de PACS, sous réserve de la production d'une attestation d'inscription de la déclaration du Pacte Civil de Solidarité",
           "num_page": 1,
           "confidence": 0.984,
           "status": "ok",
-          "method": "native"
+          "method": "native",
+          "bbox": [
+            26.6,
+            635.5,
+            269.7,
+            654.1
+          ],
+          "line_bboxes": [
+            [
+              26.6,
+              635.5,
+              269.7,
+              654.1
+            ]
+          ]
         },
         {
           "text": "• les enfants,",
           "num_page": 1,
           "confidence": 0.98,
           "status": "ok",
-          "method": "native"
+          "method": "native",
+          "bbox": [
+            26.6,
+            656.7,
+            75.7,
+            667.7
+          ],
+          "line_bboxes": [
+            [
+              26.6,
+              656.7,
+              75.7,
+              667.7
+            ]
+          ]
         },
         {
           "text": "- âgés de moins de 18 ans, reconnus à sa charge ou à celle de son conjoint au sens du régime obligatoire dont relève l'assuré ou son conjoint,",
           "num_page": 1,
           "confidence": 0.99,
           "status": "ok",
-          "method": "native"
+          "method": "native",
+          "bbox": [
+            27.1,
+            666.9,
+            268.5,
+            696.1
+          ],
+          "line_bboxes": [
+            [
+              27.1,
+              666.9,
+              268.5,
+              696.1
+            ]
+          ]
         },
         {
           "text": "- âgés de 18 à 26 ans inclus, sous réserve : qu'ils produisent un justificatif annuel de scolarité et n'exercent pas d'emploi rémunéré à caractère permanent, qu'ils soient en formation en alternance ou en contrat d'apprentissage, sous réserve de justificatif, qu’ils soient inscrits au Pôle Emploi en tant que primo demandeur d'emploi,",
           "num_page": 1,
           "confidence": 0.984,
           "status": "ok",
-          "method": "native"
+          "method": "native",
+          "bbox": [
+            27.5,
+            695.7,
+            285.8,
+            763.1
+          ],
+          "line_bboxes": [
+            [
+              27.5,
+              695.7,
+              285.8,
+              763.1
+            ]
+          ]
         },
         {
           "text": "- sans limite d'âge si l'enfant bénéficie des allocations pour personnes handicapées prévues par la loi n°2005-12 du 11 février 2005.",
           "num_page": 1,
           "confidence": 0.99,
           "status": "ok",
-          "method": "native"
+          "method": "native",
+          "bbox": [
+            26.2,
+            764.8,
+            285.4,
+            785.1
+          ],
+          "line_bboxes": [
+            [
+              26.2,
+              764.8,
+              285.4,
+              785.1
+            ]
+          ]
         },
         {
           "text": "• les ascendants, descendants ou collatéraux, à condition qu'ils soient reconnus à charge par le régime obligatoire de l'assuré ou celui de son",
           "num_page": 1,
           "confidence": 0.986,
           "status": "ok",
-          "method": "native"
+          "method": "native",
+          "bbox": [
+            26.6,
+            785.6,
+            285.8,
+            806.3
+          ],
+          "line_bboxes": [
+            [
+              26.6,
+              785.6,
+              285.8,
+              806.3
+            ]
+          ]
         },
         {
           "text": "conjoint.",
           "num_page": 1,
           "confidence": 1.0,
           "status": "ok",
-          "method": "native"
+          "method": "native",
+          "bbox": [
+            312.0,
+            26.3,
+            344.6,
+            36.9
+          ],
+          "line_bboxes": [
+            [
+              312.0,
+              26.3,
+              344.6,
+              36.9
+            ]
+          ]
         },
         {
           "text": "Le demandeur devra également indiquer le niveau de garanties qu’il a choisi (CS1, CS2 ou CS3).",
           "num_page": 1,
           "confidence": 0.984,
           "status": "ok",
-          "method": "native"
+          "method": "native",
+          "bbox": [
+            311.6,
+            37.7,
+            569.9,
+            58.1
+          ],
+          "line_bboxes": [
+            [
+              311.6,
+              37.7,
+              569.9,
+              58.1
+            ]
+          ]
         },
         {
           "text": "Les garanties choisies seront ensuite identiques pour les ayants droit.",
           "num_page": 1,
           "confidence": 0.993,
           "status": "ok",
-          "method": "native"
+          "method": "native",
+          "bbox": [
+            311.6,
+            59.8,
+            561.1,
+            70.8
+          ],
+          "line_bboxes": [
+            [
+              311.6,
+              59.8,
+              561.1,
+              70.8
+            ]
+          ]
         },
         {
-          "text": "Aucune formalité médicale n’est exigée en cas de souscription au contrat, qu'elle que soit le niveau de garantiés choisi.",
+          "text": "Aucune formalité médicale n'est exigée en cas de souscription au contrat, qu'elle que soit le niveau de garantiés choisi.",
           "num_page": 1,
-          "confidence": 0.982,
+          "confidence": 0.981,
           "status": "ok",
-          "method": "native"
+          "method": "native",
+          "bbox": [
+            311.6,
+            72.1,
+            569.9,
+            92.8
+          ],
+          "line_bboxes": [
+            [
+              311.6,
+              72.1,
+              569.9,
+              92.8
+            ]
+          ]
         }
       ],
       "tables": [],
@@ -292,6 +792,12 @@
     {
       "titre": "4 - PRISE D'EFFET ET DUREE DU CONTRAT",
       "num_page": 1,
+      "bbox": [
+        310.3,
+        97.1,
+        569.9,
+        216.2
+      ],
       "id": "s5",
       "numbering": "4",
       "block": [
@@ -300,35 +806,105 @@
           "num_page": 1,
           "confidence": 0.984,
           "status": "ok",
-          "method": "native"
+          "method": "native",
+          "bbox": [
+            310.8,
+            112.8,
+            569.9,
+            134.8
+          ],
+          "line_bboxes": [
+            [
+              310.8,
+              112.8,
+              569.9,
+              134.8
+            ]
+          ]
         },
         {
           "text": "La date d'effet du contrat est celle figurant sur le certificat de souscription.",
           "num_page": 1,
           "confidence": 0.985,
           "status": "ok",
-          "method": "native"
+          "method": "native",
+          "bbox": [
+            311.2,
+            135.2,
+            568.7,
+            146.7
+          ],
+          "line_bboxes": [
+            [
+              311.2,
+              135.2,
+              568.7,
+              146.7
+            ]
+          ]
         },
         {
           "text": "Elle est toujours fixée au plus tôt le 1er jour du mois suivant la date de réception du dossier complet.",
           "num_page": 1,
           "confidence": 0.984,
           "status": "ok",
-          "method": "native"
+          "method": "native",
+          "bbox": [
+            311.2,
+            144.6,
+            569.9,
+            165.8
+          ],
+          "line_bboxes": [
+            [
+              311.2,
+              144.6,
+              569.9,
+              165.8
+            ]
+          ]
         },
         {
           "text": "Le contrat est conclu pour une période initiale de 12 mois.",
           "num_page": 1,
           "confidence": 1.0,
           "status": "ok",
-          "method": "native"
+          "method": "native",
+          "bbox": [
+            311.2,
+            167.5,
+            518.8,
+            178.1
+          ],
+          "line_bboxes": [
+            [
+              311.2,
+              167.5,
+              518.8,
+              178.1
+            ]
+          ]
         },
         {
           "text": "A l'expiration de cette période et sauf stipulation contraire, le contrat est ensuite reconduit d'année en année à l'échéance qui est fixée au 1er janvier, avec une possibilité de résiliation comme précisé au paragraphe «5 - RÉSILIATION DU CONTRAT »",
           "num_page": 1,
           "confidence": 0.972,
           "status": "ok",
-          "method": "native"
+          "method": "native",
+          "bbox": [
+            310.3,
+            177.6,
+            569.9,
+            216.2
+          ],
+          "line_bboxes": [
+            [
+              310.3,
+              177.6,
+              569.9,
+              216.2
+            ]
+          ]
         }
       ],
       "tables": [],
@@ -337,6 +913,12 @@
     {
       "titre": "5 - RÉSILIATION DU CONTRAT",
       "num_page": 1,
+      "bbox": [
+        310.3,
+        221.3,
+        569.5,
+        722.4
+      ],
       "id": "s6",
       "numbering": "5",
       "block": [
@@ -345,7 +927,21 @@
           "num_page": 1,
           "confidence": 0.998,
           "status": "ok",
-          "method": "native"
+          "method": "native",
+          "bbox": [
+            310.8,
+            237.4,
+            569.5,
+            257.8
+          ],
+          "line_bboxes": [
+            [
+              310.8,
+              237.4,
+              569.5,
+              257.8
+            ]
+          ]
         }
       ],
       "tables": [],
@@ -353,6 +949,12 @@
         {
           "titre": "5.1 - Formes de la résiliation",
           "num_page": 1,
+          "bbox": [
+            310.8,
+            260.7,
+            569.1,
+            324.7
+          ],
           "id": "s6.c1",
           "numbering": "5.1",
           "parent_id": "s6",
@@ -362,7 +964,21 @@
               "num_page": 1,
               "confidence": 0.976,
               "status": "ok",
-              "method": "native"
+              "method": "native",
+              "bbox": [
+                310.8,
+                273.9,
+                569.1,
+                324.7
+              ],
+              "line_bboxes": [
+                [
+                  310.8,
+                  273.9,
+                  569.1,
+                  324.7
+                ]
+              ]
             }
           ],
           "tables": [],
@@ -371,6 +987,12 @@
         {
           "titre": "5.2 - Résiliation par l'assuré",
           "num_page": 1,
+          "bbox": [
+            310.8,
+            328.1,
+            569.1,
+            475.7
+          ],
           "id": "s6.c2",
           "numbering": "5.2",
           "parent_id": "s6",
@@ -380,42 +1002,126 @@
               "num_page": 1,
               "confidence": 0.956,
               "status": "ok",
-              "method": "native"
+              "method": "native",
+              "bbox": [
+                311.2,
+                341.3,
+                433.4,
+                351.0
+              ],
+              "line_bboxes": [
+                [
+                  311.2,
+                  341.3,
+                  433.4,
+                  351.0
+                ]
+              ]
             },
             {
               "text": "- un an après la date d'effet du contrat, moyennant un préavis de deux mois puis à l'échéance, moyennant un préavis d'une durée identique.",
               "num_page": 1,
               "confidence": 0.964,
               "status": "ok",
-              "method": "native"
+              "method": "native",
+              "bbox": [
+                310.8,
+                350.2,
+                569.1,
+                370.1
+              ],
+              "line_bboxes": [
+                [
+                  310.8,
+                  350.2,
+                  569.1,
+                  370.1
+                ]
+              ]
             },
             {
               "text": "L'assuré adressera sa demande à l'assureur par lettre recommandée.",
               "num_page": 1,
               "confidence": 0.994,
               "status": "ok",
-              "method": "native"
+              "method": "native",
+              "bbox": [
+                310.8,
+                370.1,
+                568.2,
+                379.8
+              ],
+              "line_bboxes": [
+                [
+                  310.8,
+                  370.1,
+                  568.2,
+                  379.8
+                ]
+              ]
             },
             {
               "text": "La résiliation prend effet au jour du premier anniversaire ou au jour de l'échéance principale à 0 heure,",
               "num_page": 1,
               "confidence": 0.986,
               "status": "ok",
-              "method": "native"
+              "method": "native",
+              "bbox": [
+                310.8,
+                380.3,
+                568.2,
+                398.9
+              ],
+              "line_bboxes": [
+                [
+                  310.8,
+                  380.3,
+                  568.2,
+                  398.9
+                ]
+              ]
             },
             {
               "text": "- en cas de modification de tarif ou de garantie, dans le mois qui suit la date où l'assuré a reçu son avis d'échéance. La résiliation prend effet 1 mois après l'envoi de la lettre de résiliation.",
               "num_page": 1,
               "confidence": 0.981,
               "status": "ok",
-              "method": "native"
+              "method": "native",
+              "bbox": [
+                311.2,
+                398.9,
+                569.1,
+                427.8
+              ],
+              "line_bboxes": [
+                [
+                  311.2,
+                  398.9,
+                  569.1,
+                  427.8
+                ]
+              ]
             },
             {
               "text": "- en cas de diminution du risque si l'assureur ne consent pas à réduire le montant de la cotisation en conséquence (article L113-4 du Code des Assurances), dans le mois qui suit la date à laquelle l’assuré a eu connaissance de la proposition. La résiliation prend effet 1 mois après l'envoi de la lettre de résiliation.",
               "num_page": 1,
               "confidence": 0.982,
               "status": "ok",
-              "method": "native"
+              "method": "native",
+              "bbox": [
+                310.8,
+                427.8,
+                569.1,
+                475.7
+              ],
+              "line_bboxes": [
+                [
+                  310.8,
+                  427.8,
+                  569.1,
+                  475.7
+                ]
+              ]
             }
           ],
           "tables": [],
@@ -424,6 +1130,12 @@
         {
           "titre": "5.3 - Résiliation par l'assureur",
           "num_page": 1,
+          "bbox": [
+            310.8,
+            479.0,
+            569.1,
+            577.8
+          ],
           "id": "s6.c3",
           "numbering": "5.3",
           "parent_id": "s6",
@@ -433,21 +1145,63 @@
               "num_page": 1,
               "confidence": 0.997,
               "status": "ok",
-              "method": "native"
+              "method": "native",
+              "bbox": [
+                311.2,
+                492.6,
+                433.4,
+                501.1
+              ],
+              "line_bboxes": [
+                [
+                  311.2,
+                  492.6,
+                  433.4,
+                  501.1
+                ]
+              ]
             },
             {
               "text": "- en cas de non-paiement des cotisations (article L113-3 du Code des Assurances), au plus tôt 10 jours après l'échéance im payée. La résiliation prend effet 40 jours après l'envoi de la lettre de mise en demeure, si la cotisation n'est pas intégralement régularisée.",
               "num_page": 1,
               "confidence": 0.991,
               "status": "ok",
-              "method": "native"
+              "method": "native",
+              "bbox": [
+                310.8,
+                501.5,
+                568.7,
+                540.1
+              ],
+              "line_bboxes": [
+                [
+                  310.8,
+                  501.5,
+                  568.7,
+                  540.1
+                ]
+              ]
             },
             {
               "text": "- en cas d'omission ou d'in exactitude dans la déclaration de l'assuré sans que la mauvaise foi de ce dernier soit établie (article L113-9 du Code des Assurances). La résiliation prend effet 10 jours après envoi de la lettre de résiliation adressée en recommandée.",
               "num_page": 1,
               "confidence": 0.985,
               "status": "ok",
-              "method": "native"
+              "method": "native",
+              "bbox": [
+                310.8,
+                540.5,
+                569.1,
+                577.8
+              ],
+              "line_bboxes": [
+                [
+                  310.8,
+                  540.5,
+                  569.1,
+                  577.8
+                ]
+              ]
             }
           ],
           "tables": [],
@@ -456,6 +1210,12 @@
         {
           "titre": "5.4 - Résiliation de plein droit",
           "num_page": 1,
+          "bbox": [
+            310.3,
+            581.6,
+            569.1,
+            722.4
+          ],
           "id": "s6.c4",
           "numbering": "5.4",
           "parent_id": "s6",
@@ -465,28 +1225,84 @@
               "num_page": 1,
               "confidence": 0.99,
               "status": "ok",
-              "method": "native"
+              "method": "native",
+              "bbox": [
+                311.2,
+                595.2,
+                437.2,
+                603.7
+              ],
+              "line_bboxes": [
+                [
+                  311.2,
+                  595.2,
+                  437.2,
+                  603.7
+                ]
+              ]
             },
             {
               "text": "- en cas de décès de l'assuré. En présence d'ayants droit, un nouveau contrat leur sera proposé s'ils le souhaitent, qui tiendra compte des garanties et conditions antérieures à la résiliation.",
               "num_page": 1,
               "confidence": 0.979,
               "status": "ok",
-              "method": "native"
+              "method": "native",
+              "bbox": [
+                310.8,
+                605.0,
+                568.7,
+                633.4
+              ],
+              "line_bboxes": [
+                [
+                  310.8,
+                  605.0,
+                  568.7,
+                  633.4
+                ]
+              ]
             },
             {
               "text": "- en cas de résiliation du Régime Complémentaire de l'assuré, sans souscription d'une nouvelle couverture. Ce dernier doit alors en informer immédiatement l'assureur par lettre recommandée en joignant le certificat de résiliation de sa complémentaire santé. Ne respectant plus les conditions de souscription définies à l'article 2, un nouveau contrat lui sera alors proposé s'il le souhaite, qui tiendra compte des garanties et conditions antérieures à la résiliation.",
               "num_page": 1,
               "confidence": 0.986,
               "status": "ok",
-              "method": "native"
+              "method": "native",
+              "bbox": [
+                310.3,
+                632.9,
+                569.1,
+                700.3
+              ],
+              "line_bboxes": [
+                [
+                  310.3,
+                  632.9,
+                  569.1,
+                  700.3
+                ]
+              ]
             },
             {
               "text": "- en cas de départ de la France pour une durée supérieure à un an. La résiliation prend effet le 1er jour qui suit le 1er anniversaire du départ.",
               "num_page": 1,
               "confidence": 0.986,
               "status": "ok",
-              "method": "native"
+              "method": "native",
+              "bbox": [
+                310.8,
+                702.9,
+                568.7,
+                722.4
+              ],
+              "line_bboxes": [
+                [
+                  310.8,
+                  702.9,
+                  568.7,
+                  722.4
+                ]
+              ]
             }
           ],
           "tables": [],
@@ -497,6 +1313,12 @@
     {
       "titre": "6 - DECLARATIONS",
       "num_page": 1,
+      "bbox": [
+        26.2,
+        28.0,
+        568.7,
+        808.4
+      ],
       "id": "s7",
       "numbering": "6",
       "block": [
@@ -505,14 +1327,42 @@
           "num_page": 1,
           "confidence": 0.979,
           "status": "ok",
-          "method": "native"
+          "method": "native",
+          "bbox": [
+            309.9,
+            743.2,
+            568.7,
+            773.3
+          ],
+          "line_bboxes": [
+            [
+              309.9,
+              743.2,
+              568.7,
+              773.3
+            ]
+          ]
         },
         {
           "text": "Ces déclarations sont importantes pour l'élaboration et l'évolution du contrat et l'assuré doit fournir des réponses exactes.",
           "num_page": 1,
           "confidence": 0.989,
           "status": "ok",
-          "method": "native"
+          "method": "native",
+          "bbox": [
+            309.9,
+            773.7,
+            568.7,
+            794.9
+          ],
+          "line_bboxes": [
+            [
+              309.9,
+              773.7,
+              568.7,
+              794.9
+            ]
+          ]
         }
       ],
       "tables": [],
@@ -520,6 +1370,12 @@
         {
           "titre": "6.1 - À la souscription",
           "num_page": 1,
+          "bbox": [
+            26.2,
+            28.0,
+            406.7,
+            808.4
+          ],
           "id": "s7.c1",
           "numbering": "6.1",
           "parent_id": "s7",
@@ -529,7 +1385,21 @@
               "num_page": 2,
               "confidence": 0.988,
               "status": "ok",
-              "method": "native"
+              "method": "native",
+              "bbox": [
+                26.2,
+                28.0,
+                286.2,
+                49.2
+              ],
+              "line_bboxes": [
+                [
+                  26.2,
+                  28.0,
+                  286.2,
+                  49.2
+                ]
+              ]
             }
           ],
           "tables": [],
@@ -538,6 +1408,12 @@
         {
           "titre": "6.2 - En cours de contrat",
           "num_page": 2,
+          "bbox": [
+            26.2,
+            52.1,
+            286.2,
+            409.9
+          ],
           "id": "s7.c2",
           "numbering": "6.2",
           "parent_id": "s7",
@@ -547,77 +1423,231 @@
               "num_page": 2,
               "confidence": 0.981,
               "status": "ok",
-              "method": "native"
+              "method": "native",
+              "bbox": [
+                26.6,
+                64.0,
+                285.8,
+                94.1
+              ],
+              "line_bboxes": [
+                [
+                  26.6,
+                  64.0,
+                  285.8,
+                  94.1
+                ]
+              ]
             },
             {
               "text": "- Un changement d'état civil,",
               "num_page": 2,
               "confidence": 0.977,
               "status": "ok",
-              "method": "native"
+              "method": "native",
+              "bbox": [
+                26.2,
+                93.3,
+                131.1,
+                103.9
+              ],
+              "line_bboxes": [
+                [
+                  26.2,
+                  93.3,
+                  131.1,
+                  103.9
+                ]
+              ]
             },
             {
               "text": "- Une cessation ou un changement d'affiliation d'un des Bénéficiaires au Régime Obligatoire français,",
               "num_page": 2,
               "confidence": 0.985,
               "status": "ok",
-              "method": "native"
+              "method": "native",
+              "bbox": [
+                26.2,
+                102.2,
+                285.8,
+                122.9
+              ],
+              "line_bboxes": [
+                [
+                  26.2,
+                  102.2,
+                  285.8,
+                  122.9
+                ]
+              ]
             },
             {
               "text": "- Une cessation ou un changement d'affiliation d'un des Bénéficiaires au Régime Complémentaire,",
               "num_page": 2,
               "confidence": 0.991,
               "status": "ok",
-              "method": "native"
+              "method": "native",
+              "bbox": [
+                26.2,
+                121.7,
+                285.8,
+                142.4
+              ],
+              "line_bboxes": [
+                [
+                  26.2,
+                  121.7,
+                  285.8,
+                  142.4
+                ]
+              ]
             },
             {
               "text": "- Un changement de domicile ou un départ hors de France métropolitaine pour une durée supérieure à un an,",
               "num_page": 2,
               "confidence": 0.98,
               "status": "ok",
-              "method": "native"
+              "method": "native",
+              "bbox": [
+                26.6,
+                140.7,
+                237.6,
+                161.5
+              ],
+              "line_bboxes": [
+                [
+                  26.6,
+                  140.7,
+                  237.6,
+                  161.5
+                ]
+              ]
             },
             {
               "text": "- La survenance d'un événement entraînant la cessation de qualité d'ayant droit,",
               "num_page": 2,
               "confidence": 0.988,
               "status": "ok",
-              "method": "native"
+              "method": "native",
+              "bbox": [
+                26.2,
+                160.2,
+                266.4,
+                181.0
+              ],
+              "line_bboxes": [
+                [
+                  26.2,
+                  160.2,
+                  266.4,
+                  181.0
+                ]
+              ]
             },
             {
               "text": "- Un changement de profession ou une cessation d'activité professionnelle,",
               "num_page": 2,
               "confidence": 0.98,
               "status": "ok",
-              "method": "native"
+              "method": "native",
+              "bbox": [
+                26.2,
+                178.9,
+                238.0,
+                200.1
+              ],
+              "line_bboxes": [
+                [
+                  26.2,
+                  178.9,
+                  238.0,
+                  200.1
+                ]
+              ]
             },
             {
               "text": "- Un changement de compte bancaire ou postal pour le prélèvement des cotisations et/ou le virement des prestations,",
               "num_page": 2,
               "confidence": 0.991,
               "status": "ok",
-              "method": "native"
+              "method": "native",
+              "bbox": [
+                26.6,
+                198.8,
+                272.3,
+                218.8
+              ],
+              "line_bboxes": [
+                [
+                  26.6,
+                  198.8,
+                  272.3,
+                  218.8
+                ]
+              ]
             },
             {
               "text": "- L'existence ou la cessation de garanties de même nature souscrites auprès d'autres assureurs.",
               "num_page": 2,
               "confidence": 0.971,
               "status": "ok",
-              "method": "native"
+              "method": "native",
+              "bbox": [
+                26.6,
+                217.9,
+                285.8,
+                238.7
+              ],
+              "line_bboxes": [
+                [
+                  26.6,
+                  217.9,
+                  285.8,
+                  238.7
+                ]
+              ]
             },
             {
               "text": "Les déclarations en cours de contrat doivent être faites à l'adresse suivante : POP Santé - BP 39 - 84170 MONTEUX Ces événements doivent être signalés dans un délai de 15 jours suivant leur survenance ; l'inobservation de ce délai, si elle cause un préjudice à l'assureur, entraîne la perte de tout droit aux garanties liées à la modification.",
               "num_page": 2,
               "confidence": 0.968,
               "status": "ok",
-              "method": "native"
+              "method": "native",
+              "bbox": [
+                26.6,
+                239.5,
+                286.2,
+                301.4
+              ],
+              "line_bboxes": [
+                [
+                  26.6,
+                  239.5,
+                  286.2,
+                  301.4
+                ]
+              ]
             },
             {
               "text": "En cas de réticence ou fausse déclaration intentionnelle modifiant l'appréciation du risque assuré, le contrat est nul et la prime payée demeure acquise à titre de pénalité. En cas d'omission ou déclaration inexacte non intentionnelle, constatée avant sinistre, l'assureur pourra résilier le contrat avec un préavis de 10 jours en res ti tuant à l'assuré le prorata de prime ou augmenter la prime à due proportion. Si cette omission ou fausse déclaration non intentionnelle est constatée après un sinistre, l'indemnité sera réduite à proportion de la part de prime payée rapportée à ce qu'elle aurait dû être si l'assureur avait eu connaissance exacte de la situation de l'assuré.",
               "num_page": 2,
               "confidence": 0.988,
               "status": "ok",
-              "method": "native"
+              "method": "native",
+              "bbox": [
+                26.2,
+                302.7,
+                286.2,
+                409.9
+              ],
+              "line_bboxes": [
+                [
+                  26.2,
+                  302.7,
+                  286.2,
+                  409.9
+                ]
+              ]
             }
           ],
           "tables": [],
@@ -628,6 +1658,12 @@
     {
       "titre": "7 - CADRE JURIDIQUE DU CONTRAT",
       "num_page": 2,
+      "bbox": [
+        26.6,
+        414.2,
+        286.2,
+        533.7
+      ],
       "id": "s8",
       "numbering": "7",
       "block": [
@@ -636,14 +1672,42 @@
           "num_page": 2,
           "confidence": 0.99,
           "status": "ok",
-          "method": "native"
+          "method": "native",
+          "bbox": [
+            27.1,
+            430.7,
+            286.2,
+            470.1
+          ],
+          "line_bboxes": [
+            [
+              27.1,
+              430.7,
+              286.2,
+              470.1
+            ]
+          ]
         },
         {
           "text": "Cependant, les garanties ne prennent pas en charge la participation forfaitaire et les franchises médicales, appliquée par le régime obligatoire et qui restent à la charge de l'assuré (articles L322-2 du code de la Sécurité sociale). En conséquence, en cas d'évolution de la réglementation liée à ces dispositions, les garanties du contrat feront l'objet de modifications après information préalable de l'assuré.",
           "num_page": 2,
           "confidence": 0.986,
           "status": "ok",
-          "method": "native"
+          "method": "native",
+          "bbox": [
+            27.5,
+            472.3,
+            286.2,
+            533.7
+          ],
+          "line_bboxes": [
+            [
+              27.5,
+              472.3,
+              286.2,
+              533.7
+            ]
+          ]
         }
       ],
       "tables": [],
@@ -652,6 +1716,12 @@
     {
       "titre": "8 - CONDITIONS DES GARANTIES",
       "num_page": 2,
+      "bbox": [
+        27.1,
+        538.4,
+        287.1,
+        647.4
+      ],
       "id": "s9",
       "numbering": "8",
       "block": [
@@ -660,21 +1730,63 @@
           "num_page": 2,
           "confidence": 0.983,
           "status": "ok",
-          "method": "native"
+          "method": "native",
+          "bbox": [
+            27.1,
+            553.7,
+            287.1,
+            594.4
+          ],
+          "line_bboxes": [
+            [
+              27.1,
+              553.7,
+              287.1,
+              594.4
+            ]
+          ]
         },
         {
           "text": "Seules sont garanties les dépenses de santé engagées entre les dates d'effet et de résiliation du contrat.",
           "num_page": 2,
-          "confidence": 0.99,
+          "confidence": 0.994,
           "status": "ok",
-          "method": "native"
+          "method": "native",
+          "bbox": [
+            27.9,
+            595.6,
+            286.2,
+            615.6
+          ],
+          "line_bboxes": [
+            [
+              27.9,
+              595.6,
+              286.2,
+              615.6
+            ]
+          ]
         },
         {
           "text": "En outre, pour les soins et les prothèses dentaires, seule est prise en compte la date d'exécution des travaux qui doit être située dans la période de garantie.",
           "num_page": 2,
           "confidence": 0.989,
           "status": "ok",
-          "method": "native"
+          "method": "native",
+          "bbox": [
+            27.5,
+            617.7,
+            286.2,
+            647.4
+          ],
+          "line_bboxes": [
+            [
+              27.5,
+              617.7,
+              286.2,
+              647.4
+            ]
+          ]
         }
       ],
       "tables": [],
@@ -683,6 +1795,12 @@
     {
       "titre": "9 - ETENDUE TERRITORIALE DE LA GARANTIE",
       "num_page": 2,
+      "bbox": [
+        27.1,
+        652.4,
+        286.7,
+        758.4
+      ],
       "id": "s10",
       "numbering": "9",
       "block": [
@@ -691,21 +1809,63 @@
           "num_page": 2,
           "confidence": 0.986,
           "status": "ok",
-          "method": "native"
+          "method": "native",
+          "bbox": [
+            27.5,
+            665.2,
+            286.2,
+            696.1
+          ],
+          "line_bboxes": [
+            [
+              27.5,
+              665.2,
+              286.2,
+              696.1
+            ]
+          ]
         },
         {
           "text": "Elles s'étendent aux accidents survenus et maladies contractées à l'Étranger lors de voyages ou de séjours, si le Régime Obligatoire français d'assurance maladie et le Régime Complémentaire de l'assuré s'appliquent.",
           "num_page": 2,
           "confidence": 0.982,
           "status": "ok",
-          "method": "native"
+          "method": "native",
+          "bbox": [
+            27.5,
+            697.0,
+            286.7,
+            737.7
+          ],
+          "line_bboxes": [
+            [
+              27.5,
+              697.0,
+              286.7,
+              737.7
+            ]
+          ]
         },
         {
           "text": "Le règlement des prestations est effectué dans tous les cas en France et en euros.",
           "num_page": 2,
           "confidence": 0.974,
           "status": "ok",
-          "method": "native"
+          "method": "native",
+          "bbox": [
+            27.1,
+            737.7,
+            286.7,
+            758.4
+          ],
+          "line_bboxes": [
+            [
+              27.1,
+              737.7,
+              286.7,
+              758.4
+            ]
+          ]
         }
       ],
       "tables": [],
@@ -714,6 +1874,12 @@
     {
       "titre": "10 - GARANTIES ET MONTANT DES REMBOURSEMENTS",
       "num_page": 2,
+      "bbox": [
+        27.9,
+        27.1,
+        570.4,
+        810.1
+      ],
       "id": "s11",
       "numbering": "10",
       "block": [
@@ -722,70 +1888,210 @@
           "num_page": 2,
           "confidence": 0.992,
           "status": "ok",
-          "method": "native"
+          "method": "native",
+          "bbox": [
+            27.9,
+            778.8,
+            287.1,
+            810.1
+          ],
+          "line_bboxes": [
+            [
+              27.9,
+              778.8,
+              287.1,
+              810.1
+            ]
+          ]
         },
         {
           "text": "Les montants de remboursements s'entendent :",
           "num_page": 2,
           "confidence": 0.984,
           "status": "ok",
-          "method": "native"
+          "method": "native",
+          "bbox": [
+            310.8,
+            27.1,
+            483.3,
+            37.7
+          ],
+          "line_bboxes": [
+            [
+              310.8,
+              27.1,
+              483.3,
+              37.7
+            ]
+          ]
         },
         {
           "text": "• En sus des remboursements du Régime Obligatoire et du Régime Complémentaire lorsqu'ils interviennent,",
           "num_page": 2,
           "confidence": 0.989,
           "status": "ok",
-          "method": "native"
+          "method": "native",
+          "bbox": [
+            311.2,
+            36.9,
+            552.2,
+            57.2
+          ],
+          "line_bboxes": [
+            [
+              311.2,
+              36.9,
+              552.2,
+              57.2
+            ]
+          ]
         },
         {
           "text": "• Dans la limite du niveau de remboursement indiqué dans le tableau de garantie.",
           "num_page": 2,
           "confidence": 0.982,
           "status": "ok",
-          "method": "native"
+          "method": "native",
+          "bbox": [
+            310.8,
+            56.0,
+            569.1,
+            77.6
+          ],
+          "line_bboxes": [
+            [
+              310.8,
+              56.0,
+              569.1,
+              77.6
+            ]
+          ]
         },
         {
           "text": "Les montants de remboursements, figurant dans le tableau des garanties annexé aux présentes Dispositions Générales, sont exprimés, suivant le cas:",
           "num_page": 2,
           "confidence": 0.99,
           "status": "ok",
-          "method": "native"
+          "method": "native",
+          "bbox": [
+            310.3,
+            77.6,
+            569.5,
+            108.1
+          ],
+          "line_bboxes": [
+            [
+              310.3,
+              77.6,
+              569.5,
+              108.1
+            ]
+          ]
         },
         {
           "text": "• En pourcentage du tarif de responsabilité en vigueur fixé par le Régime Obligatoire : Tarif de Convention (TC) en secteur convention né ou Tarif d'Autorité (TA) en secteur non convention né,",
           "num_page": 2,
           "confidence": 0.983,
           "status": "ok",
-          "method": "native"
+          "method": "native",
+          "bbox": [
+            310.3,
+            106.0,
+            569.5,
+            136.1
+          ],
+          "line_bboxes": [
+            [
+              310.3,
+              106.0,
+              569.5,
+              136.1
+            ]
+          ]
         },
         {
           "text": "• En montant annuel exprimé en euros. Ces montants représentent des plafonds de garantie par année d’assurance et par Bénéficiaire et ne peuvent être dépassés. Ils se renouvellent chaque année à la date d'effet du contrat et ne sont pas cumulables d'une année sur l'autre.",
           "num_page": 2,
           "confidence": 0.981,
           "status": "ok",
-          "method": "native"
+          "method": "native",
+          "bbox": [
+            310.8,
+            135.7,
+            570.4,
+            175.1
+          ],
+          "line_bboxes": [
+            [
+              310.8,
+              135.7,
+              570.4,
+              175.1
+            ]
+          ]
         },
         {
           "text": "Le tarif en vigueur auquel se réfère l'assureur pour le calcul des prestations est celui à la date des soins.",
           "num_page": 2,
           "confidence": 0.989,
           "status": "ok",
-          "method": "native"
+          "method": "native",
+          "bbox": [
+            310.8,
+            173.8,
+            569.5,
+            194.6
+          ],
+          "line_bboxes": [
+            [
+              310.8,
+              173.8,
+              569.5,
+              194.6
+            ]
+          ]
         },
         {
           "text": "Dans tous les cas, les remboursements sont limités au montant des frais réellement engagés.",
           "num_page": 2,
           "confidence": 0.993,
           "status": "ok",
-          "method": "native"
+          "method": "native",
+          "bbox": [
+            311.2,
+            192.9,
+            569.1,
+            213.7
+          ],
+          "line_bboxes": [
+            [
+              311.2,
+              192.9,
+              569.1,
+              213.7
+            ]
+          ]
         },
         {
           "text": "De convention expresse, l'assureur est de plein droit habilité à limiter ou contester sa prise en charge en cas de non-respect des règles du Code de déontologie médicale.",
           "num_page": 2,
           "confidence": 0.99,
           "status": "ok",
-          "method": "native"
+          "method": "native",
+          "bbox": [
+            310.8,
+            212.4,
+            569.5,
+            242.5
+          ],
+          "line_bboxes": [
+            [
+              310.8,
+              212.4,
+              569.5,
+              242.5
+            ]
+          ]
         }
       ],
       "tables": [],
@@ -794,6 +2100,12 @@
     {
       "titre": "11 - LIMITATION SPECIFIQUE A LA CHAMBRE PARTICULIERE",
       "num_page": 2,
+      "bbox": [
+        310.8,
+        247.2,
+        569.5,
+        293.8
+      ],
       "id": "s12",
       "numbering": "11",
       "block": [
@@ -802,7 +2114,21 @@
           "num_page": 2,
           "confidence": 0.989,
           "status": "ok",
-          "method": "native"
+          "method": "native",
+          "bbox": [
+            310.8,
+            263.3,
+            569.5,
+            293.8
+          ],
+          "line_bboxes": [
+            [
+              310.8,
+              263.3,
+              569.5,
+              293.8
+            ]
+          ]
         }
       ],
       "tables": [],
@@ -811,6 +2137,12 @@
     {
       "titre": "12 - DELAIS D'ATTENTE",
       "num_page": 2,
+      "bbox": [
+        310.3,
+        298.0,
+        569.9,
+        383.2
+      ],
       "id": "s13",
       "numbering": "12",
       "block": [
@@ -819,21 +2151,63 @@
           "num_page": 2,
           "confidence": 0.993,
           "status": "ok",
-          "method": "native"
+          "method": "native",
+          "bbox": [
+            310.3,
+            313.3,
+            569.5,
+            334.9
+          ],
+          "line_bboxes": [
+            [
+              310.3,
+              313.3,
+              569.5,
+              334.9
+            ]
+          ]
         },
         {
           "text": "Les délais d’attentes applicables aux garanties sont précisés poste par poste dans le tableau de garanties annexé aux présentes Dispositions Générales.",
           "num_page": 2,
           "confidence": 0.983,
           "status": "ok",
-          "method": "native"
+          "method": "native",
+          "bbox": [
+            310.8,
+            333.6,
+            569.9,
+            363.7
+          ],
+          "line_bboxes": [
+            [
+              310.8,
+              333.6,
+              569.9,
+              363.7
+            ]
+          ]
         },
         {
           "text": "En cas d'augmentation du niveau de garantie, les délais d’attentes s'appliquent aux prestations résultant de cette augmentation.",
           "num_page": 2,
           "confidence": 0.975,
           "status": "ok",
-          "method": "native"
+          "method": "native",
+          "bbox": [
+            311.2,
+            362.0,
+            569.5,
+            383.2
+          ],
+          "line_bboxes": [
+            [
+              311.2,
+              362.0,
+              569.5,
+              383.2
+            ]
+          ]
         }
       ],
       "tables": [],
@@ -842,6 +2216,12 @@
     {
       "titre": "13 - EXCLUSIONS",
       "num_page": 2,
+      "bbox": [
+        310.3,
+        387.9,
+        570.8,
+        602.0
+      ],
       "id": "s14",
       "numbering": "13",
       "block": [
@@ -850,77 +2230,231 @@
           "num_page": 2,
           "confidence": 0.992,
           "status": "ok",
-          "method": "native"
+          "method": "native",
+          "bbox": [
+            310.3,
+            402.7,
+            570.8,
+            434.1
+          ],
+          "line_bboxes": [
+            [
+              310.3,
+              402.7,
+              570.8,
+              434.1
+            ]
+          ]
         },
         {
           "text": "Les garanties ne s’exercent pas en cas :",
           "num_page": 2,
           "confidence": 0.989,
           "status": "ok",
-          "method": "native"
+          "method": "native",
+          "bbox": [
+            311.6,
+            436.2,
+            457.5,
+            446.0
+          ],
+          "line_bboxes": [
+            [
+              311.6,
+              436.2,
+              457.5,
+              446.0
+            ]
+          ]
         },
         {
           "text": "- de guerre civile ou étrangère, d'émeutes et mouvements populaires",
           "num_page": 2,
           "confidence": 0.988,
           "status": "ok",
-          "method": "native"
+          "method": "native",
+          "bbox": [
+            311.2,
+            444.7,
+            558.5,
+            455.7
+          ],
+          "line_bboxes": [
+            [
+              311.2,
+              444.7,
+              558.5,
+              455.7
+            ]
+          ]
         },
         {
           "text": "- de désintégration du noyau atomique ou de radiations ionisantes,",
           "num_page": 2,
           "confidence": 0.998,
           "status": "ok",
-          "method": "native"
+          "method": "native",
+          "bbox": [
+            310.8,
+            454.5,
+            550.5,
+            465.5
+          ],
+          "line_bboxes": [
+            [
+              310.8,
+              454.5,
+              550.5,
+              465.5
+            ]
+          ]
         },
         {
           "text": "- de séjour en centres hospitaliers de moyens et longs séjours ainsi que pour les personnes âgées dépendantes,",
           "num_page": 2,
           "confidence": 0.993,
           "status": "ok",
-          "method": "native"
+          "method": "native",
+          "bbox": [
+            310.8,
+            464.2,
+            568.2,
+            485.0
+          ],
+          "line_bboxes": [
+            [
+              310.8,
+              464.2,
+              568.2,
+              485.0
+            ]
+          ]
         },
         {
           "text": "- de séjour en milieu spécialisé : maison de rééducation, de réadaptation, de diététique, de repos, de convalescence et moyen séjour",
           "num_page": 2,
           "confidence": 0.996,
           "status": "ok",
-          "method": "native"
+          "method": "native",
+          "bbox": [
+            311.2,
+            482.9,
+            568.7,
+            503.6
+          ],
+          "line_bboxes": [
+            [
+              311.2,
+              482.9,
+              568.7,
+              503.6
+            ]
+          ]
         },
         {
           "text": "- de séjour en établissement psychiatrique, institut médico-pédagogiqu et établissements similaires,",
           "num_page": 2,
           "confidence": 0.991,
           "status": "ok",
-          "method": "native"
+          "method": "native",
+          "bbox": [
+            310.8,
+            502.4,
+            569.9,
+            522.7
+          ],
+          "line_bboxes": [
+            [
+              310.8,
+              502.4,
+              569.9,
+              522.7
+            ]
+          ]
         },
         {
           "text": "- de traitements ou interventions chirurgicales dans un but de rajeunissement, d'amaigrissement ou esthétique,",
           "num_page": 2,
           "confidence": 0.983,
           "status": "ok",
-          "method": "native"
+          "method": "native",
+          "bbox": [
+            311.2,
+            521.4,
+            569.9,
+            542.2
+          ],
+          "line_bboxes": [
+            [
+              311.2,
+              521.4,
+              569.9,
+              542.2
+            ]
+          ]
         },
         {
           "text": "- de séjours relatifs à la désintoxication alcoolique, médicamenteuse, de stupéfiants ou substances analogues,",
           "num_page": 2,
           "confidence": 0.995,
           "status": "ok",
-          "method": "native"
+          "method": "native",
+          "bbox": [
+            311.2,
+            540.9,
+            569.5,
+            561.3
+          ],
+          "line_bboxes": [
+            [
+              311.2,
+              540.9,
+              569.5,
+              561.3
+            ]
+          ]
         },
         {
           "text": "- d'une aggravation due à l'inobservation intentionnelle par l'assuré des prescriptions du médecin.",
           "num_page": 2,
           "confidence": 0.977,
           "status": "ok",
-          "method": "native"
+          "method": "native",
+          "bbox": [
+            311.2,
+            559.6,
+            569.5,
+            580.8
+          ],
+          "line_bboxes": [
+            [
+              311.2,
+              559.6,
+              569.5,
+              580.8
+            ]
+          ]
         },
         {
           "text": "Sont également applicables les exclusions mentionnées à l'article « 7 - CADRE JURIDIQUE DU CONTRAT ».",
           "num_page": 2,
           "confidence": 0.977,
           "status": "ok",
-          "method": "native"
+          "method": "native",
+          "bbox": [
+            311.6,
+            581.6,
+            569.9,
+            602.0
+          ],
+          "line_bboxes": [
+            [
+              311.6,
+              581.6,
+              569.9,
+              602.0
+            ]
+          ]
         }
       ],
       "tables": [],
@@ -929,6 +2463,12 @@
     {
       "titre": "14 - MODIFICATIONS DES GARANTIES",
       "num_page": 2,
+      "bbox": [
+        37.2,
+        23.7,
+        570.4,
+        813.5
+      ],
       "id": "s15",
       "numbering": "14",
       "block": [],
@@ -937,6 +2477,12 @@
         {
           "titre": "14.1 - À la demande de l'assuré",
           "num_page": 2,
+          "bbox": [
+            37.2,
+            23.7,
+            570.4,
+            813.5
+          ],
           "id": "s15.c1",
           "numbering": "14.1",
           "parent_id": "s15",
@@ -946,56 +2492,168 @@
               "num_page": 2,
               "confidence": 0.986,
               "status": "ok",
-              "method": "native"
+              "method": "native",
+              "bbox": [
+                311.6,
+                636.8,
+                569.9,
+                657.5
+              ],
+              "line_bboxes": [
+                [
+                  311.6,
+                  636.8,
+                  569.9,
+                  657.5
+                ]
+              ]
             },
             {
               "text": "Toutefois,",
               "num_page": 2,
               "confidence": 1.0,
               "status": "ok",
-              "method": "native"
+              "method": "native",
+              "bbox": [
+                312.0,
+                659.6,
+                348.8,
+                669.8
+              ],
+              "line_bboxes": [
+                [
+                  312.0,
+                  659.6,
+                  348.8,
+                  669.8
+                ]
+              ]
             },
             {
               "text": "- une diminution du niveau de garantie ne sera acceptée qu'après un délai de douze mois d'assurance minimum suivant la date d'effet du contrat ou la date d'effet d'un avenant s'il fait suite à une augmentation du niveau de remboursements.",
               "num_page": 2,
               "confidence": 0.983,
               "status": "ok",
-              "method": "native"
+              "method": "native",
+              "bbox": [
+                311.2,
+                668.5,
+                569.9,
+                708.0
+              ],
+              "line_bboxes": [
+                [
+                  311.2,
+                  668.5,
+                  569.9,
+                  708.0
+                ]
+              ]
             },
             {
               "text": "- une augmentation de niveau de garantie ne sera plus acceptée si l'âge de l'assuré ou de ses éventuels ayants droit a atteint 68 ans au moment de la demande.",
               "num_page": 2,
               "confidence": 0.987,
               "status": "ok",
-              "method": "native"
+              "method": "native",
+              "bbox": [
+                311.6,
+                706.3,
+                570.4,
+                736.8
+              ],
+              "line_bboxes": [
+                [
+                  311.6,
+                  706.3,
+                  570.4,
+                  736.8
+                ]
+              ]
             },
             {
               "text": "La modification des garanties prendra effet à la date d’effet de l'avenant constatant les modifications.",
               "num_page": 2,
               "confidence": 0.988,
               "status": "ok",
-              "method": "native"
+              "method": "native",
+              "bbox": [
+                311.2,
+                737.2,
+                570.4,
+                758.8
+              ],
+              "line_bboxes": [
+                [
+                  311.2,
+                  737.2,
+                  570.4,
+                  758.8
+                ]
+              ]
             },
             {
               "text": "Les changements de garanties (à la hausse ou à la baisse) entraineront un recalcul des plafonds annuels (proratisation).",
               "num_page": 2,
               "confidence": 0.984,
               "status": "ok",
-              "method": "native"
+              "method": "native",
+              "bbox": [
+                311.2,
+                758.8,
+                570.4,
+                781.3
+              ],
+              "line_bboxes": [
+                [
+                  311.2,
+                  758.8,
+                  570.4,
+                  781.3
+                ]
+              ]
             },
             {
               "text": "En cas de modification de cotisation, la différence de cotisation sera mentionnée dans l'avenant. S'il s'agit d'un supplément à acquitter, celui- ci devra être réglé à l'assureur conformément aux dispositions de l'article",
               "num_page": 2,
               "confidence": 0.976,
               "status": "ok",
-              "method": "native"
+              "method": "native",
+              "bbox": [
+                311.6,
+                781.3,
+                570.4,
+                813.5
+              ],
+              "line_bboxes": [
+                [
+                  311.6,
+                  781.3,
+                  570.4,
+                  813.5
+                ]
+              ]
             },
             {
-              "text": "« 16 - COTISATIONS ». S'il s'agit d'une ristourne en faveur de l'assuré, celle-ci lui sera réglée sous réserve de l’absence d’arriéré de prime à compenser.",
+              "text": "« 16 - COTISATIONS ». S'il s'agit d'une ristourne en faveur de l'assuré, celle-ci lui sera réglée sous réserve de l'absence d’arriéré de prime à compenser.",
               "num_page": 3,
               "confidence": 0.973,
               "status": "ok",
-              "method": "native"
+              "method": "native",
+              "bbox": [
+                37.2,
+                23.7,
+                296.4,
+                61.9
+              ],
+              "line_bboxes": [
+                [
+                  37.2,
+                  23.7,
+                  296.4,
+                  61.9
+                ]
+              ]
             }
           ],
           "tables": [],
@@ -1004,6 +2662,12 @@
         {
           "titre": "14.2 - À la demande de l’assureur",
           "num_page": 3,
+          "bbox": [
+            37.2,
+            58.5,
+            296.0,
+            307.8
+          ],
           "id": "s15.c2",
           "numbering": "14.2",
           "parent_id": "s15",
@@ -1013,35 +2677,105 @@
               "num_page": 3,
               "confidence": 0.993,
               "status": "ok",
-              "method": "native"
+              "method": "native",
+              "bbox": [
+                37.2,
+                70.4,
+                296.0,
+                107.7
+              ],
+              "line_bboxes": [
+                [
+                  37.2,
+                  70.4,
+                  296.0,
+                  107.7
+                ]
+              ]
             },
             {
               "text": "Dans ce cas, l'assuré sera informé par écrit des modifications apportées ou susceptibles d'être apportées aux droits et obligations des assurés au moins deux mois avant la date prévue de leur entrée en vigueur, à moins que ces nouvelles dispositions ne permettent pas de respecter un tel délai.",
               "num_page": 3,
               "confidence": 0.99,
               "status": "ok",
-              "method": "native"
+              "method": "native",
+              "bbox": [
+                37.2,
+                101.7,
+                296.0,
+                157.3
+              ],
+              "line_bboxes": [
+                [
+                  37.2,
+                  101.7,
+                  296.0,
+                  157.3
+                ]
+              ]
             },
             {
               "text": "L'assuré sera informé par courrier simple, l'assureur étant expressément dispensé de recourir à un envoi recommandé. L'assuré ne pourra exiger comme moyen de preuve de cette information l'envoi d'un courrier recommandé.",
               "num_page": 3,
               "confidence": 0.982,
               "status": "ok",
-              "method": "native"
+              "method": "native",
+              "bbox": [
+                37.6,
+                153.5,
+                296.0,
+                198.0
+              ],
+              "line_bboxes": [
+                [
+                  37.6,
+                  153.5,
+                  296.0,
+                  198.0
+                ]
+              ]
             },
             {
               "text": "Ces modifications sont applicables sous réserve du consentement de l'assuré dans les conditions ci-après. Ce consentement peut être prouvé par tout moyen de droit. De convention expresse, le consentement de l'assuré est réputé acquis par le paiement sans réserve de la cotisation faisant suite à ces modifications, de même qu'en cas de prélèvement bancaire n'ayant soulevé ni réserve ni opposition formulée auprès de l’assureur dans les trente jours suivant son exécution.",
               "num_page": 3,
               "confidence": 0.97,
               "status": "ok",
-              "method": "native"
+              "method": "native",
+              "bbox": [
+                37.6,
+                195.0,
+                295.5,
+                267.1
+              ],
+              "line_bboxes": [
+                [
+                  37.6,
+                  195.0,
+                  295.5,
+                  267.1
+                ]
+              ]
             },
             {
               "text": "En cas de refus d'une modification par l'assuré, celui-ci peut résilier le contrat dans le mois qui suit la réception de l'information. La prime ou le prorata de prime restera dû sur les bases existantes jusqu'à la date d'effet de cette résiliation.",
               "num_page": 3,
               "confidence": 0.982,
               "status": "ok",
-              "method": "native"
+              "method": "native",
+              "bbox": [
+                38.5,
+                265.4,
+                295.1,
+                307.8
+              ],
+              "line_bboxes": [
+                [
+                  38.5,
+                  265.4,
+                  295.1,
+                  307.8
+                ]
+              ]
             }
           ],
           "tables": [],
@@ -1052,6 +2786,12 @@
     {
       "titre": "15 - AJOUT OU SORTIE DES AYANTS DROIT",
       "num_page": 3,
+      "bbox": [
+        38.9,
+        26.7,
+        579.2,
+        819.5
+      ],
       "id": "s16",
       "numbering": "15",
       "block": [],
@@ -1060,6 +2800,12 @@
         {
           "titre": "15.1 - Ajout d'un ayant droit",
           "num_page": 3,
+          "bbox": [
+            38.9,
+            328.1,
+            295.1,
+            572.3
+          ],
           "id": "s16.c1",
           "numbering": "15.1",
           "parent_id": "s16",
@@ -1069,63 +2815,189 @@
               "num_page": 3,
               "confidence": 0.985,
               "status": "ok",
-              "method": "native"
+              "method": "native",
+              "bbox": [
+                38.9,
+                340.4,
+                295.1,
+                381.1
+              ],
+              "line_bboxes": [
+                [
+                  38.9,
+                  340.4,
+                  295.1,
+                  381.1
+                ]
+              ]
             },
             {
               "text": "Si un événement survient en cours d'année entraînant l'acquisition de la qualité d’ayant droit, d'une personne que l'assuré souhaite assurer, il doit adresser une demande écrite à cet effet :",
               "num_page": 3,
               "confidence": 0.984,
               "status": "ok",
-              "method": "native"
+              "method": "native",
+              "bbox": [
+                39.3,
+                382.4,
+                294.7,
+                412.5
+              ],
+              "line_bboxes": [
+                [
+                  39.3,
+                  382.4,
+                  294.7,
+                  412.5
+                ]
+              ]
             },
             {
               "text": "• Dans un délai de 2 mois suivant cet événement s'il s'agit d'une naissance ou d'une adoption, Dans un délai de 15 jours suivant cet événement pour les autres demandes.",
               "num_page": 3,
               "confidence": 0.957,
               "status": "ok",
-              "method": "native"
+              "method": "native",
+              "bbox": [
+                38.9,
+                410.8,
+                295.1,
+                451.1
+              ],
+              "line_bboxes": [
+                [
+                  38.9,
+                  410.8,
+                  295.1,
+                  451.1
+                ]
+              ]
             },
             {
               "text": "Sous réserve des pièces justifiant de la date de l'événement et des conditions permettant d'être désigné comme ayant droit, la modification du contrat prendra alors effet :",
               "num_page": 3,
               "confidence": 0.982,
               "status": "ok",
-              "method": "native"
+              "method": "native",
+              "bbox": [
+                39.3,
+                451.9,
+                294.7,
+                482.0
+              ],
+              "line_bboxes": [
+                [
+                  39.3,
+                  451.9,
+                  294.7,
+                  482.0
+                ]
+              ]
             },
             {
               "text": "· À la date de naissance du nouveau-né,",
               "num_page": 3,
               "confidence": 0.957,
               "status": "ok",
-              "method": "native"
+              "method": "native",
+              "bbox": [
+                39.3,
+                480.7,
+                182.7,
+                492.2
+              ],
+              "line_bboxes": [
+                [
+                  39.3,
+                  480.7,
+                  182.7,
+                  492.2
+                ]
+              ]
             },
             {
               "text": "· À la date de jugement d'un enfant adopté,",
               "num_page": 3,
               "confidence": 0.985,
               "status": "ok",
-              "method": "native"
+              "method": "native",
+              "bbox": [
+                39.7,
+                490.5,
+                192.4,
+                501.5
+              ],
+              "line_bboxes": [
+                [
+                  39.7,
+                  490.5,
+                  192.4,
+                  501.5
+                ]
+              ]
             },
             {
               "text": "• À la date de l'union avec son conjoint,",
               "num_page": 3,
               "confidence": 0.972,
               "status": "ok",
-              "method": "native"
+              "method": "native",
+              "bbox": [
+                39.3,
+                499.4,
+                178.8,
+                511.3
+              ],
+              "line_bboxes": [
+                [
+                  39.3,
+                  499.4,
+                  178.8,
+                  511.3
+                ]
+              ]
             },
             {
               "text": "· À la date de radiation d'un contrat de même nature prévoyant des garanties similaires (sous réserve de la production d'un Certificat de radiation).",
               "num_page": 3,
               "confidence": 0.985,
               "status": "ok",
-              "method": "native"
+              "method": "native",
+              "bbox": [
+                39.7,
+                509.6,
+                295.1,
+                540.5
+              ],
+              "line_bboxes": [
+                [
+                  39.7,
+                  509.6,
+                  295.1,
+                  540.5
+                ]
+              ]
             },
             {
               "text": "Si la demande est formulée au-delà des délais ci-dessus, la modification du contrat prendra effet à la date de réception de la demande, sous réserve de la production des pièces justificatives.",
               "num_page": 3,
               "confidence": 0.992,
               "status": "ok",
-              "method": "native"
+              "method": "native",
+              "bbox": [
+                39.7,
+                540.5,
+                295.1,
+                572.3
+              ],
+              "line_bboxes": [
+                [
+                  39.7,
+                  540.5,
+                  295.1,
+                  572.3
+                ]
+              ]
             }
           ],
           "tables": [],
@@ -1134,6 +3006,12 @@
         {
           "titre": "15.2 - Sortie d'un ayant droit",
           "num_page": 3,
+          "bbox": [
+            39.3,
+            571.9,
+            296.8,
+            788.5
+          ],
           "id": "s16.c2",
           "numbering": "15.2",
           "parent_id": "s16",
@@ -1143,49 +3021,147 @@
               "num_page": 3,
               "confidence": 0.989,
               "status": "ok",
-              "method": "native"
+              "method": "native",
+              "bbox": [
+                39.7,
+                584.6,
+                295.5,
+                617.3
+              ],
+              "line_bboxes": [
+                [
+                  39.7,
+                  584.6,
+                  295.5,
+                  617.3
+                ]
+              ]
             },
             {
               "text": "Si un événement survient en cours d’année entraînant la perte de la qualité d'ayant droit, l'assuré doit le déclarer par écrit dans les 15 jours suivant cet événement. La modification du contrat prendra effet, sous réserve de la production des pièces justifiant de la date de l'événement et de la fin des conditions permettant d'être désigné comme ayant droit :",
               "num_page": 3,
-              "confidence": 0.985,
+              "confidence": 0.987,
               "status": "ok",
-              "method": "native"
+              "method": "native",
+              "bbox": [
+                39.7,
+                616.0,
+                295.5,
+                669.0
+              ],
+              "line_bboxes": [
+                [
+                  39.7,
+                  616.0,
+                  295.5,
+                  669.0
+                ]
+              ]
             },
             {
               "text": "· À la date du décès,",
               "num_page": 3,
               "confidence": 0.952,
               "status": "ok",
-              "method": "native"
+              "method": "native",
+              "bbox": [
+                40.6,
+                663.5,
+                112.9,
+                677.5
+              ],
+              "line_bboxes": [
+                [
+                  40.6,
+                  663.5,
+                  112.9,
+                  677.5
+                ]
+              ]
             },
             {
               "text": "• À la date de séparation ou de divorce,",
               "num_page": 3,
               "confidence": 0.975,
               "status": "ok",
-              "method": "native"
+              "method": "native",
+              "bbox": [
+                40.2,
+                672.4,
+                179.3,
+                688.5
+              ],
+              "line_bboxes": [
+                [
+                  40.2,
+                  672.4,
+                  179.3,
+                  688.5
+                ]
+              ]
             },
             {
               "text": "· À la date de cessation ou de changement d'affiliation au Régime Obligatoire.",
               "num_page": 3,
               "confidence": 0.963,
               "status": "ok",
-              "method": "native"
+              "method": "native",
+              "bbox": [
+                39.3,
+                680.8,
+                296.0,
+                705.0
+              ],
+              "line_bboxes": [
+                [
+                  39.3,
+                  680.8,
+                  296.0,
+                  705.0
+                ]
+              ]
             },
             {
               "text": "Si des prestations ont été versées au-delà de ce délai, l’assureur pourra demander à l'assuré le remboursement des prestations indûment réglées pour cet ayant droit.",
               "num_page": 3,
               "confidence": 0.981,
               "status": "ok",
-              "method": "native"
+              "method": "native",
+              "bbox": [
+                39.3,
+                702.5,
+                296.4,
+                738.5
+              ],
+              "line_bboxes": [
+                [
+                  39.3,
+                  702.5,
+                  296.4,
+                  738.5
+                ]
+              ]
             },
             {
-              "text": "Si un des ayants droit ne remplissait plus les conditions prévues pour être Bénéficiaire,les garanties ces seraient de plein droit et sans formalité pour celui-ci. Dans ce cas, un nouveau contrat leur sera proposé s'ils le la résiliation.",
+              "text": "Si un des ayants droit ne remplissait plus les conditions prévues pour être Bénéficiaire,les garanties ces seraient de plein droit et sans formalité pour celui-ci. Dans ce cas, un nouveau contrat leur sera proposé s'ils le souhaitent, qui tiendra compte des garanties et conditions antérieures à la résiliation.",
               "num_page": 3,
               "confidence": 0.956,
               "status": "ok",
-              "method": "native"
+              "method": "native",
+              "bbox": [
+                39.7,
+                733.8,
+                296.8,
+                788.5
+              ],
+              "line_bboxes": [
+                [
+                  39.7,
+                  733.8,
+                  296.8,
+                  788.5
+                ]
+              ]
             }
           ],
           "tables": [],
@@ -1194,23 +3170,78 @@
         {
           "titre": "15.2 - Ajustement sur la cotisation",
           "num_page": 3,
+          "bbox": [
+            38.9,
+            26.7,
+            579.2,
+            819.5
+          ],
           "id": "s16.c3",
           "numbering": "15.2",
           "parent_id": "s16",
           "block": [
             {
+              "text": "En cas d’ajout ou de sortie d’ayant droit, a cotisation sera ajustée en",
+              "num_page": 3,
+              "confidence": 0.971,
+              "status": "ok",
+              "method": "native",
+              "bbox": [
+                38.9,
+                795.7,
+                297.2,
+                819.5
+              ],
+              "line_bboxes": [
+                [
+                  38.9,
+                  795.7,
+                  297.2,
+                  819.5
+                ]
+              ]
+            },
+            {
               "text": "conséquence à compter de la date d'effet de l'avenant constatant cette modification. La différence de cotisation sera mentionnée dans l'avenant.",
               "num_page": 3,
               "confidence": 0.985,
               "status": "ok",
-              "method": "native"
+              "method": "native",
+              "bbox": [
+                319.6,
+                26.7,
+                578.4,
+                47.9
+              ],
+              "line_bboxes": [
+                [
+                  319.6,
+                  26.7,
+                  578.4,
+                  47.9
+                ]
+              ]
             },
             {
               "text": "S'il s'agit d'un supplément à acquitter, celui-ci devra être réglé à l'assureur conformément aux dispositions de l'article « 16 - COTISATIONS ». S'il s'agit d'une ristourne en faveur de l'assuré, celle-ci lui sera réglée sous réserve de l'absence d’arriéré de prime à compénser.",
               "num_page": 3,
               "confidence": 0.961,
               "status": "ok",
-              "method": "native"
+              "method": "native",
+              "bbox": [
+                319.6,
+                48.8,
+                579.2,
+                88.6
+              ],
+              "line_bboxes": [
+                [
+                  319.6,
+                  48.8,
+                  579.2,
+                  88.6
+                ]
+              ]
             }
           ],
           "tables": [],
@@ -1221,6 +3252,12 @@
     {
       "titre": "16 - COTISATIONS",
       "num_page": 3,
+      "bbox": [
+        318.8,
+        93.7,
+        578.8,
+        724.1
+      ],
       "id": "s17",
       "numbering": "16",
       "block": [],
@@ -1229,6 +3266,12 @@
         {
           "titre": "16.1 - Montant de la cotisation",
           "num_page": 3,
+          "bbox": [
+            318.8,
+            110.2,
+            578.8,
+            201.8
+          ],
           "id": "s17.c1",
           "numbering": "16.1",
           "parent_id": "s17",
@@ -1238,28 +3281,84 @@
               "num_page": 3,
               "confidence": 0.989,
               "status": "ok",
-              "method": "native"
+              "method": "native",
+              "bbox": [
+                320.1,
+                123.8,
+                578.8,
+                143.7
+              ],
+              "line_bboxes": [
+                [
+                  320.1,
+                  123.8,
+                  578.8,
+                  143.7
+                ]
+              ]
             },
             {
               "text": "Elle tient compte d'un certain nombre de paramètres tels que le niveau de garanties choisi, l'âge des assurés et la zone géographique. Elle ne dépend pas de l'état de santé des assurés.",
               "num_page": 3,
               "confidence": 0.993,
               "status": "ok",
-              "method": "native"
+              "method": "native",
+              "bbox": [
+                320.1,
+                142.4,
+                578.0,
+                172.5
+              ],
+              "line_bboxes": [
+                [
+                  320.1,
+                  142.4,
+                  578.0,
+                  172.5
+                ]
+              ]
             },
             {
               "text": "La cotisation totale correspond au cumul des cotisations de chaque assuré.",
               "num_page": 3,
               "confidence": 0.998,
               "status": "ok",
-              "method": "native"
+              "method": "native",
+              "bbox": [
+                318.8,
+                170.8,
+                578.4,
+                192.0
+              ],
+              "line_bboxes": [
+                [
+                  318.8,
+                  170.8,
+                  578.4,
+                  192.0
+                ]
+              ]
             },
             {
               "text": "La cotisation totale est due par l'assuré.",
               "num_page": 3,
               "confidence": 0.965,
               "status": "ok",
-              "method": "native"
+              "method": "native",
+              "bbox": [
+                319.6,
+                189.9,
+                463.0,
+                201.8
+              ],
+              "line_bboxes": [
+                [
+                  319.6,
+                  189.9,
+                  463.0,
+                  201.8
+                ]
+              ]
             }
           ],
           "tables": [],
@@ -1268,6 +3367,12 @@
         {
           "titre": "16.2 - Variation de la cotisation",
           "num_page": 3,
+          "bbox": [
+            319.6,
+            204.3,
+            578.0,
+            319.2
+          ],
           "id": "s17.c2",
           "numbering": "16.2",
           "parent_id": "s17",
@@ -1277,49 +3382,147 @@
               "num_page": 3,
               "confidence": 0.989,
               "status": "ok",
-              "method": "native"
+              "method": "native",
+              "bbox": [
+                319.6,
+                217.1,
+                578.0,
+                237.0
+              ],
+              "line_bboxes": [
+                [
+                  319.6,
+                  217.1,
+                  578.0,
+                  237.0
+                ]
+              ]
             },
             {
               "text": "En cours de contrat, la cotisation peut varier en cas de :",
               "num_page": 3,
               "confidence": 0.987,
               "status": "ok",
-              "method": "native"
+              "method": "native",
+              "bbox": [
+                319.6,
+                238.7,
+                520.5,
+                249.3
+              ],
+              "line_bboxes": [
+                [
+                  319.6,
+                  238.7,
+                  520.5,
+                  249.3
+                ]
+              ]
             },
             {
               "text": "- modification de la législation sociale et/ou fiscale,",
               "num_page": 3,
               "confidence": 0.992,
               "status": "ok",
-              "method": "native"
+              "method": "native",
+              "bbox": [
+                320.1,
+                248.9,
+                502.3,
+                258.6
+              ],
+              "line_bboxes": [
+                [
+                  320.1,
+                  248.9,
+                  502.3,
+                  258.6
+                ]
+              ]
             },
             {
               "text": "- changement de garanties",
               "num_page": 3,
               "confidence": 0.986,
               "status": "ok",
-              "method": "native"
+              "method": "native",
+              "bbox": [
+                319.6,
+                259.0,
+                418.2,
+                268.8
+              ],
+              "line_bboxes": [
+                [
+                  319.6,
+                  259.0,
+                  418.2,
+                  268.8
+                ]
+              ]
             },
             {
               "text": "- ajout ou sortie de bénéficiaire,",
               "num_page": 3,
               "confidence": 0.992,
               "status": "ok",
-              "method": "native"
+              "method": "native",
+              "bbox": [
+                319.6,
+                267.5,
+                433.8,
+                278.5
+              ],
+              "line_bboxes": [
+                [
+                  319.6,
+                  267.5,
+                  433.8,
+                  278.5
+                ]
+              ]
             },
             {
               "text": "- changement de domicile entraînant un changement de zone tarifaire.",
               "num_page": 3,
               "confidence": 0.996,
               "status": "ok",
-              "method": "native"
+              "method": "native",
+              "bbox": [
+                319.6,
+                276.8,
+                571.2,
+                287.9
+              ],
+              "line_bboxes": [
+                [
+                  319.6,
+                  276.8,
+                  571.2,
+                  287.9
+                ]
+              ]
             },
             {
               "text": "Par ailleurs, en cas de modification du taux de taxe sur les conventions d'assurance ou d'un prélèvement indirect, celle-ci sera appliquée conformément aux dispositions réglementaires.",
               "num_page": 3,
               "confidence": 0.987,
               "status": "ok",
-              "method": "native"
+              "method": "native",
+              "bbox": [
+                319.6,
+                289.5,
+                578.0,
+                319.2
+              ],
+              "line_bboxes": [
+                [
+                  319.6,
+                  289.5,
+                  578.0,
+                  319.2
+                ]
+              ]
             }
           ],
           "tables": [],
@@ -1328,6 +3531,12 @@
         {
           "titre": "16.3 - Révision de la cotisation",
           "num_page": 3,
+          "bbox": [
+            319.2,
+            322.6,
+            578.4,
+            430.7
+          ],
           "id": "s17.c3",
           "numbering": "16.3",
           "parent_id": "s17",
@@ -1337,28 +3546,84 @@
               "num_page": 3,
               "confidence": 0.986,
               "status": "ok",
-              "method": "native"
+              "method": "native",
+              "bbox": [
+                319.2,
+                334.5,
+                578.4,
+                377.7
+              ],
+              "line_bboxes": [
+                [
+                  319.2,
+                  334.5,
+                  578.4,
+                  377.7
+                ]
+              ]
             },
             {
               "text": "Les augmentations de cotisations ont lieu chaque année au 1er janvier.",
               "num_page": 3,
               "confidence": 0.998,
               "status": "ok",
-              "method": "native"
+              "method": "native",
+              "bbox": [
+                319.6,
+                378.6,
+                577.6,
+                389.6
+              ],
+              "line_bboxes": [
+                [
+                  319.6,
+                  378.6,
+                  577.6,
+                  389.6
+                ]
+              ]
             },
             {
               "text": "Le nouveau montant de cotisation sera communiqué sur la lettre d'information annuelle.",
               "num_page": 3,
               "confidence": 0.972,
               "status": "ok",
-              "method": "native"
+              "method": "native",
+              "bbox": [
+                319.6,
+                389.2,
+                578.0,
+                408.7
+              ],
+              "line_bboxes": [
+                [
+                  319.6,
+                  389.2,
+                  578.0,
+                  408.7
+                ]
+              ]
             },
             {
               "text": "L'assuré pourra refuser cette modification en résiliant le contrat dans le mois qui suit la réception de l'avis d'échéance.",
               "num_page": 3,
               "confidence": 0.986,
               "status": "ok",
-              "method": "native"
+              "method": "native",
+              "bbox": [
+                319.6,
+                409.5,
+                578.0,
+                430.7
+              ],
+              "line_bboxes": [
+                [
+                  319.6,
+                  409.5,
+                  578.0,
+                  430.7
+                ]
+              ]
             }
           ],
           "tables": [],
@@ -1367,6 +3632,12 @@
         {
           "titre": "16.4 - Paiement de la cotisation",
           "num_page": 3,
+          "bbox": [
+            319.2,
+            433.3,
+            578.8,
+            539.7
+          ],
           "id": "s17.c4",
           "numbering": "16.4",
           "parent_id": "s17",
@@ -1376,28 +3647,84 @@
               "num_page": 3,
               "confidence": 0.986,
               "status": "ok",
-              "method": "native"
+              "method": "native",
+              "bbox": [
+                319.2,
+                446.8,
+                578.0,
+                466.3
+              ],
+              "line_bboxes": [
+                [
+                  319.2,
+                  446.8,
+                  578.0,
+                  466.3
+                ]
+              ]
             },
             {
               "text": "Le paiement et l'encaissement de cotisations inexactes ou partielles ne sauraient valoir délivrance ou maintien des garanties.",
               "num_page": 3,
               "confidence": 0.981,
               "status": "ok",
-              "method": "native"
+              "method": "native",
+              "bbox": [
+                319.2,
+                465.1,
+                578.0,
+                485.4
+              ],
+              "line_bboxes": [
+                [
+                  319.2,
+                  465.1,
+                  578.0,
+                  485.4
+                ]
+              ]
             },
             {
               "text": "Le prélèvement automatique est obligatoire pour les paiements mensuels. Le prélèvement s’effectue pour chaque mois de quittance au plus tard le 15 du mois précédant la quittance.",
               "num_page": 3,
               "confidence": 0.993,
               "status": "ok",
-              "method": "native"
+              "method": "native",
+              "bbox": [
+                319.6,
+                488.0,
+                578.0,
+                517.2
+              ],
+              "line_bboxes": [
+                [
+                  319.6,
+                  488.0,
+                  578.0,
+                  517.2
+                ]
+              ]
             },
             {
               "text": "En cas de rejet de prélèvement bancaire, les frais de représentation et les frais financiers sont mis à la charge de l'assuré.",
               "num_page": 3,
               "confidence": 0.99,
               "status": "ok",
-              "method": "native"
+              "method": "native",
+              "bbox": [
+                319.2,
+                518.5,
+                578.8,
+                539.7
+              ],
+              "line_bboxes": [
+                [
+                  319.2,
+                  518.5,
+                  578.8,
+                  539.7
+                ]
+              ]
             }
           ],
           "tables": [],
@@ -1406,6 +3733,12 @@
         {
           "titre": "16.5 - Défaut de paiement",
           "num_page": 3,
+          "bbox": [
+            318.8,
+            541.8,
+            578.8,
+            724.1
+          ],
           "id": "s17.c5",
           "numbering": "16.5",
           "parent_id": "s17",
@@ -1415,35 +3748,105 @@
               "num_page": 3,
               "confidence": 0.991,
               "status": "ok",
-              "method": "native"
+              "method": "native",
+              "bbox": [
+                318.8,
+                554.1,
+                578.4,
+                575.3
+              ],
+              "line_bboxes": [
+                [
+                  318.8,
+                  554.1,
+                  578.4,
+                  575.3
+                ]
+              ]
             },
             {
               "text": "- adresser à l'assuré une lettre recommandée valant mise en demeure.",
               "num_page": 3,
               "confidence": 0.995,
               "status": "ok",
-              "method": "native"
+              "method": "native",
+              "bbox": [
+                319.6,
+                573.6,
+                577.6,
+                584.2
+              ],
+              "line_bboxes": [
+                [
+                  319.6,
+                  573.6,
+                  577.6,
+                  584.2
+                ]
+              ]
             },
             {
               "text": "Faute de règlement, les garanties du contrat seront alors suspendues trente jours après l'envoi de cette lettre. La suspension de garanties entraîne, pour chaque assuré, la perte de tout droit aux garanties prévues par le présent contrat pour des événements survenus pendant la période de suspension.",
               "num_page": 3,
               "confidence": 0.99,
               "status": "ok",
-              "method": "native"
+              "method": "native",
+              "bbox": [
+                319.2,
+                582.9,
+                578.8,
+                632.5
+              ],
+              "line_bboxes": [
+                [
+                  319.2,
+                  582.9,
+                  578.8,
+                  632.5
+                ]
+              ]
             },
             {
               "text": "En cas de paiement de l'intégralité de la cotisation restant due dans les dix jours suivant la suspension des garanties, celles-ci seront remises en vigueur le lendemain midi du jour du paiement.",
               "num_page": 3,
               "confidence": 0.989,
               "status": "ok",
-              "method": "native"
+              "method": "native",
+              "bbox": [
+                319.6,
+                633.8,
+                578.4,
+                664.7
+              ],
+              "line_bboxes": [
+                [
+                  319.6,
+                  633.8,
+                  578.4,
+                  664.7
+                ]
+              ]
             },
             {
               "text": "À défaut, le contrat sera automatiquement résilié dix jours après l'expiration du délai de trente jours précité. Dans ce cas, la portion de cotisation relative à la période postérieure à la date d'effet de la résiliation sera acquise à titre de dommages et intérêts et l'assureur pourra en poursuivre le recouvrement. S'y ajouteront les frais de recouvrement et les intérêts de retard qui seront à la charge de l'assuré.",
               "num_page": 3,
               "confidence": 0.968,
               "status": "ok",
-              "method": "native"
+              "method": "native",
+              "bbox": [
+                319.2,
+                666.0,
+                578.8,
+                724.1
+              ],
+              "line_bboxes": [
+                [
+                  319.2,
+                  666.0,
+                  578.8,
+                  724.1
+                ]
+              ]
             }
           ],
           "tables": [],
@@ -1454,6 +3857,12 @@
     {
       "titre": "17 - PRESTATIONS",
       "num_page": 3,
+      "bbox": [
+        37.6,
+        25.9,
+        578.0,
+        801.2
+      ],
       "id": "s18",
       "numbering": "17",
       "block": [],
@@ -1462,6 +3871,12 @@
         {
           "titre": "17.1 - Remboursement des prestations",
           "num_page": 3,
+          "bbox": [
+            38.1,
+            25.9,
+            578.0,
+            801.2
+          ],
           "id": "s18.c1",
           "numbering": "17.1",
           "parent_id": "s18",
@@ -1471,49 +3886,147 @@
               "num_page": 3,
               "confidence": 0.991,
               "status": "ok",
-              "method": "native"
+              "method": "native",
+              "bbox": [
+                319.2,
+                758.0,
+                578.0,
+                780.0
+              ],
+              "line_bboxes": [
+                [
+                  319.2,
+                  758.0,
+                  578.0,
+                  780.0
+                ]
+              ]
             },
             {
               "text": "Les demandes de remboursement de prestations sont à adresser au centre de gestion : POP Santé BP 39 84170 MONTEUX",
               "num_page": 3,
               "confidence": 0.979,
               "status": "ok",
-              "method": "native"
+              "method": "native",
+              "bbox": [
+                319.6,
+                780.5,
+                578.0,
+                801.2
+              ],
+              "line_bboxes": [
+                [
+                  319.6,
+                  780.5,
+                  578.0,
+                  801.2
+                ]
+              ]
             },
             {
               "text": "Le remboursement est appliqué séparément pour chaque poste de frais.",
               "num_page": 4,
               "confidence": 0.989,
               "status": "ok",
-              "method": "native"
+              "method": "native",
+              "bbox": [
+                38.1,
+                25.9,
+                296.4,
+                36.9
+              ],
+              "line_bboxes": [
+                [
+                  38.1,
+                  25.9,
+                  296.4,
+                  36.9
+                ]
+              ]
             },
             {
               "text": "Il est toujours subordonné au remboursement préalable du Régime Obligatoire d'assurance maladie et du Régime Complémentaire.",
               "num_page": 4,
               "confidence": 0.974,
               "status": "ok",
-              "method": "native"
+              "method": "native",
+              "bbox": [
+                38.5,
+                36.5,
+                296.8,
+                56.0
+              ],
+              "line_bboxes": [
+                [
+                  38.5,
+                  36.5,
+                  296.8,
+                  56.0
+                ]
+              ]
             },
             {
               "text": "Les prestations sont réglées dans les 48 heures qui suivent soit la remise des justificatifs.",
               "num_page": 4,
               "confidence": 0.993,
               "status": "ok",
-              "method": "native"
+              "method": "native",
+              "bbox": [
+                38.1,
+                57.7,
+                296.8,
+                78.4
+              ],
+              "line_bboxes": [
+                [
+                  38.1,
+                  57.7,
+                  296.8,
+                  78.4
+                ]
+              ]
             },
             {
               "text": "Les prestations sont réglées en euros sur un compte ouvert auprès d'un établissement bancaire français.",
               "num_page": 4,
               "confidence": 0.986,
               "status": "ok",
-              "method": "native"
+              "method": "native",
+              "bbox": [
+                38.1,
+                76.7,
+                296.8,
+                97.1
+              ],
+              "line_bboxes": [
+                [
+                  38.1,
+                  76.7,
+                  296.8,
+                  97.1
+                ]
+              ]
             },
             {
               "text": "Les dé comptes seront disponibles en ligne dans l'espace personnel des assurés géré par POP Santé.",
               "num_page": 4,
               "confidence": 0.989,
               "status": "ok",
-              "method": "native"
+              "method": "native",
+              "bbox": [
+                38.5,
+                99.6,
+                296.8,
+                119.1
+              ],
+              "line_bboxes": [
+                [
+                  38.5,
+                  99.6,
+                  296.8,
+                  119.1
+                ]
+              ]
             }
           ],
           "tables": [],
@@ -1522,6 +4035,12 @@
         {
           "titre": "17.2 - Justificatifs à produire",
           "num_page": 4,
+          "bbox": [
+            37.6,
+            122.5,
+            297.2,
+            399.3
+          ],
           "id": "s18.c2",
           "numbering": "17.2",
           "parent_id": "s18",
@@ -1531,63 +4050,189 @@
               "num_page": 4,
               "confidence": 0.99,
               "status": "ok",
-              "method": "native"
+              "method": "native",
+              "bbox": [
+                38.1,
+                134.8,
+                297.2,
+                174.2
+              ],
+              "line_bboxes": [
+                [
+                  38.1,
+                  134.8,
+                  297.2,
+                  174.2
+                ]
+              ]
             },
             {
               "text": "La liste des pièces justificatives à fournir est la suivante :",
               "num_page": 4,
               "confidence": 0.984,
               "status": "ok",
-              "method": "native"
+              "method": "native",
+              "bbox": [
+                38.1,
+                175.9,
+                242.7,
+                186.5
+              ],
+              "line_bboxes": [
+                [
+                  38.1,
+                  175.9,
+                  242.7,
+                  186.5
+                ]
+              ]
             },
             {
               "text": "• Le décompte de remboursements du Régime Complémentaire, sur lequel figurent le montant de la dépense, la base de remboursement du Régime Obligatoire, ainsi que les montants respectifs des remboursements effectués par le Régime Obligatoire et le Régime Complémentaire.",
               "num_page": 4,
               "confidence": 0.98,
               "status": "ok",
-              "method": "native"
+              "method": "native",
+              "bbox": [
+                38.1,
+                185.7,
+                297.2,
+                234.0
+              ],
+              "line_bboxes": [
+                [
+                  38.1,
+                  185.7,
+                  297.2,
+                  234.0
+                ]
+              ]
             },
             {
               "text": "Pour les dépenses non prises en charge par l'un ou l'autre de ces organismes, l'assuré doit néanmoins communiquer le décompte de remboursement du Régime Complémentaire qui précisera sa non- participation à la prise en charge de la dépense concernée.",
               "num_page": 4,
               "confidence": 0.987,
               "status": "ok",
-              "method": "native"
+              "method": "native",
+              "bbox": [
+                37.6,
+                237.0,
+                297.2,
+                276.0
+              ],
+              "line_bboxes": [
+                [
+                  37.6,
+                  237.0,
+                  297.2,
+                  276.0
+                ]
+              ]
             },
             {
               "text": "• Sur demande, les notes d'honoraires et factures détaillées justifiant des frais réellement engagés.",
               "num_page": 4,
               "confidence": 0.98,
               "status": "ok",
-              "method": "native"
+              "method": "native",
+              "bbox": [
+                38.1,
+                274.7,
+                296.8,
+                295.1
+              ],
+              "line_bboxes": [
+                [
+                  38.1,
+                  274.7,
+                  296.8,
+                  295.1
+                ]
+              ]
             },
             {
               "text": "• En cas d'accident mettant en cause un tiers responsable identifié, les coordonnées du tiers responsable ou de son assureur, afin de pouvoir engager les recours.",
               "num_page": 4,
               "confidence": 0.977,
               "status": "ok",
-              "method": "native"
+              "method": "native",
+              "bbox": [
+                38.1,
+                293.8,
+                296.8,
+                324.3
+              ],
+              "line_bboxes": [
+                [
+                  38.1,
+                  293.8,
+                  296.8,
+                  324.3
+                ]
+              ]
             },
             {
               "text": "Seuls les dé comptes originaux tiennent lieu de justificatifs.",
               "num_page": 4,
               "confidence": 0.994,
               "status": "ok",
-              "method": "native"
+              "method": "native",
+              "bbox": [
+                38.1,
+                325.6,
+                246.9,
+                336.2
+              ],
+              "line_bboxes": [
+                [
+                  38.1,
+                  325.6,
+                  246.9,
+                  336.2
+                ]
+              ]
             },
             {
               "text": "Si les renseignements fournis sont insuffisants pour le règlement des prestations, l'assureur pourra demander de fournir des justificatifs complémentaires.",
               "num_page": 4,
               "confidence": 0.99,
               "status": "ok",
-              "method": "native"
+              "method": "native",
+              "bbox": [
+                37.6,
+                338.3,
+                297.2,
+                368.0
+              ],
+              "line_bboxes": [
+                [
+                  37.6,
+                  338.3,
+                  297.2,
+                  368.0
+                ]
+              ]
             },
             {
               "text": "L'assuré qui emploie ou produit intentionnellement des documents in exacts ou frauduleux sera déchu de tout droit à garantie pour le sinistre dont il s'agit.",
               "num_page": 4,
               "confidence": 0.988,
               "status": "ok",
-              "method": "native"
+              "method": "native",
+              "bbox": [
+                38.1,
+                369.7,
+                296.8,
+                399.3
+              ],
+              "line_bboxes": [
+                [
+                  38.1,
+                  369.7,
+                  296.8,
+                  399.3
+                ]
+              ]
             }
           ],
           "tables": [],
@@ -1598,6 +4243,12 @@
     {
       "titre": "18 - CONTRÔLE, PROCÉDURED'EXPERTISEETARBITRAGE",
       "num_page": 4,
+      "bbox": [
+        37.6,
+        26.3,
+        370.8,
+        813.1
+      ],
       "id": "s19",
       "numbering": "18",
       "block": [],
@@ -1606,6 +4257,12 @@
         {
           "titre": "18.1 - Contrôle des dépenses",
           "num_page": 4,
+          "bbox": [
+            38.1,
+            421.4,
+            297.2,
+            596.5
+          ],
           "id": "s19.c1",
           "numbering": "18.1",
           "parent_id": "s19",
@@ -1615,28 +4272,84 @@
               "num_page": 4,
               "confidence": 0.985,
               "status": "ok",
-              "method": "native"
+              "method": "native",
+              "bbox": [
+                38.1,
+                434.5,
+                297.2,
+                483.3
+              ],
+              "line_bboxes": [
+                [
+                  38.1,
+                  434.5,
+                  297.2,
+                  483.3
+                ]
+              ]
             },
             {
               "text": "À peine de déchéance, l'assuré doit lui communiquer ces informations, soit directement sous pli confidentiel soit par l'intermédiaire de son médecin, et se soumettre à toute expertise médicale éventuelle.",
               "num_page": 4,
               "confidence": 0.988,
               "status": "ok",
-              "method": "native"
+              "method": "native",
+              "bbox": [
+                38.1,
+                485.4,
+                296.8,
+                514.7
+              ],
+              "line_bboxes": [
+                [
+                  38.1,
+                  485.4,
+                  296.8,
+                  514.7
+                ]
+              ]
             },
             {
               "text": "En fonction du résultat de ces contrôles, l'assureur se réserve le droit de contester au regard des dispositions du présent contrat, la prise en charge des frais dont le remboursement est demandé ou le montant de sa prise en charge.",
               "num_page": 4,
               "confidence": 0.978,
               "status": "ok",
-              "method": "native"
+              "method": "native",
+              "bbox": [
+                38.1,
+                516.4,
+                296.8,
+                556.2
+              ],
+              "line_bboxes": [
+                [
+                  38.1,
+                  516.4,
+                  296.8,
+                  556.2
+                ]
+              ]
             },
             {
               "text": "De convention expresse, l'assuré reconnaît le droit de sub ordonner la mise en jeu de la garantie au respect de ces conditions. En cas de refus de l'assuré, l'assureur pourra, de convention expresse, s'opposer à la mise en jeu de la garantie.",
               "num_page": 4,
               "confidence": 0.982,
               "status": "ok",
-              "method": "native"
+              "method": "native",
+              "bbox": [
+                38.1,
+                557.5,
+                296.8,
+                596.5
+              ],
+              "line_bboxes": [
+                [
+                  38.1,
+                  557.5,
+                  296.8,
+                  596.5
+                ]
+              ]
             }
           ],
           "tables": [],
@@ -1645,6 +4358,12 @@
         {
           "titre": "18.2 - Procédure d'Expertise",
           "num_page": 4,
+          "bbox": [
+            38.5,
+            599.9,
+            297.2,
+            651.6
+          ],
           "id": "s19.c2",
           "numbering": "18.2",
           "parent_id": "s19",
@@ -1654,14 +4373,42 @@
               "num_page": 4,
               "confidence": 0.991,
               "status": "ok",
-              "method": "native"
+              "method": "native",
+              "bbox": [
+                38.5,
+                613.0,
+                296.8,
+                632.5
+              ],
+              "line_bboxes": [
+                [
+                  38.5,
+                  613.0,
+                  296.8,
+                  632.5
+                ]
+              ]
             },
             {
               "text": "Dans le cas où l'assuré ne peut se déplacer, le médecin mission né doit avoir accès à son lieu de résidence.",
               "num_page": 4,
               "confidence": 0.977,
               "status": "ok",
-              "method": "native"
+              "method": "native",
+              "bbox": [
+                38.5,
+                631.7,
+                297.2,
+                651.6
+              ],
+              "line_bboxes": [
+                [
+                  38.5,
+                  631.7,
+                  297.2,
+                  651.6
+                ]
+              ]
             }
           ],
           "tables": [],
@@ -1670,6 +4417,12 @@
         {
           "titre": "18.3 - Arbitrage",
           "num_page": 4,
+          "bbox": [
+            38.5,
+            26.3,
+            370.8,
+            813.1
+          ],
           "id": "s19.c3",
           "numbering": "18.3",
           "parent_id": "s19",
@@ -1679,49 +4432,147 @@
               "num_page": 4,
               "confidence": 0.982,
               "status": "ok",
-              "method": "native"
+              "method": "native",
+              "bbox": [
+                38.9,
+                667.7,
+                296.8,
+                696.1
+              ],
+              "line_bboxes": [
+                [
+                  38.9,
+                  667.7,
+                  296.8,
+                  696.1
+                ]
+              ]
             },
             {
               "text": "• Chacun des parties choisit un médecin expert devant régler le différend.",
               "num_page": 4,
               "confidence": 0.989,
               "status": "ok",
-              "method": "native"
+              "method": "native",
+              "bbox": [
+                38.9,
+                696.5,
+                296.0,
+                706.3
+              ],
+              "line_bboxes": [
+                [
+                  38.9,
+                  696.5,
+                  296.0,
+                  706.3
+                ]
+              ]
             },
             {
               "text": "Ceux-ci s'adjoignent un troisième expert et tous trois opèrent en commun et à la majorité des voix.",
               "num_page": 4,
               "confidence": 0.99,
               "status": "ok",
-              "method": "native"
+              "method": "native",
+              "bbox": [
+                38.5,
+                709.7,
+                296.4,
+                728.3
+              ],
+              "line_bboxes": [
+                [
+                  38.5,
+                  709.7,
+                  296.4,
+                  728.3
+                ]
+              ]
             },
             {
               "text": "A défaut d'accord entre les médecins sur le nom du tiers expert, la désignation est effectuée par le Président du Tribunal de Grande Instance du domicile de l'assuré. Cette nomination est faite sur simple requête signée des deux parties ou d'une seulement, l'autre partie ayant été convoquée par lettre recommandée. Les trois médecins opèrent en commun et à la majorité des voix.",
               "num_page": 4,
               "confidence": 0.987,
               "status": "ok",
-              "method": "native"
+              "method": "native",
+              "bbox": [
+                38.9,
+                731.3,
+                297.2,
+                788.5
+              ],
+              "line_bboxes": [
+                [
+                  38.9,
+                  731.3,
+                  297.2,
+                  788.5
+                ]
+              ]
             },
             {
               "text": "Chaque partie paie les frais et honoraires de son représentant.",
               "num_page": 4,
               "confidence": 0.997,
               "status": "ok",
-              "method": "native"
+              "method": "native",
+              "bbox": [
+                39.3,
+                791.1,
+                263.0,
+                800.8
+              ],
+              "line_bboxes": [
+                [
+                  39.3,
+                  791.1,
+                  263.0,
+                  800.8
+                ]
+              ]
             },
             {
               "text": "Les honoraires du tiers médecin sont supportés à charge égale par les",
               "num_page": 4,
               "confidence": 0.992,
               "status": "ok",
-              "method": "native"
+              "method": "native",
+              "bbox": [
+                38.5,
+                802.9,
+                296.8,
+                813.1
+              ],
+              "line_bboxes": [
+                [
+                  38.5,
+                  802.9,
+                  296.8,
+                  813.1
+                ]
+              ]
             },
             {
               "text": "deux parties.",
               "num_page": 4,
               "confidence": 1.0,
               "status": "ok",
-              "method": "native"
+              "method": "native",
+              "bbox": [
+                322.6,
+                26.3,
+                370.8,
+                36.0
+              ],
+              "line_bboxes": [
+                [
+                  322.6,
+                  26.3,
+                  370.8,
+                  36.0
+                ]
+              ]
             }
           ],
           "tables": [],
@@ -1732,6 +4583,12 @@
     {
       "titre": "19 - SUBROGATION",
       "num_page": 4,
+      "bbox": [
+        321.8,
+        41.1,
+        580.5,
+        86.1
+      ],
       "id": "s20",
       "numbering": "19",
       "block": [
@@ -1740,7 +4597,21 @@
           "num_page": 4,
           "confidence": 0.993,
           "status": "ok",
-          "method": "native"
+          "method": "native",
+          "bbox": [
+            321.8,
+            56.4,
+            580.5,
+            86.1
+          ],
+          "line_bboxes": [
+            [
+              321.8,
+              56.4,
+              580.5,
+              86.1
+            ]
+          ]
         }
       ],
       "tables": [],
@@ -1749,6 +4620,12 @@
     {
       "titre": "20 - PRESCRIPTION",
       "num_page": 4,
+      "bbox": [
+        321.3,
+        91.6,
+        580.9,
+        647.8
+      ],
       "id": "s21",
       "numbering": "20",
       "block": [
@@ -1757,119 +4634,357 @@
           "num_page": 4,
           "confidence": 0.963,
           "status": "ok",
-          "method": "native"
+          "method": "native",
+          "bbox": [
+            322.2,
+            107.3,
+            580.9,
+            147.5
+          ],
+          "line_bboxes": [
+            [
+              322.2,
+              107.3,
+              580.9,
+              147.5
+            ]
+          ]
         },
         {
           "text": "Toutefois, ce délai ne court :",
           "num_page": 4,
           "confidence": 0.973,
           "status": "ok",
-          "method": "native"
+          "method": "native",
+          "bbox": [
+            323.4,
+            150.5,
+            424.5,
+            159.0
+          ],
+          "line_bboxes": [
+            [
+              323.4,
+              150.5,
+              424.5,
+              159.0
+            ]
+          ]
         },
         {
           "text": "1 - En cas de réticence, omission, déclaration fausse ou inexacte sur le",
           "num_page": 4,
           "confidence": 0.99,
           "status": "ok",
-          "method": "native"
+          "method": "native",
+          "bbox": [
+            322.2,
+            158.6,
+            580.5,
+            169.2
+          ],
+          "line_bboxes": [
+            [
+              322.2,
+              158.6,
+              580.5,
+              169.2
+            ]
+          ]
         },
         {
           "text": "risque couru, que du jour où l'assureur en a eu connaissance ;",
           "num_page": 4,
           "confidence": 0.976,
           "status": "ok",
-          "method": "native"
+          "method": "native",
+          "bbox": [
+            322.2,
+            168.7,
+            547.1,
+            178.9
+          ],
+          "line_bboxes": [
+            [
+              322.2,
+              168.7,
+              547.1,
+              178.9
+            ]
+          ]
         },
         {
           "text": "2 - En cas de sinistre, que du jour où les intéressés en ont eu",
           "num_page": 4,
           "confidence": 0.996,
           "status": "ok",
-          "method": "native"
+          "method": "native",
+          "bbox": [
+            322.2,
+            178.5,
+            580.5,
+            188.2
+          ],
+          "line_bboxes": [
+            [
+              322.2,
+              178.5,
+              580.5,
+              188.2
+            ]
+          ]
         },
         {
           "text": "connaissance, s'ils prouvent qu'ils l'ont ignoré jusque-là.",
           "num_page": 4,
           "confidence": 0.975,
           "status": "ok",
-          "method": "native"
+          "method": "native",
+          "bbox": [
+            322.2,
+            187.4,
+            523.4,
+            198.4
+          ],
+          "line_bboxes": [
+            [
+              322.2,
+              187.4,
+              523.4,
+              198.4
+            ]
+          ]
         },
         {
           "text": "Quand l'action de l'assuré contre l'assureur a pour cause le recours d'un tiers, le délai de la prescription ne court que du jour où ce tiers a exercé une action en justice contre l'assuré ou a été indemnisé par ce dernier.",
           "num_page": 4,
           "confidence": 0.984,
           "status": "ok",
-          "method": "native"
+          "method": "native",
+          "bbox": [
+            322.2,
+            199.7,
+            580.5,
+            229.8
+          ],
+          "line_bboxes": [
+            [
+              322.2,
+              199.7,
+              580.5,
+              229.8
+            ]
+          ]
         },
         {
           "text": "La prescription est interrompue par une des causes ordinaires d'interruption de la prescription et par la désignation d'experts à la suite d'un sinistre.",
           "num_page": 4,
           "confidence": 0.979,
           "status": "ok",
-          "method": "native"
+          "method": "native",
+          "bbox": [
+            321.8,
+            231.0,
+            580.1,
+            251.8
+          ],
+          "line_bboxes": [
+            [
+              321.8,
+              231.0,
+              580.1,
+              251.8
+            ]
+          ]
         },
         {
-          "text": "L'interruption de la prescription de l'action peut, en outre, résulter de l'’envoi d’une lettre recommandée avec accusé de réception adressée par l'assureur à l'assuré en ce qui concerne l'action en paiement de la prime et par l'assuré à l'assureur en ce qui concerne le règlement de l’indemnité.",
+          "text": "L'interruption de la prescription de l'action peut, en outre, résulter de l'envoi d'une lettre recommandée avec accusé de réception adressée par l'assureur à l'assuré en ce qui concerne l'action en paiement de la prime et par l'assuré à l'assureur en ce qui concerne le règlement de l’indemnité.",
           "num_page": 4,
-          "confidence": 0.973,
+          "confidence": 0.983,
           "status": "ok",
-          "method": "native"
+          "method": "native",
+          "bbox": [
+            322.2,
+            251.0,
+            580.5,
+            290.4
+          ],
+          "line_bboxes": [
+            [
+              322.2,
+              251.0,
+              580.5,
+              290.4
+            ]
+          ]
         },
         {
           "text": "Par dérogation à l'article 2254 du code civil, les parties au contrat d'assurance ne peuvent, même d'un commun accord, ni modifier la durée de la prescription, ni ajouter aux causes de suspension ou d’interruption de celle-ci. » Conformément aux dispositions des articles 2240, 2241, 2242, 2243, 2244, 2245 et 2246 du Code civil relatant les causes d’interruption de la prescription :",
           "num_page": 4,
           "confidence": 0.969,
           "status": "ok",
-          "method": "native"
+          "method": "native",
+          "bbox": [
+            321.8,
+            292.5,
+            580.5,
+            363.3
+          ],
+          "line_bboxes": [
+            [
+              321.8,
+              292.5,
+              580.5,
+              363.3
+            ]
+          ]
         },
         {
           "text": "« La reconnaissance par le débiteur du droit de celui contre lequel il pres cri va it interrompt le délai de prescription.",
           "num_page": 4,
           "confidence": 0.99,
           "status": "ok",
-          "method": "native"
+          "method": "native",
+          "bbox": [
+            322.2,
+            361.6,
+            580.5,
+            382.4
+          ],
+          "line_bboxes": [
+            [
+              322.2,
+              361.6,
+              580.5,
+              382.4
+            ]
+          ]
         },
         {
           "text": "La demande en justice, même en référé, interrompt le délai de prescription ainsi que le délai de forclusion. Il en est de même lorsqu'elle est portée devant une juridiction incompétente ou lorsque l'acte de saisine de la juridiction est annulé par l'effet d'un vice de procédure.",
           "num_page": 4,
           "confidence": 0.978,
           "status": "ok",
-          "method": "native"
+          "method": "native",
+          "bbox": [
+            321.8,
+            384.5,
+            580.5,
+            423.5
+          ],
+          "line_bboxes": [
+            [
+              321.8,
+              384.5,
+              580.5,
+              423.5
+            ]
+          ]
         },
         {
           "text": "L'interruption résultant de la demande en justice produit ses effets jusqu'à l'extinction de l'instance.",
           "num_page": 4,
           "confidence": 0.991,
           "status": "ok",
-          "method": "native"
+          "method": "native",
+          "bbox": [
+            322.2,
+            425.2,
+            580.1,
+            444.7
+          ],
+          "line_bboxes": [
+            [
+              322.2,
+              425.2,
+              580.1,
+              444.7
+            ]
+          ]
         },
         {
           "text": "L'interruption est non avenue si le demandeur se dé si ste de sa demande ou laisse périmer l'instance, ou si sa demande est définitivement rejetée.",
           "num_page": 4,
           "confidence": 0.98,
           "status": "ok",
-          "method": "native"
+          "method": "native",
+          "bbox": [
+            321.8,
+            447.3,
+            580.1,
+            467.6
+          ],
+          "line_bboxes": [
+            [
+              321.8,
+              447.3,
+              580.1,
+              467.6
+            ]
+          ]
         },
         {
           "text": "Le délai de prescription ou le délai de forclusion est également interrompu par une mesure conservatoire prise en application du code des procédures civiles d'exécution ou un acte d'exécution forcée.",
           "num_page": 4,
           "confidence": 0.972,
           "status": "ok",
-          "method": "native"
+          "method": "native",
+          "bbox": [
+            321.8,
+            468.9,
+            580.5,
+            499.0
+          ],
+          "line_bboxes": [
+            [
+              321.8,
+              468.9,
+              580.5,
+              499.0
+            ]
+          ]
         },
         {
           "text": "L’interpellation faite à l'un des débiteurs solidaires par une demande en justice ou par un acte d'exécution forcée ou la reconnaissance par le débiteur du droit de celui contre lequel il pres cri va it interrompt le délai de prescription contre tous les autres, même contre leurs héritiers. En revanche, l'interpellation faite à l'un des héritiers d'un débiteur solidaire ou la reconnaissance de cet héritier n'interrompt pas le délai de prescription à l'égard des autres co héritiers, même en cas de créance hypothécaire, si l'obligation est divisible. Cette interpellation ou cette reconnaissance n'interrompt le délai de prescription, à l'égard des autres codébiteurs, que pour la part dont cet héritier est tenu. Pour interrompre le délai de prescription pour le tout, à l'égard des autres codébiteurs, il faut l'interpellation faite à tous les héritiers du débiteur décédé ou la reconnaissance de tous ces héritiers.",
           "num_page": 4,
           "confidence": 0.98,
           "status": "ok",
-          "method": "native"
+          "method": "native",
+          "bbox": [
+            321.3,
+            501.5,
+            580.9,
+            626.6
+          ],
+          "line_bboxes": [
+            [
+              321.3,
+              501.5,
+              580.9,
+              626.6
+            ]
+          ]
         },
         {
           "text": "L'interpellation faite au débiteur principal ou sa reconnaissance interrompt le délai de prescription contre la caution. »",
           "num_page": 4,
           "confidence": 0.994,
           "status": "ok",
-          "method": "native"
+          "method": "native",
+          "bbox": [
+            322.2,
+            629.1,
+            580.5,
+            647.8
+          ],
+          "line_bboxes": [
+            [
+              322.2,
+              629.1,
+              580.5,
+              647.8
+            ]
+          ]
         }
       ],
       "tables": [],
@@ -1878,6 +4993,12 @@
     {
       "titre": "21 - EXAMEN DES RECLAMATIONS ET PROCÉDURE DE",
       "num_page": 4,
+      "bbox": [
+        26.2,
+        25.9,
+        580.9,
+        805.9
+      ],
       "id": "s22",
       "numbering": "21",
       "block": [
@@ -1886,7 +5007,21 @@
           "num_page": 4,
           "confidence": 1.0,
           "status": "ok",
-          "method": "native"
+          "method": "native",
+          "bbox": [
+            322.2,
+            664.3,
+            375.5,
+            675.8
+          ],
+          "line_bboxes": [
+            [
+              322.2,
+              664.3,
+              375.5,
+              675.8
+            ]
+          ]
         }
       ],
       "tables": [],
@@ -1894,51 +5029,141 @@
         {
           "titre": "21.1 - Examen des réclamations",
           "num_page": 4,
+          "bbox": [
+            26.6,
+            25.9,
+            580.9,
+            805.9
+          ],
           "id": "s22.c1",
           "numbering": "21.1",
           "parent_id": "s22",
           "block": [
             {
-              "text": "Pour toute réclamation relative à la gestion de son contrat, ses cotisations ou encore ses sinistres, l'assuré doit s’adresser prioritairement à son interlocuteur habituel qui est en mesure de lui fournir toutes informations et explications : POP Santé - BP 39 84170 MONTEUX Si l'assuré ne reçoit pas une réponse satisfaisante, il peut adresser sa réclamation écrite (mentionnant les références du dossier concerné et accompagnée d'une copie des éventuelles pièces justificatives) à :",
+              "text": "Pour toute réclamation relative à la gestion de son contrat, ses cotisations ou encore ses sinistres, l'assuré doit s'adresser prioritairement à son interlocuteur habituel qui est en mesure de lui fournir toutes informations et explications : POP Santé - BP 39 84170 MONTEUX Si l'assuré ne reçoit pas une réponse satisfaisante, il peut adresser sa réclamation écrite (mentionnant les références du dossier concerné et accompagnée d'une copie des éventuelles pièces justificatives) à :",
               "num_page": 4,
-              "confidence": 0.985,
+              "confidence": 0.986,
               "status": "ok",
-              "method": "native"
+              "method": "native",
+              "bbox": [
+                321.8,
+                694.4,
+                580.9,
+                765.2
+              ],
+              "line_bboxes": [
+                [
+                  321.8,
+                  694.4,
+                  580.9,
+                  765.2
+                ]
+              ]
             },
             {
               "text": "L'Equité Cellule Qualité - 75433 Paris Cedex 09 ou service reclamations@generali.fr.",
               "num_page": 4,
               "confidence": 0.984,
               "status": "ok",
-              "method": "native"
+              "method": "native",
+              "bbox": [
+                321.3,
+                763.9,
+                463.0,
+                793.6
+              ],
+              "line_bboxes": [
+                [
+                  321.3,
+                  763.9,
+                  463.0,
+                  793.6
+                ]
+              ]
             },
             {
               "text": "Ce service accusera réception de sa demande et y répondra dans les",
               "num_page": 4,
               "confidence": 0.99,
               "status": "ok",
-              "method": "native"
+              "method": "native",
+              "bbox": [
+                322.6,
+                795.3,
+                580.5,
+                805.9
+              ],
+              "line_bboxes": [
+                [
+                  322.6,
+                  795.3,
+                  580.5,
+                  805.9
+                ]
+              ]
             },
             {
               "text": "meilleurs délais.",
               "num_page": 5,
               "confidence": 0.999,
               "status": "ok",
-              "method": "native"
+              "method": "native",
+              "bbox": [
+                27.1,
+                25.9,
+                86.7,
+                36.9
+              ],
+              "line_bboxes": [
+                [
+                  27.1,
+                  25.9,
+                  86.7,
+                  36.9
+                ]
+              ]
             },
             {
               "text": "Si la souscription du contrat a été effectuée par le biais d'un intermédiaire et que la demande relève de son devoir de conseil et d'information ou concerne les conditions de commercialisation du contrat, la réclamation doit être exclusivement adressée à cet intermédiaire.",
               "num_page": 5,
               "confidence": 0.985,
               "status": "ok",
-              "method": "native"
+              "method": "native",
+              "bbox": [
+                26.6,
+                34.8,
+                288.4,
+                75.5
+              ],
+              "line_bboxes": [
+                [
+                  26.6,
+                  34.8,
+                  288.4,
+                  75.5
+                ]
+              ]
             },
             {
               "text": "La procédure ci-dessus ne s’applique pas si une juridiction a été saisie du litige que ce soit par l'assuré ou l’assureur.",
               "num_page": 5,
               "confidence": 0.974,
               "status": "ok",
-              "method": "native"
+              "method": "native",
+              "bbox": [
+                27.1,
+                77.6,
+                287.5,
+                97.5
+              ],
+              "line_bboxes": [
+                [
+                  27.1,
+                  77.6,
+                  287.5,
+                  97.5
+                ]
+              ]
             }
           ],
           "tables": [],
@@ -1947,6 +5172,12 @@
         {
           "titre": "21.2 - Médiation",
           "num_page": 5,
+          "bbox": [
+            26.2,
+            100.5,
+            287.9,
+            231.5
+          ],
           "id": "s22.c2",
           "numbering": "21.2",
           "parent_id": "s22",
@@ -1956,28 +5187,84 @@
               "num_page": 5,
               "confidence": 0.99,
               "status": "ok",
-              "method": "native"
+              "method": "native",
+              "bbox": [
+                26.2,
+                112.3,
+                287.9,
+                142.4
+              ],
+              "line_bboxes": [
+                [
+                  26.2,
+                  112.3,
+                  287.9,
+                  142.4
+                ]
+              ]
             },
             {
               "text": "Si un litige persiste entre nous après examen de votre demande par notre service réclamations, vous pouvez saisir le Médiateur de la FFSA, en écrivant à M. le Médiateur de l'Assurance - TSA 50110 - 75441 Paris Cedex 09.",
               "num_page": 5,
               "confidence": 0.979,
               "status": "ok",
-              "method": "native"
+              "method": "native",
+              "bbox": [
+                26.6,
+                141.2,
+                287.9,
+                181.0
+              ],
+              "line_bboxes": [
+                [
+                  26.6,
+                  141.2,
+                  287.9,
+                  181.0
+                ]
+              ]
             },
             {
               "text": "Nous vous précisons cependant que le Médiateur ne peut être saisi qu'après que le Service Réclamations ait été saisi de votre demande et y ait apporté une réponse.",
               "num_page": 5,
               "confidence": 0.981,
               "status": "ok",
-              "method": "native"
+              "method": "native",
+              "bbox": [
+                26.6,
+                182.3,
+                287.5,
+                213.2
+              ],
+              "line_bboxes": [
+                [
+                  26.6,
+                  182.3,
+                  287.5,
+                  213.2
+                ]
+              ]
             },
             {
               "text": "La saisine du médiateur n'est possible que dans la mesure où votre demande n'a pas été soumise à une juridiction.",
               "num_page": 5,
               "confidence": 0.99,
               "status": "ok",
-              "method": "native"
+              "method": "native",
+              "bbox": [
+                26.2,
+                210.7,
+                287.9,
+                231.5
+              ],
+              "line_bboxes": [
+                [
+                  26.2,
+                  210.7,
+                  287.9,
+                  231.5
+                ]
+              ]
             }
           ],
           "tables": [],
@@ -1988,6 +5275,12 @@
     {
       "titre": "22 - INFORMATIQUE ET LIBERTES",
       "num_page": 5,
+      "bbox": [
+        26.6,
+        25.9,
+        366.1,
+        754.6
+      ],
       "id": "s23",
       "numbering": "22",
       "block": [
@@ -1996,98 +5289,294 @@
           "num_page": 5,
           "confidence": 0.984,
           "status": "ok",
-          "method": "native"
+          "method": "native",
+          "bbox": [
+            26.6,
+            253.1,
+            287.9,
+            301.8
+          ],
+          "line_bboxes": [
+            [
+              26.6,
+              253.1,
+              287.9,
+              301.8
+            ]
+          ]
         },
         {
           "text": "Toutes les opérations et données personnelles sont protégées par la Loi Informatique et libertés n°78-17 du 6 janvier 1978.",
           "num_page": 5,
           "confidence": 0.98,
           "status": "ok",
-          "method": "native"
+          "method": "native",
+          "bbox": [
+            26.6,
+            303.5,
+            287.5,
+            323.9
+          ],
+          "line_bboxes": [
+            [
+              26.6,
+              303.5,
+              287.5,
+              323.9
+            ]
+          ]
         },
         {
           "text": "Conformément à cette dernière, ces données pourront être communiquées en tant que de besoin et au regard des finalités mentionnées ci-dessous, aux entités du Groupe Generali en France, ainsi que si nécessaire à ses partenaires, intermédiaires et réassureurs, sous-traitants et prestataires, dans la limite nécessaire à l'exécution des tâches qui leur sont confiées.",
           "num_page": 5,
           "confidence": 0.992,
           "status": "ok",
-          "method": "native"
+          "method": "native",
+          "bbox": [
+            26.6,
+            326.0,
+            287.5,
+            374.3
+          ],
+          "line_bboxes": [
+            [
+              26.6,
+              326.0,
+              287.5,
+              374.3
+            ]
+          ]
         },
         {
           "text": "Il est précisé que certaines informations personnelles sont couvertes par le Secret professionnel en vertu de l’article 226-13 du Code pénal. Ces données ne pourront être communiquées que dans la limite nécessaire aux tâches confiées et sous condition du strict respect du secret professionnel.",
           "num_page": 5,
           "confidence": 0.98,
           "status": "ok",
-          "method": "native"
+          "method": "native",
+          "bbox": [
+            26.6,
+            374.3,
+            287.9,
+            421.8
+          ],
+          "line_bboxes": [
+            [
+              26.6,
+              374.3,
+              287.9,
+              421.8
+            ]
+          ]
         },
         {
           "text": "Par ailleurs, en vue de satisfaire aux obligations légales et réglementaires, l'assureur ou son dé lé ga taire POP Santé peut être amené à communiquer des informations personnelles à des autorités administratives ou judiciaires sur demande ponctuelle écrite et motivée par les textes législatifs fondant le droit de communication.",
           "num_page": 5,
           "confidence": 0.994,
           "status": "ok",
-          "method": "native"
+          "method": "native",
+          "bbox": [
+            26.6,
+            424.8,
+            287.5,
+            473.1
+          ],
+          "line_bboxes": [
+            [
+              26.6,
+              424.8,
+              287.5,
+              473.1
+            ]
+          ]
         },
         {
           "text": "L'assuré peut également, à tout moment, conformément à la loi informatique et libertés, en justifiant de son identité, accéder aux informations le concernant, les faire rectifier, supprimer, s'opposer à leur communication à des tiers ou à leur utilisation à des fins commerciales.",
           "num_page": 5,
           "confidence": 0.989,
           "status": "ok",
-          "method": "native"
+          "method": "native",
+          "bbox": [
+            27.1,
+            474.4,
+            287.9,
+            513.4
+          ],
+          "line_bboxes": [
+            [
+              27.1,
+              474.4,
+              287.9,
+              513.4
+            ]
+          ]
         },
         {
           "text": "Ces droits peuvent être exercés en écrivant à :",
           "num_page": 5,
           "confidence": 0.982,
           "status": "ok",
-          "method": "native"
+          "method": "native",
+          "bbox": [
+            27.9,
+            514.2,
+            194.5,
+            522.7
+          ],
+          "line_bboxes": [
+            [
+              27.9,
+              514.2,
+              194.5,
+              522.7
+            ]
+          ]
         },
         {
           "text": "POP Santé - BP 39 84170 MONTEUX Les informations personnelles y compris celles recueillies ultérieurement et non visées par l'article 226-13 du code pénal, pourront être utilisées par l'assureur pour des besoins:",
           "num_page": 5,
           "confidence": 0.977,
           "status": "ok",
-          "method": "native"
+          "method": "native",
+          "bbox": [
+            27.1,
+            523.1,
+            287.9,
+            564.3
+          ],
+          "line_bboxes": [
+            [
+              27.1,
+              523.1,
+              287.9,
+              564.3
+            ]
+          ]
         },
         {
           "text": "- de connaissance client, de gestion de la relation client, de gestion des produits ou des services, d'évaluation de l'adéquation et du caractère approprié des services et des garanties fournis, de conseils dans le cadre de la vente de produits d'assurance, de gestion de la preuve, de recouvrement,",
           "num_page": 5,
           "confidence": 0.982,
           "status": "ok",
-          "method": "native"
+          "method": "native",
+          "bbox": [
+            26.6,
+            564.7,
+            287.5,
+            611.7
+          ],
+          "line_bboxes": [
+            [
+              26.6,
+              564.7,
+              287.5,
+              611.7
+            ]
+          ]
         },
         {
           "text": "- d'animation commerciale, d'études statistiques, d'évaluation et gestion du risque, de sécurité et prévention des impayés et de la fraude, de respect des obligations légales et réglementaires, notamment en matière de gestion du risque opérationnel de la lutte contre le blanchiment, ou de la lutte contre le financement du terrorisme,",
           "num_page": 5,
           "confidence": 0.988,
           "status": "ok",
-          "method": "native"
+          "method": "native",
+          "bbox": [
+            27.1,
+            611.7,
+            287.1,
+            660.5
+          ],
+          "line_bboxes": [
+            [
+              27.1,
+              611.7,
+              287.1,
+              660.5
+            ]
+          ]
         },
         {
           "text": "- de prospection sous réserve du respect préalable du droit d'opposition ou de l'obtention de l'accord de l'assuré à la prospection conformément aux exigences légales.",
           "num_page": 5,
           "confidence": 0.983,
           "status": "ok",
-          "method": "native"
+          "method": "native",
+          "bbox": [
+            27.1,
+            658.8,
+            287.9,
+            689.7
+          ],
+          "line_bboxes": [
+            [
+              27.1,
+              658.8,
+              287.9,
+              689.7
+            ]
+          ]
         },
         {
           "text": "Dans le cadre de l'application des dispositions du code monétaire et financier, le recueil d'un certain nombre d'informations à caractère personnel est nécessaire à des fins de lutte contre le blanchiment des capitaux et financement du terrorisme.",
           "num_page": 5,
           "confidence": 0.978,
           "status": "ok",
-          "method": "native"
+          "method": "native",
+          "bbox": [
+            27.5,
+            689.3,
+            288.4,
+            730.4
+          ],
+          "line_bboxes": [
+            [
+              27.5,
+              689.3,
+              288.4,
+              730.4
+            ]
+          ]
         },
         {
           "text": "Dans ce cadre, l'assuré peut exercer son droit d’accès auprès de la Commission Nationale de l'Informatique et des Libertés, 8, rue Vivienne,",
           "num_page": 5,
           "confidence": 0.984,
           "status": "ok",
-          "method": "native"
+          "method": "native",
+          "bbox": [
+            27.5,
+            730.0,
+            287.9,
+            754.6
+          ],
+          "line_bboxes": [
+            [
+              27.5,
+              730.0,
+              287.9,
+              754.6
+            ]
+          ]
         },
         {
           "text": "75002 PARIS.",
           "num_page": 5,
           "confidence": 1.0,
           "status": "ok",
-          "method": "native"
+          "method": "native",
+          "bbox": [
+            313.7,
+            25.9,
+            366.1,
+            35.6
+          ],
+          "line_bboxes": [
+            [
+              313.7,
+              25.9,
+              366.1,
+              35.6
+            ]
+          ]
         }
       ],
       "tables": [],
@@ -2096,6 +5585,12 @@
     {
       "titre": "23 - AUTORITE DE CONTROLE",
       "num_page": 5,
+      "bbox": [
+        313.3,
+        41.1,
+        573.7,
+        96.2
+      ],
       "id": "s24",
       "numbering": "23",
       "block": [
@@ -2104,14 +5599,42 @@
           "num_page": 5,
           "confidence": 0.99,
           "status": "ok",
-          "method": "native"
+          "method": "native",
+          "bbox": [
+            313.3,
+            56.8,
+            573.7,
+            77.2
+          ],
+          "line_bboxes": [
+            [
+              313.3,
+              56.8,
+              573.7,
+              77.2
+            ]
+          ]
         },
         {
           "text": "L'Autorité de Contrôle Prudentiel et de Résolution (ACPR) 61 rue Taitbout - 75436 Paris Cedex 09",
           "num_page": 5,
           "confidence": 0.992,
           "status": "ok",
-          "method": "native"
+          "method": "native",
+          "bbox": [
+            313.3,
+            76.7,
+            520.9,
+            96.2
+          ],
+          "line_bboxes": [
+            [
+              313.3,
+              76.7,
+              520.9,
+              96.2
+            ]
+          ]
         }
       ],
       "tables": [],
@@ -2120,6 +5643,12 @@
     {
       "titre": "24 - RENONCIATION A LA SOUSCRIPTION",
       "num_page": 5,
+      "bbox": [
+        312.0,
+        101.3,
+        573.7,
+        321.8
+      ],
       "id": "s25",
       "numbering": "24",
       "block": [
@@ -2128,28 +5657,84 @@
           "num_page": 5,
           "confidence": 0.975,
           "status": "ok",
-          "method": "native"
+          "method": "native",
+          "bbox": [
+            312.9,
+            117.9,
+            573.7,
+            245.9
+          ],
+          "line_bboxes": [
+            [
+              312.9,
+              117.9,
+              573.7,
+              245.9
+            ]
+          ]
         },
         {
           "text": "Cette faculté de renonciation est perdue si l'assuré a connaissance d'un sinistre survenu pendant le délai de quatorze jours précités.",
           "num_page": 5,
           "confidence": 0.991,
           "status": "ok",
-          "method": "native"
+          "method": "native",
+          "bbox": [
+            313.3,
+            246.3,
+            572.9,
+            265.4
+          ],
+          "line_bboxes": [
+            [
+              313.3,
+              246.3,
+              572.9,
+              265.4
+            ]
+          ]
         },
         {
           "text": "N° de contrat « Je soussigné désire bénéficier de la faculté de renoncer à ma demande de souscription effectuée en date du (date de la signature de la demande de souscription).",
           "num_page": 5,
           "confidence": 0.97,
           "status": "ok",
-          "method": "native"
+          "method": "native",
+          "bbox": [
+            313.3,
+            266.7,
+            572.9,
+            296.3
+          ],
+          "line_bboxes": [
+            [
+              313.3,
+              266.7,
+              572.9,
+              296.3
+            ]
+          ]
         },
         {
           "text": "Fait à ,le « Signature ».",
           "num_page": 5,
           "confidence": 0.962,
           "status": "ok",
-          "method": "native"
+          "method": "native",
+          "bbox": [
+            312.0,
+            301.4,
+            438.4,
+            321.8
+          ],
+          "line_bboxes": [
+            [
+              312.0,
+              301.4,
+              438.4,
+              321.8
+            ]
+          ]
         }
       ],
       "tables": [],
@@ -2158,6 +5743,12 @@
     {
       "titre": "25 - VENTE A DISTANCE : CONCLUSION DU CONTRAT ET",
       "num_page": 5,
+      "bbox": [
+        29.2,
+        327.7,
+        573.7,
+        800.4
+      ],
       "id": "s26",
       "numbering": "25",
       "block": [
@@ -2166,7 +5757,21 @@
           "num_page": 5,
           "confidence": 0.981,
           "status": "ok",
-          "method": "native"
+          "method": "native",
+          "bbox": [
+            312.5,
+            337.9,
+            573.3,
+            403.2
+          ],
+          "line_bboxes": [
+            [
+              312.5,
+              337.9,
+              573.3,
+              403.2
+            ]
+          ]
         }
       ],
       "tables": [],
@@ -2174,6 +5779,12 @@
         {
           "titre": "25.1 - Modalité de conclusion du contrat",
           "num_page": 5,
+          "bbox": [
+            312.5,
+            406.6,
+            573.7,
+            563.0
+          ],
           "id": "s26.c1",
           "numbering": "25.1",
           "parent_id": "s26",
@@ -2183,21 +5794,63 @@
               "num_page": 5,
               "confidence": 0.983,
               "status": "ok",
-              "method": "native"
+              "method": "native",
+              "bbox": [
+                312.9,
+                418.8,
+                573.3,
+                448.1
+              ],
+              "line_bboxes": [
+                [
+                  312.9,
+                  418.8,
+                  573.3,
+                  448.1
+                ]
+              ]
             },
             {
               "text": "Ce délai commence à courir à compter de la date de conclusion du contrat (réputée être la date d'émission du certificat de souscription). À défaut de retour dans ce délai, le contrat sera anéanti rétroactivement sans qu’il soit nécessaire pour l'assureur d'accomplir une quelconque démarche complémentaire.",
               "num_page": 5,
               "confidence": 0.985,
               "status": "ok",
-              "method": "native"
+              "method": "native",
+              "bbox": [
+                312.5,
+                447.3,
+                573.3,
+                496.0
+              ],
+              "line_bboxes": [
+                [
+                  312.5,
+                  447.3,
+                  573.3,
+                  496.0
+                ]
+              ]
             },
             {
               "text": "Si l'assuré a demandé que le contrat commence à être exécuté avant l'expiration de ce délai de quatorze jours et qu'un sinistre survient pendant ce délai, il devra alors retourner l'ensemble des pièces signées ainsi que les justificatifs réclamés au plus tard lors de la déclaration de sinistre. À défaut de retour dans ce délai, le contrat sera anéanti rétroactivement sans qu'il soit nécessaire pour l'assureur d'accomplir une quelconque démarche complémentaire. Le sinistre ne sera alors pas pris en charge.",
               "num_page": 5,
               "confidence": 0.98,
               "status": "ok",
-              "method": "native"
+              "method": "native",
+              "bbox": [
+                312.5,
+                495.6,
+                573.7,
+                563.0
+              ],
+              "line_bboxes": [
+                [
+                  312.5,
+                  495.6,
+                  573.7,
+                  563.0
+                ]
+              ]
             }
           ],
           "tables": [],
@@ -2206,6 +5859,12 @@
         {
           "titre": "25.2 - Droit de renonciation",
           "num_page": 5,
+          "bbox": [
+            29.2,
+            566.4,
+            573.3,
+            800.4
+          ],
           "id": "s26.c2",
           "numbering": "25.2",
           "parent_id": "s26",
@@ -2215,42 +5874,126 @@
               "num_page": 5,
               "confidence": 0.974,
               "status": "ok",
-              "method": "native"
+              "method": "native",
+              "bbox": [
+                312.5,
+                579.1,
+                573.3,
+                607.5
+              ],
+              "line_bboxes": [
+                [
+                  312.5,
+                  579.1,
+                  573.3,
+                  607.5
+                ]
+              ]
             },
             {
               "text": "Si l'assuré a demandé que le contrat commence à être exécuté avant l'expiration du délai de renonciation, l'assureur sera alors en droit de conserver une fraction de la cotisation que l'assuré a réglée correspondant à la période pendant laquelle le risque a couru.",
               "num_page": 5,
               "confidence": 0.982,
               "status": "ok",
-              "method": "native"
+              "method": "native",
+              "bbox": [
+                312.9,
+                607.9,
+                573.3,
+                646.1
+              ],
+              "line_bboxes": [
+                [
+                  312.9,
+                  607.9,
+                  573.3,
+                  646.1
+                ]
+              ]
             },
             {
               "text": "La demande de renonciation doit être adressée par lettre recommandée avec avis de réception à POP Santé – BP 39 - 84170 MONTEUX, et peut être faite suivant le modèle de lettre inclus ci-dessous.",
               "num_page": 5,
               "confidence": 0.979,
               "status": "ok",
-              "method": "native"
+              "method": "native",
+              "bbox": [
+                312.5,
+                648.6,
+                573.3,
+                677.5
+              ],
+              "line_bboxes": [
+                [
+                  312.5,
+                  648.6,
+                  573.3,
+                  677.5
+                ]
+              ]
             },
             {
               "text": "N° de contrat « Je soussigné désire bénéficier de la faculté de renoncer à ma demande de souscription effectuée en date du (date de la signature de la demande de souscription), exclusivement à distance.",
               "num_page": 5,
               "confidence": 0.986,
               "status": "ok",
-              "method": "native"
+              "method": "native",
+              "bbox": [
+                312.5,
+                680.0,
+                573.3,
+                719.4
+              ],
+              "line_bboxes": [
+                [
+                  312.5,
+                  680.0,
+                  573.3,
+                  719.4
+                ]
+              ]
             },
             {
               "text": "Fait à le « Signature ».",
               "num_page": 5,
               "confidence": 0.975,
               "status": "ok",
-              "method": "native"
+              "method": "native",
+              "bbox": [
+                311.6,
+                720.7,
+                436.8,
+                741.9
+              ],
+              "line_bboxes": [
+                [
+                  311.6,
+                  720.7,
+                  436.8,
+                  741.9
+                ]
+              ]
             },
             {
-              "text": "LouveciCde,ouMonsurMdiaturdelaChamreSdicaledesCurAsuances(CSCA),91ueSainLaar009Paris. sur le registre italien des groupes d'’assurances sous le numéro 026.",
+              "text": "Louveciennes Cedex, et/ou à Monsieur le Médiateur de la Chambre Syndicale des Courtiers en Assurances (CSCA), 91",
               "num_page": 5,
-              "confidence": 0.751,
+              "confidence": 0.986,
               "status": "ok",
-              "method": "native"
+              "method": "native",
+              "bbox": [
+                29.2,
+                785.1,
+                361.5,
+                800.4
+              ],
+              "line_bboxes": [
+                [
+                  29.2,
+                  785.1,
+                  361.5,
+                  800.4
+                ]
+              ]
             }
           ],
           "tables": [],
@@ -2261,10 +6004,10 @@
   ],
   "page_furniture": [],
   "quality_report": {
-    "overall_confidence": 0.9832,
+    "overall_confidence": 0.9841,
     "confidence_basis": "ocr",
     "text_coverage_ratio": 1.0,
-    "total_characters": 39592,
+    "total_characters": 39692,
     "structure": {
       "sections": 26,
       "clauses": 25,
@@ -2273,11 +6016,11 @@
     },
     "table_integrity_score": null,
     "reliability": {
-      "ok_blocks": 244,
+      "ok_blocks": 245,
       "low_confidence_blocks": 0,
       "unreadable_blocks": 0
     },
-    "suspicious_long_tokens": 2,
+    "suspicious_long_tokens": 1,
     "warnings": [
       {
         "code": "SPLIT_WORDS",

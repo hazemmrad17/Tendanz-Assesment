@@ -44,7 +44,7 @@ python -m pytest -q
 **Critère** :
 - `Overall structural checks: PASS` ;
 - CER moyen CG2SR ≈ 0.0047 (tolérance 0.001) ;
-- F1 CG3auto ≈ 0.9988 (tolérance 0.001) ;
+- F1 CG3auto ≈ 0.9986 (tolérance 0.001) — la valeur 0.9988 citée précédemment provenait d'un JSON périmé ;
 - 32 tests passent ;
 - les deux sorties valident le schéma.
 

@@ -6,6 +6,7 @@ import os
 import re
 
 from src.extractor import PageContent
+from src.geometry import union
 from src.models import (
     Clause,
     DocumentMetadata,
@@ -154,6 +155,33 @@ def _merge_heading_continuations(lines: list[str]) -> list[str]:
         merged.append(line)
         i += 1
     return merged
+
+
+def _merge_with_rects(lines: list[str], rects: list) -> tuple[list[str], list]:
+    """Même fusion que _merge_heading_continuations, en conservant la boîte de chaque ligne fusionnée."""
+    merged: list[str] = []
+    merged_rects: list = []
+    i = 0
+    while i < len(lines):
+        line = lines[i]
+        box = rects[i]
+        if i + 1 < len(lines) and _is_heading_line(line) and _is_continuation(line, lines[i + 1]):
+            line = f"{line} {lines[i + 1].strip()}"
+            box = union([box, rects[i + 1]])
+            i += 1
+        merged.append(line)
+        merged_rects.append(box)
+        i += 1
+    return merged, merged_rects
+
+
+def _fill_bbox(node) -> list | None:
+    """Boîte d'un nœud = union de son titre, de ses blocs, de ses tableaux et de ses enfants."""
+    parts = [node.bbox] + [b.bbox for b in node.block] + [t.bbox for t in node.tables]
+    for child in [*getattr(node, "clauses", []), *getattr(node, "elements", [])]:
+        parts.append(_fill_bbox(child))
+    node.bbox = union(parts)
+    return node.bbox
 
 
 def _is_toc_page(pages_lines: list[str]) -> bool:
@@ -546,9 +574,14 @@ def parse_document(
                 append_table(item)
                 continue
 
-            lines = [ln.strip() for ln in item.text.splitlines() if ln.strip()]
-            lines = _merge_heading_continuations(lines)
+            raw_lines_text = [ln.strip() for ln in item.text.splitlines() if ln.strip()]
+            if len(item.line_bboxes) == len(raw_lines_text):
+                item_rects = list(item.line_bboxes)
+            else:
+                item_rects = [item.bbox] * len(raw_lines_text)
+            lines, line_rects = _merge_with_rects(raw_lines_text, item_rects)
             buffer: list[str] = []
+            buffer_rects: list = []
 
             def flush_buffer() -> None:
                 if not buffer:
@@ -558,17 +591,20 @@ def parse_document(
                     num_page=item.num_page,
                     confidence=item.confidence,
                     status=item.status,
+                    bbox=union(buffer_rects),
+                    line_bboxes=[r for r in buffer_rects if r is not None],
                 )
                 append_block(tb)
                 buffer.clear()
+                buffer_rects.clear()
 
-            for raw_line in lines:
+            for raw_line, raw_rect in zip(lines, line_rects):
                 line = _normalize_heading_text(raw_line)
                 heading = _strip_markers(line)
 
                 if _is_section_heading(heading):
                     flush_buffer()
-                    current_section = Section(titre=heading, num_page=item.num_page)
+                    current_section = Section(titre=heading, num_page=item.num_page, bbox=raw_rect)
                     sections.append(current_section)
                     current_clause = None
                     current_element = None
@@ -579,24 +615,24 @@ def parse_document(
                     flush_buffer()
                     sec = ensure_section(item.num_page)
                     if current_clause is None:
-                        current_clause = Clause(titre=heading, num_page=item.num_page)
+                        current_clause = Clause(titre=heading, num_page=item.num_page, bbox=raw_rect)
                         sec.clauses.append(current_clause)
                         current_clause_is_article = False
                     else:
-                        current_element = Element(titre=heading, num_page=item.num_page)
+                        current_element = Element(titre=heading, num_page=item.num_page, bbox=raw_rect)
                         current_clause.elements.append(current_element)
                     continue
 
                 if ELEMENT_LIST_RE.match(heading) and current_clause is not None:
                     flush_buffer()
-                    current_element = Element(titre=heading, num_page=item.num_page)
+                    current_element = Element(titre=heading, num_page=item.num_page, bbox=raw_rect)
                     current_clause.elements.append(current_element)
                     continue
 
                 if ARTICLE_RE.match(heading):
                     flush_buffer()
                     sec = ensure_section(item.num_page)
-                    current_clause = Clause(titre=heading, num_page=item.num_page)
+                    current_clause = Clause(titre=heading, num_page=item.num_page, bbox=raw_rect)
                     sec.clauses.append(current_clause)
                     current_element = None
                     current_clause_is_article = True
@@ -610,10 +646,10 @@ def parse_document(
                         and current_clause is not None
                         and current_clause_is_article
                     ):
-                        current_element = Element(titre=heading, num_page=item.num_page)
+                        current_element = Element(titre=heading, num_page=item.num_page, bbox=raw_rect)
                         current_clause.elements.append(current_element)
                     else:
-                        current_clause = Clause(titre=heading, num_page=item.num_page)
+                        current_clause = Clause(titre=heading, num_page=item.num_page, bbox=raw_rect)
                         sec.clauses.append(current_clause)
                         current_element = None
                         current_clause_is_article = False
@@ -626,31 +662,34 @@ def parse_document(
                     prefix = sub_match.group(1)
                     sec_num = _section_number(current_section.titre) if current_section else None
                     if sec_num == prefix:
-                        current_clause = Clause(titre=heading, num_page=item.num_page)
+                        current_clause = Clause(titre=heading, num_page=item.num_page, bbox=raw_rect)
                         sec.clauses.append(current_clause)
                         current_element = None
                         current_clause_is_article = False
                     elif current_clause is not None and current_clause_is_article:
                         # Sous-numérotation d'un article (ex. 13.2 sous l'Article 13) : élément.
-                        current_element = Element(titre=heading, num_page=item.num_page)
+                        current_element = Element(titre=heading, num_page=item.num_page, bbox=raw_rect)
                         current_clause.elements.append(current_element)
                     else:
                         # Sous-section numérotée hors article (ex. Fiche d'information 2.1, 3.1) :
                         # chaque sous-section est une clause à part entière.
-                        current_clause = Clause(titre=heading, num_page=item.num_page)
+                        current_clause = Clause(titre=heading, num_page=item.num_page, bbox=raw_rect)
                         sec.clauses.append(current_clause)
                         current_element = None
                         current_clause_is_article = False
                     continue
 
                 buffer.append(raw_line)
+                buffer_rects.append(raw_rect)
 
             flush_buffer()
 
     _normalize_document_titles(sections, _build_title_vocab(pages))
     _postprocess_hierarchy(sections, toc_article_parent)
+    for sec in sections:
+        _fill_bbox(sec)
     page_furniture = [
-        {"text": blk.text, "num_page": blk.num_page, "role": "header_or_footer"}
+        {"text": blk.text, "num_page": blk.num_page, "role": "header_or_footer", "bbox": blk.bbox}
         for page in pages
         for blk in page.boilerplate
     ]

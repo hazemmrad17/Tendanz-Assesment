@@ -2,71 +2,226 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "ExtractedDocument",
   "type": "object",
-  "required": ["metadata", "sections", "page_furniture", "quality_report"],
+  "required": [
+    "metadata",
+    "sections",
+    "page_furniture",
+    "quality_report"
+  ],
   "properties": {
     "metadata": {
       "type": "object",
-      "required": ["schema_version", "lang", "date_extraction", "source_file", "source_sha256", "total_pages", "extraction_mode"],
+      "required": [
+        "schema_version",
+        "lang",
+        "date_extraction",
+        "source_file",
+        "source_sha256",
+        "total_pages",
+        "extraction_mode"
+      ],
       "properties": {
-        "num_police_mere": {"type": ["string", "null"]},
-        "reference": {"type": ["string", "null"]},
-        "schema_version": {"type": "string"},
-        "lang": {"type": "string"},
-        "date_extraction": {"type": "string"},
-        "source_file": {"type": "string"},
-        "source_sha256": {"type": "string"},
-        "total_pages": {"type": "integer", "minimum": 0},
-        "extraction_mode": {"type": "string", "enum": ["native", "scanned", "hybrid"]}
+        "num_police_mere": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "reference": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "schema_version": {
+          "type": "string"
+        },
+        "lang": {
+          "type": "string"
+        },
+        "date_extraction": {
+          "type": "string"
+        },
+        "source_file": {
+          "type": "string"
+        },
+        "source_sha256": {
+          "type": "string"
+        },
+        "total_pages": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "extraction_mode": {
+          "type": "string",
+          "enum": [
+            "native",
+            "scanned",
+            "hybrid"
+          ]
+        }
       }
     },
     "sections": {
       "type": "array",
       "items": {
         "type": "object",
-        "required": ["id", "titre", "num_page", "block", "tables", "clauses"],
+        "required": [
+          "id",
+          "titre",
+          "num_page",
+          "block",
+          "tables",
+          "clauses"
+        ],
         "properties": {
-          "id": {"type": "string"},
-          "numbering": {"type": ["string", "null"]},
-          "titre": {"type": "string"},
-          "num_page": {"type": "integer", "minimum": 1},
-          "block": {"$ref": "#/$defs/blockList"},
-          "tables": {"$ref": "#/$defs/tableList"},
+          "id": {
+            "type": "string"
+          },
+          "numbering": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "titre": {
+            "type": "string"
+          },
+          "num_page": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "block": {
+            "$ref": "#/$defs/blockList"
+          },
+          "tables": {
+            "$ref": "#/$defs/tableList"
+          },
           "clauses": {
             "type": "array",
             "items": {
               "type": "object",
-              "required": ["id", "parent_id", "titre", "num_page", "block", "tables", "elements"],
+              "required": [
+                "id",
+                "parent_id",
+                "titre",
+                "num_page",
+                "block",
+                "tables",
+                "elements"
+              ],
               "properties": {
-                "id": {"type": "string"},
-                "parent_id": {"type": "string"},
-                "numbering": {"type": ["string", "null"]},
-                "titre": {"type": "string"},
-                "num_page": {"type": "integer", "minimum": 1},
-                "block": {"$ref": "#/$defs/blockList"},
-                "tables": {"$ref": "#/$defs/tableList"},
+                "id": {
+                  "type": "string"
+                },
+                "parent_id": {
+                  "type": "string"
+                },
+                "numbering": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "titre": {
+                  "type": "string"
+                },
+                "num_page": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "block": {
+                  "$ref": "#/$defs/blockList"
+                },
+                "tables": {
+                  "$ref": "#/$defs/tableList"
+                },
                 "elements": {
                   "type": "array",
                   "items": {
                     "type": "object",
-                    "required": ["id", "parent_id", "titre", "num_page", "block", "tables"],
+                    "required": [
+                      "id",
+                      "parent_id",
+                      "titre",
+                      "num_page",
+                      "block",
+                      "tables"
+                    ],
                     "properties": {
-                      "id": {"type": "string"},
-                      "parent_id": {"type": "string"},
-                      "numbering": {"type": ["string", "null"]},
-                      "titre": {"type": "string"},
-                      "num_page": {"type": "integer", "minimum": 1},
-                      "block": {"$ref": "#/$defs/blockList"},
-                      "tables": {"$ref": "#/$defs/tableList"}
+                      "id": {
+                        "type": "string"
+                      },
+                      "parent_id": {
+                        "type": "string"
+                      },
+                      "numbering": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "titre": {
+                        "type": "string"
+                      },
+                      "num_page": {
+                        "type": "integer",
+                        "minimum": 1
+                      },
+                      "block": {
+                        "$ref": "#/$defs/blockList"
+                      },
+                      "tables": {
+                        "$ref": "#/$defs/tableList"
+                      },
+                      "bbox": {
+                        "type": [
+                          "array",
+                          "null"
+                        ],
+                        "items": {
+                          "type": "number"
+                        },
+                        "minItems": 4,
+                        "maxItems": 4,
+                        "description": "Boîte englobante en points PDF, origine haut-gauche : [x0, y0, x1, y1]."
+                      }
                     }
                   }
+                },
+                "bbox": {
+                  "type": [
+                    "array",
+                    "null"
+                  ],
+                  "items": {
+                    "type": "number"
+                  },
+                  "minItems": 4,
+                  "maxItems": 4,
+                  "description": "Boîte englobante en points PDF, origine haut-gauche : [x0, y0, x1, y1]."
                 }
               }
             }
+          },
+          "bbox": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "type": "number"
+            },
+            "minItems": 4,
+            "maxItems": 4,
+            "description": "Boîte englobante en points PDF, origine haut-gauche : [x0, y0, x1, y1]."
           }
         }
       }
     },
-    "page_furniture": {"type": "array"},
+    "page_furniture": {
+      "type": "array"
+    },
     "quality_report": {
       "type": "object",
       "properties": {
@@ -74,11 +229,22 @@
           "type": "array",
           "items": {
             "type": "object",
-            "required": ["code", "message", "count"],
+            "required": [
+              "code",
+              "message",
+              "count"
+            ],
             "properties": {
-              "code": {"type": "string"},
-              "message": {"type": "string"},
-              "count": {"type": "integer", "minimum": 0}
+              "code": {
+                "type": "string"
+              },
+              "message": {
+                "type": "string"
+              },
+              "count": {
+                "type": "integer",
+                "minimum": 0
+              }
             }
           }
         }
@@ -90,13 +256,55 @@
       "type": "array",
       "items": {
         "type": "object",
-        "required": ["text", "num_page", "confidence", "status", "method"],
+        "required": [
+          "text",
+          "num_page",
+          "confidence",
+          "status",
+          "method"
+        ],
         "properties": {
-          "text": {"type": "string"},
-          "num_page": {"type": "integer", "minimum": 1},
-          "confidence": {"type": ["number", "null"]},
-          "status": {"type": "string", "enum": ["ok", "low_confidence", "unreadable"]},
-          "method": {"type": "string", "enum": ["native", "ocr", "vlm"]}
+          "text": {
+            "type": "string"
+          },
+          "num_page": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "confidence": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "ok",
+              "low_confidence",
+              "unreadable"
+            ]
+          },
+          "method": {
+            "type": "string",
+            "enum": [
+              "native",
+              "ocr",
+              "vlm"
+            ]
+          },
+          "bbox": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "type": "number"
+            },
+            "minItems": 4,
+            "maxItems": 4,
+            "description": "Boîte englobante en points PDF, origine haut-gauche : [x0, y0, x1, y1]."
+          }
         }
       }
     },
@@ -104,16 +312,70 @@
       "type": "array",
       "items": {
         "type": "object",
-        "required": ["num_page", "headers", "rows"],
+        "required": [
+          "num_page",
+          "headers",
+          "rows"
+        ],
         "properties": {
-          "num_page": {"type": "integer", "minimum": 1},
-          "headers": {"type": "array", "items": {"type": "string"}},
-          "rows": {"type": "array", "items": {"type": "array", "items": {"type": "string"}}},
-          "caption": {"type": ["string", "null"]},
-          "confidence": {"type": ["number", "null"]},
-          "status": {"type": "string"},
-          "bbox": {"type": ["array", "null"]},
-          "extraction_method": {"type": "string"}
+          "num_page": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "headers": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "rows": {
+            "type": "array",
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "caption": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "confidence": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "status": {
+            "type": "string"
+          },
+          "bbox": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "type": "number"
+            },
+            "minItems": 4,
+            "maxItems": 4,
+            "description": "Boîte englobante en points PDF, origine haut-gauche : [x0, y0, x1, y1]."
+          },
+          "extraction_method": {
+            "type": "string"
+          },
+          "header_match": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": 0,
+            "maximum": 1,
+            "description": "Part des en-têtes retrouvés dans la boîte du tableau."
+          }
         }
       }
     }

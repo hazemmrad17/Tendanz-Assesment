@@ -73,3 +73,12 @@ Format : une décision par entrée. On n'efface pas une décision ; une décisio
 - **Raison** : le PDF de l'étude de cas est marqué « ne pas diffuser » ; les PDF publics n'ont pas été vérifiés comme diffusables.
 - **Conséquence** : les SHA antérieurs à `a85c24a` sont obsolètes (voir TRACKER.md, section 5). Le push forcé est en attente (P0.1).
 - **Commit** : `a85c24a`.
+
+## D-12 — Boîte englobante sur chaque nœud, en points PDF
+- **Date** : 2026-12-27
+- **Décision** : chaque bloc, section, clause, élément et tableau porte `bbox` = [x0, y0, x1, y1] en points PDF, origine haut-gauche. La boîte d'un nœud est l'union de son titre, de ses blocs, de ses tableaux et de ses enfants.
+- **Raison** : sans boîte sur les nœuds, aucune boîte ne pouvait être rattachée à une section ou une clause. Convention unique avec PyMuPDF, donc même repère pour le JSON et pour la visionneuse.
+- **Contrôles** : un tableau dont les en-têtes ne sont pas retrouvés dans sa boîte produit `TABLE_BBOX_MISMATCH` (CG3auto : pages 11, deux tableaux). Les blocs qui se chevauchent sont comptés (`BLOCK_OVERLAP`) et conservés.
+- **Vérification** : 40 blocs échantillonnés sur CG3auto ont leurs premiers mots à l'intérieur de leur boîte ; 245 blocs de CG2SR ont une boîte.
+- **Commit** : à renseigner.
+

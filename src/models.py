@@ -20,6 +20,10 @@ class TextBlock:
     confidence: float | None = None
     status: BlockStatus = "ok"
     method: BlockMethod = "native"
+    # Boîte englobante du bloc, en points PDF (origine haut-gauche).
+    bbox: list[float] | None = None
+    # Boîtes des lignes du bloc, utilisées par le parser ; jamais écrites dans le JSON.
+    line_bboxes: list[list[float]] = field(default_factory=list, repr=False)
 
 
 @dataclass
@@ -34,6 +38,8 @@ class TableBlock:
     status: BlockStatus = "ok"
     bbox: list[float] | None = None
     extraction_method: str = "native_grid"
+    # Part des en-têtes retrouvés à l'intérieur de la boîte du tableau (contrôle de cohérence).
+    header_match: float | None = None
 
 
 @dataclass
@@ -42,6 +48,7 @@ class Element:
 
     titre: str
     num_page: int
+    bbox: list[float] | None = None
     id: str = ""
     numbering: str | None = None
     parent_id: str = ""
@@ -55,6 +62,7 @@ class Clause:
 
     titre: str
     num_page: int
+    bbox: list[float] | None = None
     id: str = ""
     numbering: str | None = None
     parent_id: str = ""
@@ -69,6 +77,7 @@ class Section:
 
     titre: str
     num_page: int
+    bbox: list[float] | None = None
     id: str = ""
     numbering: str | None = None
     block: list[TextBlock] = field(default_factory=list)

@@ -22,6 +22,19 @@ def process_pdf(pdf_path: Path, output_dir: Path, extractor: HybridPDFExtractor,
     vlm_errors = [err for page in pages for err in page.extraction_errors]
     if vlm_errors:
         doc.quality_report["warnings"] = [*doc.quality_report["warnings"], *vlm_errors]
+    geometry_warnings = [w for page in pages for w in page.bbox_warnings]
+    overlap_total = sum(page.overlap_pairs for page in pages)
+    if geometry_warnings:
+        doc.quality_report["warnings"] = [*doc.quality_report["warnings"], *geometry_warnings]
+    if overlap_total:
+        doc.quality_report["warnings"] = [
+            *doc.quality_report["warnings"],
+            {
+                "code": "BLOCK_OVERLAP",
+                "count": overlap_total,
+                "message": f"{overlap_total} paire(s) de blocs natifs se chevauchent (boîtes conservées, aucune suppression).",
+            },
+        ]
     vlm_notes = [f"page {page.num_page}: {note}" for page in pages for note in page.vlm_notes]
     if vlm_notes or budget_summary is not None:
         doc.quality_report["vlm"] = {"usage": budget_summary, "notes": vlm_notes}

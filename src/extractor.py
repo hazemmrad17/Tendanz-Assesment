@@ -14,6 +14,7 @@ from rapidocr import RapidOCR
 from src.models import BlockStatus, TableBlock, TextBlock
 from src.ocr_cleanup import fix_ordinals, repair_ocr_spacing
 from src.vlm_apply import apply_vlm_to_page
+from src.geometry import iou, px_to_points, union
 from src.vlm_policy import VlmBudget, page_has_split_words, page_looks_like_table, tabular_row_count
 
 
@@ -43,6 +44,9 @@ class PageContent:
     extraction_errors: list[str] = field(default_factory=list)
     vlm_notes: list[str] = field(default_factory=list)
     tabular_rows: int = 0
+    # Avertissements de géométrie (ex. en-têtes absents de la boîte d'un tableau) et paires de blocs qui se chevauchent.
+    bbox_warnings: list[dict[str, Any]] = field(default_factory=list)
+    overlap_pairs: int = 0
 
 
 @dataclass
@@ -139,6 +143,47 @@ _FOOTER_RE = re.compile(r"^(?:Page\s+\d+\s+sur\s+\d+|R[ée]f[ée]rence\s*:)", re
 
 def _normalize_boilerplate(text: str) -> str:
     return re.sub(r"\d+", "#", " ".join(text.split())).lower()
+
+
+def _box(rect: fitz.Rect) -> list[float]:
+    return [round(rect.x0, 1), round(rect.y0, 1), round(rect.x1, 1), round(rect.y1, 1)]
+
+
+def _line_rect_map(page: fitz.Page) -> dict[str, list[list[float]]]:
+    """Texte d'un bloc natif -> boîtes de ses lignes, pour le même découpage que _raw_page_blocks."""
+    out: dict[str, list[list[float]]] = {}
+    for block in page.get_text("dict")["blocks"]:
+        if block.get("type") != 0:
+            continue
+        lines = []
+        for line in block["lines"]:
+            text = "".join(span["text"] for span in line["spans"]).strip()
+            if text:
+                lines.append((text, _box(fitz.Rect(line["bbox"]))))
+        if not lines:
+            continue
+        key = "\n".join(text for text, _ in lines)
+        out[key] = [box for _, box in lines]
+    return out
+
+
+def _header_tokens(text: str) -> set[str]:
+    return set(re.findall(r"\w+", text.lower()))
+
+
+def _table_header_match(page: fitz.Page, tb: TableBlock, rect: fitz.Rect) -> float | None:
+    headers = [h for h in tb.headers if h and h.strip()]
+    if not headers:
+        return None
+    inside_words: set[str] = set()
+    for w in page.get_text("words"):
+        centre = fitz.Point((w[0] + w[2]) / 2, (w[1] + w[3]) / 2)
+        if rect.contains(centre):
+            inside_words |= _header_tokens(w[4])
+    needed = set().union(*(_header_tokens(h) for h in headers))
+    if not needed:
+        return None
+    return round(len(needed & inside_words) / len(needed), 2)
 
 
 def _raw_page_blocks(page: fitz.Page) -> list[tuple[fitz.Rect, str]]:
@@ -767,11 +812,19 @@ class HybridPDFExtractor:
         for rect, text in _raw_page_blocks(page):
             if _is_boilerplate(rect, text, height, boilerplate_keys):
                 boilerplate.append(
-                    TextBlock(text=text, num_page=num_page, confidence=None, status="ok", method="native")
+                    TextBlock(
+                        text=text,
+                        num_page=num_page,
+                        confidence=None,
+                        status="ok",
+                        method="native",
+                        bbox=_box(rect),
+                    )
                 )
             else:
                 body_items.append((rect, text))
 
+        line_map = _line_rect_map(page)
         native_tables = _extract_native_tables(page, num_page)
         table_rects = [rect for _, rect in native_tables]
 
@@ -783,6 +836,28 @@ class HybridPDFExtractor:
             native_tables.append((tb, rect))
             table_rects.append(rect)
 
+        bbox_warnings: list[dict[str, Any]] = []
+        for tb, rect in native_tables:
+            tb.header_match = _table_header_match(page, tb, rect)
+            if tb.header_match is not None and tb.header_match < 0.5:
+                bbox_warnings.append(
+                    {
+                        "code": "TABLE_BBOX_MISMATCH",
+                        "count": 1,
+                        "page": num_page,
+                        "message": (
+                            f"En-têtes du tableau page {num_page} retrouvés à {tb.header_match:.0%} "
+                            "dans sa boîte : la boîte est probablement mal placée."
+                        ),
+                    }
+                )
+
+        overlap = 0
+        for i in range(len(body_items)):
+            for j in range(i + 1, len(body_items)):
+                if iou(_box(body_items[i][0]), _box(body_items[j][0])) > 0.1:
+                    overlap += 1
+
         items: list[_Item] = []
         for tb, rect in native_tables:
             items.append(_Item(kind="table", rect=rect, obj=tb))
@@ -793,7 +868,12 @@ class HybridPDFExtractor:
             if any((rect & tr).get_area() > 0.35 * max(rect.get_area(), 1.0) for tr in table_rects):
                 continue
             block = TextBlock(
-                text=text, num_page=num_page, confidence=1.0, status="ok"
+                text=text,
+                num_page=num_page,
+                confidence=1.0,
+                status="ok",
+                bbox=_box(rect),
+                line_bboxes=line_map.get(text, []),
             )
             items.append(_Item(kind="block", rect=rect, obj=block))
 
@@ -809,6 +889,8 @@ class HybridPDFExtractor:
             tables=tables,
             boilerplate=boilerplate,
             flow=flow,
+            bbox_warnings=bbox_warnings,
+            overlap_pairs=overlap,
         )
 
     def _extract_scanned_page(self, page: fitz.Page, num_page: int) -> PageContent:
@@ -894,6 +976,7 @@ class HybridPDFExtractor:
 
         blocks: list[TextBlock] = []
         current_lines: list[str] = []
+        current_rects: list[list[float]] = []
         current_scores: list[float] = []
         prev_y1: float | None = None
         prev_x0: float | None = None
@@ -910,10 +993,13 @@ class HybridPDFExtractor:
                     confidence=block_conf,
                     status=_status_from_confidence(block_conf),
                     method="ocr",
+                    bbox=union(px_to_points(r, zoom) for r in current_rects),
+                    line_bboxes=[px_to_points(r, zoom) for r in current_rects],
                 )
             )
             current_lines.clear()
             current_scores.clear()
+            current_rects.clear()
 
         line_gap_threshold = pix.height * 0.018
         col_jump_threshold = pix.width * 0.25
@@ -932,6 +1018,8 @@ class HybridPDFExtractor:
                         confidence=heading_conf,
                         status=_status_from_confidence(heading_conf),
                         method="ocr",
+                        bbox=px_to_points([x0, y0, x1, y1], zoom),
+                        line_bboxes=[px_to_points([x0, y0, x1, y1], zoom)],
                     )
                 )
                 prev_y1 = y1
@@ -946,6 +1034,7 @@ class HybridPDFExtractor:
                     flush_block()
             current_lines.append(txt)
             current_scores.append(score)
+            current_rects.append([x0, y0, x1, y1])
             prev_y1 = y1
             prev_x0 = x0
 
