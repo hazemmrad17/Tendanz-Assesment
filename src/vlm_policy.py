@@ -98,12 +98,21 @@ def tabular_row_count(lines: list[dict[str, Any]], page_width: float) -> int:
         if len(band) < TABULAR_MIN_COLUMNS:
             continue
         starts = sorted(band, key=lambda l: l["x0"])
-        column_starts = [starts[0]["x0"]]
+        groups: list[list[dict[str, Any]]] = [[starts[0]]]
         for prev, nxt in zip(starts, starts[1:]):
             if nxt["x0"] - prev["x1"] > TABULAR_GAP_RATIO * page_width:
-                column_starts.append(nxt["x0"])
-        if len(column_starts) >= TABULAR_MIN_COLUMNS:
-            tabular_rows.append(column_starts)
+                groups.append([nxt])
+            else:
+                groups[-1].append(nxt)
+        if len(groups) >= TABULAR_MIN_COLUMNS:
+            skip_band = False
+            for grp in groups:
+                grp_text = " ".join(str(item.get("text", "")).strip() for item in grp).strip()
+                if grp_text and grp_text.lower() in {"fait", "le", "à", "a", "signature"}:
+                    skip_band = True
+                    break
+            if not skip_band:
+                tabular_rows.append([grp[0]["x0"] for grp in groups])
     # Un tableau répète les mêmes colonnes sur plusieurs lignes ; une ligne de signature non.
     if len(tabular_rows) < TABULAR_MIN_ROWS:
         return 0
