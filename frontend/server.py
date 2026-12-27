@@ -231,6 +231,54 @@ class ViewerHandler(SimpleHTTPRequestHandler):
     def do_POST(self) -> None:
         parsed = urlparse(self.path)
         qs = parse_qs(parsed.query)
+        if parsed.path == "/api/vlm-fix":
+            doc_name = qs.get("doc", [""])[0]
+            page_num = int(qs.get("page", ["1"])[0])
+            pdf_path = DOCS.get(doc_name)
+            if not pdf_path or not pdf_path.exists():
+                self._send_json({"error": "PDF not found"}, status=404)
+                return
+            env_path = ROOT / ".env"
+            if env_path.exists():
+                for line in env_path.read_text(encoding="utf-8").splitlines():
+                    if "=" in line and not line.strip().startswith("#"):
+                        k, v = line.split("=", 1)
+                        if k.strip() and v.strip():
+                            import os
+                            os.environ.setdefault(k.strip(), v.strip())
+            try:
+                from src.vlm_tables import GroqTableExtractor
+                extractor = GroqTableExtractor()
+            except Exception as exc:
+                self._send_json({"error": str(exc)}, status=503)
+                return
+            doc = fitz.open(str(pdf_path))
+            if page_num < 1 or page_num > len(doc):
+                doc.close()
+                self._send_json({"error": "Page out of range"}, status=400)
+                return
+            pix = doc[page_num - 1].get_pixmap(matrix=fitz.Matrix(150 / 72.0, 150 / 72.0), alpha=False)
+            png_bytes = pix.tobytes("png")
+            doc.close()
+            res = extractor.extract_page(png_bytes, page_num)
+            self._send_json({"paragraphs": res.paragraphs, "errors": res.errors, "model": extractor.model})
+            return
+
+        if parsed.path == "/api/save-json":
+            doc_name = qs.get("doc", [""])[0]
+            json_path = OUTPUT_DIR / f"{doc_name}.json"
+            if not json_path.exists():
+                self._send_json({"error": "JSON not found"}, status=404)
+                return
+            length = int(self.headers.get("Content-Length", "0"))
+            if length <= 0:
+                self._send_json({"error": "Empty body"}, status=400)
+                return
+            payload = json.loads(self.rfile.read(length).decode("utf-8"))
+            json_path.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
+            self._send_json({"saved": True})
+            return
+
         if parsed.path == "/api/rescan":
             doc_name = qs.get("doc", [""])[0]
             pdf_path = DOCS.get(doc_name)

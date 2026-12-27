@@ -391,6 +391,20 @@
     </div>
   </header>
 
+  <div id="vlmModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.45);z-index:200;align-items:center;justify-content:center;">
+    <div style="background:#fff;border-radius:12px;width:min(920px,94vw);max-height:86vh;display:flex;flex-direction:column;box-shadow:0 8px 32px rgba(0,0,0,0.24);">
+      <div style="padding:14px 18px;border-bottom:1px solid #dadce0;display:flex;justify-content:space-between;align-items:center;">
+        <strong id="vlmModalTitle" style="font-size:15px;">VLM Review &amp; Diff</strong>
+        <button id="vlmCloseBtn" style="border:none;background:none;font-size:18px;cursor:pointer;">✕</button>
+      </div>
+      <div id="vlmDiffBody" style="padding:16px;overflow-y:auto;flex:1;display:flex;flex-direction:column;gap:12px;"></div>
+      <div style="padding:12px 18px;border-top:1px solid #dadce0;display:flex;justify-content:flex-end;gap:10px;">
+        <md-outlined-button id="vlmRejectBtn">Keep Original</md-outlined-button>
+        <md-filled-button id="vlmApproveBtn">Approve VLM</md-filled-button>
+      </div>
+    </div>
+  </div>
+
   <main class="workspace">
     <aside class="thumb-rail" id="thumbRail"></aside>
 
@@ -920,7 +934,11 @@
       const warnCount = warnings.length;
       const schemaVer = docJson.metadata.schema_version || '1.2';
       const warnTitle = warnings.map(w => w.message || w.code).join('\n');
-      qualitySummary.innerHTML = `${esc(docJson.metadata.source_file)} · Schema v${esc(schemaVer)} · ${esc(docJson.metadata.extraction_mode)} · Confiance: ${qr.overall_confidence ?? 'N/A'}${warnCount ? ` · <button id="warnPill" title="${esc(warnTitle)}" style="background:#fef7e0;color:#b06000;border:1px solid #f9ab00;border-radius:12px;padding:2px 8px;font-size:12px;font-weight:500;cursor:pointer;">⚠ ${warnCount} alerte(s) — voir</button>` : ''}`;
+      qualitySummary.innerHTML = `${esc(docJson.metadata.source_file)} · Schema v${esc(schemaVer)} · ${esc(docJson.metadata.extraction_mode)} · Confiance: ${qr.overall_confidence ?? 'N/A'}${warnCount ? ` · <button id="warnPill" title="${esc(warnTitle)}" style="background:#fef7e0;color:#b06000;border:1px solid #f9ab00;border-radius:12px;padding:2px 8px;font-size:12px;font-weight:500;cursor:pointer;">⚠ ${warnCount} alerte(s) — voir</button> <button id="vlmFixBtn" style="background:#e8f0fe;color:#1967d2;border:1px solid #1a73e8;border-radius:12px;padding:2px 8px;font-size:12px;font-weight:500;cursor:pointer;">✨ Fix with VLM</button>` : ''}`;
+      const vlmFixBtn = document.getElementById('vlmFixBtn');
+      if (vlmFixBtn) {
+        vlmFixBtn.addEventListener('click', () => runVlmFixForPage(currentPage));
+      }
       warningPanel.hidden = true;
       renderWarningPanel(warnings);
       const warnPill = document.getElementById('warnPill');
@@ -1069,6 +1087,95 @@
         layers[input.dataset.layer] = input.checked;
         renderOverlay();
       });
+    });
+
+    let pendingVlmPairs = [];
+    const vlmModal = document.getElementById('vlmModal');
+    const vlmDiffBody = document.getElementById('vlmDiffBody');
+    const vlmModalTitle = document.getElementById('vlmModalTitle');
+
+    function closeVlmModal() { vlmModal.style.display = 'none'; pendingVlmPairs = []; }
+    document.getElementById('vlmCloseBtn').addEventListener('click', closeVlmModal);
+    document.getElementById('vlmRejectBtn').addEventListener('click', closeVlmModal);
+
+    async function runVlmFixForPage(pageNum) {
+      const btn = document.getElementById('vlmFixBtn');
+      if (btn) { btn.textContent = '✨ Analyzing...'; btn.disabled = true; }
+      try {
+        const res = await fetch(`/api/vlm-fix?doc=${encodeURIComponent(currentDoc)}&page=${pageNum}`, { method: 'POST' });
+        const data = await res.json();
+        if (!res.ok) { alert(`VLM error: ${data.error || res.status}`); return; }
+        const paras = data.paragraphs || [];
+        if (!paras.length) { alert('VLM returned no text paragraphs for this page.'); return; }
+
+        const pageBlocks = [];
+        const walk = (node) => {
+          for (const b of (node.content || node.block || [])) {
+            if (b.num_page === pageNum && b.text) pageBlocks.push(b);
+          }
+          for (const cl of (node.clauses || [])) walk(cl);
+          for (const el of (node.elements || [])) walk(el);
+        };
+        for (const sec of (docJson.sections || [])) walk(sec);
+
+        pendingVlmPairs = [];
+        for (const blk of pageBlocks) {
+          const bWords = new Set(blk.text.toLowerCase().split(/\s+/).filter(w => w.length > 3));
+          let best = null, bestScore = 0;
+          for (const p of paras) {
+            const pWords = new Set(p.toLowerCase().split(/\s+/).filter(w => w.length > 3));
+            let ov = 0;
+            for (const w of bWords) if (pWords.has(w)) ov++;
+            const score = ov / Math.max(1, Math.min(bWords.size, pWords.size));
+            if (score > bestScore && score >= 0.45) { bestScore = score; best = p; }
+          }
+          if (best && best.trim() !== blk.text.trim()) {
+            pendingVlmPairs.push({ blk, proposed: best.trim() });
+          }
+        }
+        if (!pendingVlmPairs.length) { alert('No differences found between OCR and VLM on this page.'); return; }
+
+        vlmModalTitle.textContent = `VLM Diff — Page ${pageNum} (${pendingVlmPairs.length} change(s), ${data.model || 'VLM'})`;
+        vlmDiffBody.innerHTML = pendingVlmPairs.map((pair, i) => `
+          <div style="border:1px solid #dadce0;border-radius:8px;overflow:hidden;">
+            <div style="background:#f8f9fa;padding:6px 12px;font-size:12px;font-weight:500;display:flex;justify-content:space-between;">
+              <span>Block #${i + 1} (${esc(pair.blk.status || 'ok')})</span>
+              <label><input type="checkbox" class="vlm-pick" data-i="${i}" checked /> Apply</label>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:1px;background:#dadce0;">
+              <div style="background:#fce8e6;padding:10px;font-size:12px;white-space:pre-wrap;"><strong>Original (OCR)</strong>\n${esc(pair.blk.text)}</div>
+              <div style="background:#e6f4ea;padding:10px;font-size:12px;white-space:pre-wrap;"><strong>VLM Proposed</strong>\n${esc(pair.proposed)}</div>
+            </div>
+          </div>
+        `).join('');
+        vlmModal.style.display = 'flex';
+      } catch (err) {
+        alert(`VLM request failed: ${err}`);
+      } finally {
+        if (btn) { btn.textContent = '✨ Fix with VLM'; btn.disabled = false; }
+      }
+    }
+
+    document.getElementById('vlmApproveBtn').addEventListener('click', async () => {
+      const picks = new Set(Array.from(vlmDiffBody.querySelectorAll('.vlm-pick:checked')).map(el => Number(el.dataset.i)));
+      let applied = 0;
+      pendingVlmPairs.forEach((pair, i) => {
+        if (picks.has(i)) {
+          pair.blk.text = pair.proposed;
+          pair.blk.method = 'vlm';
+          pair.blk.status = 'ok';
+          applied++;
+        }
+      });
+      if (applied > 0) {
+        await fetch(`/api/save-json?doc=${encodeURIComponent(currentDoc)}`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(docJson),
+        });
+        await loadDocument();
+      }
+      closeVlmModal();
     });
 
     document.getElementById('exportBtn').addEventListener('click', () => {
