@@ -725,6 +725,25 @@ class HybridPDFExtractor:
 
         doc.close()
 
+        if scanned_count >= 3:
+            key_page_counts: dict[str, int] = {}
+            for p in pages_out:
+                if p.is_scanned:
+                    for key in {k for _, k in getattr(p, "_furniture_candidates", [])}:
+                        key_page_counts[key] = key_page_counts.get(key, 0) + 1
+            min_pages = max(3, (scanned_count + 1) // 2)
+            repeated_keys = {k for k, c in key_page_counts.items() if c >= min_pages}
+            if repeated_keys:
+                for p in pages_out:
+                    if not p.is_scanned:
+                        continue
+                    cands = getattr(p, "_furniture_candidates", [])
+                    matched_texts = {txt for txt, k in cands if k in repeated_keys}
+                    if matched_texts:
+                        p.boilerplate.extend(sorted(matched_texts))
+                        p.blocks = [b for b in p.blocks if b.text not in matched_texts]
+                        p.flow = [item for item in p.flow if not (isinstance(item, TextBlock) and item.text in matched_texts)]
+
         if native_count > 0 and scanned_count > 0:
             mode = "hybrid"
         elif scanned_count > 0:
@@ -837,10 +856,17 @@ class HybridPDFExtractor:
                 line["score"] = rescued["score"]
 
         ocr_items: list[tuple[float, float, float, float, tuple[str, float]]] = []
+        furniture_candidates: list[tuple[str, str]] = []
+        img_h = float(pix.height) if pix.height else 1.0
         for line in raw_lines:
             cleaned = fix_ordinals(repair_ocr_spacing(" ".join(line["text"].split())))
             if not cleaned:
                 continue
+            y_rel = ((line["y0"] + line["y1"]) / 2.0) / img_h
+            if y_rel < 0.08 or y_rel > 0.92:
+                norm_key = re.sub(r"\s+", " ", re.sub(r"\d", "0", cleaned.lower())).strip()
+                if norm_key:
+                    furniture_candidates.append((cleaned, norm_key))
             ocr_items.append(
                 (
                     line["x0"],
