@@ -10,7 +10,7 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from src.vlm_tables import GroqTableExtractor, tables_from_model_output
+from src.vlm_tables import OpenRouterTableExtractor, tables_from_model_output
 
 
 def _fake_client(content: str):
@@ -31,7 +31,7 @@ class VlmTableParsingTests(unittest.TestCase):
         self.assertEqual(table.headers, ["Garantie", "Montant"])
         self.assertEqual(table.rows, [["Vol", "300 euros"]])
         self.assertEqual(table.caption, "Franchises")
-        self.assertEqual(table.extraction_method, "vlm_groq")
+        self.assertEqual(table.extraction_method, "vlm_openrouter")
 
     def test_code_fences_and_prose_are_tolerated(self):
         raw = 'Voici le résultat :\n```json\n{"tables": []}\n```'
@@ -52,14 +52,14 @@ class VlmTableParsingTests(unittest.TestCase):
 
     def test_api_failure_is_reported(self):
         client = SimpleNamespace(chat=SimpleNamespace(completions=SimpleNamespace(create=mock.Mock(side_effect=RuntimeError("quota")))))
-        extractor = GroqTableExtractor(model="m", client=client)
+        extractor = OpenRouterTableExtractor(model="m", client=client)
         result = extractor.extract_page(b"png", num_page=9)
         self.assertEqual(result.tables, [])
         self.assertTrue(any("VLM call failed" in e for e in result.errors))
 
     def test_extractor_sends_page_image_and_parses_answer(self):
         payload = json.dumps({"tables": [{"headers": ["X"], "rows": [["1"]]}]})
-        extractor = GroqTableExtractor(model="m", client=_fake_client(payload))
+        extractor = OpenRouterTableExtractor(model="m", client=_fake_client(payload))
         result = extractor.extract_page(b"\x89PNG", num_page=5)
         self.assertEqual(len(result.tables), 1)
         self.assertEqual(result.tables[0].num_page, 5)
@@ -67,7 +67,12 @@ class VlmTableParsingTests(unittest.TestCase):
     def test_missing_key_fails_clearly(self):
         with mock.patch.dict(os.environ, {}, clear=True):
             with self.assertRaises(RuntimeError):
-                GroqTableExtractor()
+                OpenRouterTableExtractor()
+
+    def test_groq_key_alone_is_not_a_provider(self):
+        with mock.patch.dict(os.environ, {"GROQ_API_KEY": "unused"}, clear=True):
+            with self.assertRaises(RuntimeError):
+                OpenRouterTableExtractor()
 
 
 if __name__ == "__main__":

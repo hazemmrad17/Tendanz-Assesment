@@ -39,7 +39,7 @@ class ApplyTests(unittest.TestCase):
 
     def test_table_duplicates_removed_and_table_added(self):
         page = make_page(["Vol 300 € 150 €", "Le contrat garantit les biens assurés."])
-        table = TableBlock(num_page=1, headers=["Garantie", "Montant 1", "Montant 2"], rows=[["Vol", "300 €", "150 €"]], extraction_method="vlm_groq")
+        table = TableBlock(num_page=1, headers=["Garantie", "Montant 1", "Montant 2"], rows=[["Vol", "300 €", "150 €"]], extraction_method="vlm_openrouter")
         reader = FakeReader(VlmResult(tables=[table], paragraphs=[]))
         apply_vlm_to_page(page, b"png1", reader, VlmBudget(), need_tables=True, need_text=False)
         self.assertEqual(len(page.tables), 1)

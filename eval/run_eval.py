@@ -8,10 +8,13 @@ import re
 import sys
 import unicodedata
 from pathlib import Path
+from typing import Any
+
+import jsonschema
 
 GOLD_DIR = Path(__file__).resolve().parent / "gold"
+ROOT_DIR = Path(__file__).resolve().parents[1]
 TOKEN_F1_GATE = 0.98
-from typing import Any
 
 
 def norm_title(text: str) -> str:
@@ -39,6 +42,91 @@ def iter_tables(doc: dict[str, Any]):
             yield from clause.get("tables", [])
             for element in clause.get("elements", []):
                 yield from element.get("tables", [])
+
+
+def iter_blocks(doc: dict[str, Any]):
+    for section in doc.get("sections", []):
+        yield from section.get("block", [])
+        for clause in section.get("clauses", []):
+            yield from clause.get("block", [])
+            for element in clause.get("elements", []):
+                yield from element.get("block", [])
+
+
+def document_diagnostics(doc: dict[str, Any], schema: dict[str, Any]) -> dict[str, Any]:
+    """Mesures complémentaires de qualité, de traçabilité et de cohérence."""
+    blocks = list(iter_blocks(doc))
+    tables = list(iter_tables(doc))
+    total_pages = int(doc.get("metadata", {}).get("total_pages", 0) or 0)
+    page_valid = sum(
+        1 for item in [*blocks, *tables]
+        if isinstance(item.get("num_page"), int) and 1 <= item["num_page"] <= total_pages
+    )
+    total_items = len(blocks) + len(tables)
+    bbox_blocks = sum(1 for block in blocks if isinstance(block.get("bbox"), list) and len(block["bbox"]) == 4)
+    bbox_tables = sum(1 for table in tables if isinstance(table.get("bbox"), list) and len(table["bbox"]) == 4)
+    cells = [cell for table in tables for row in table.get("rows", []) for cell in row]
+    headers = [header for table in tables for header in table.get("headers", [])]
+    warnings = list(doc.get("quality_report", {}).get("warnings", []))
+
+    def valid_table_shape(table: dict[str, Any]) -> bool:
+        header = table.get("headers") or []
+        rows = table.get("rows") or []
+        return bool(header) and bool(rows) and all(len(row) == len(header) for row in rows)
+
+    def has_id(value: Any) -> bool:
+        return isinstance(value, str) and bool(value)
+
+    ids: set[str] = set()
+
+    def collect_ids(node: dict[str, Any]) -> None:
+        if has_id(node.get("id")):
+            ids.add(node["id"])
+        for item in [*node.get("block", []), *node.get("tables", [])]:
+            if has_id(item.get("id")):
+                ids.add(item["id"])
+        for child in [*node.get("clauses", []), *node.get("elements", [])]:
+            collect_ids(child)
+
+    for section in doc.get("sections", []):
+        collect_ids(section)
+    resolved_warnings = sum(1 for warning in warnings if warning.get("target_id") in ids)
+    schema_errors = list(jsonschema.Draft202012Validator(schema).iter_errors(doc))
+
+    return {
+        "schema_valid": not schema_errors,
+        "page_reference_valid": {
+            "items": f"{page_valid}/{total_items}",
+            "rate": round(page_valid / total_items, 4) if total_items else None,
+            "total_pages": total_pages,
+        },
+        "bbox_coverage": {
+            "blocks": f"{bbox_blocks}/{len(blocks)}",
+            "tables": f"{bbox_tables}/{len(tables)}",
+            "rate": round((bbox_blocks + bbox_tables) / total_items, 4) if total_items else None,
+        },
+        "table_quality": {
+            "tables": len(tables),
+            "valid_shape": sum(1 for table in tables if valid_table_shape(table)),
+            "cell_fill_rate": round(sum(bool(str(cell).strip()) for cell in cells) / len(cells), 4) if cells else None,
+            "header_fill_rate": round(sum(bool(str(header).strip()) for header in headers) / len(headers), 4) if headers else None,
+            "avg_rows": round(sum(len(table.get("rows", [])) for table in tables) / len(tables), 2) if tables else None,
+            "avg_cols": round(sum(len(table.get("headers", [])) for table in tables) / len(tables), 2) if tables else None,
+        },
+        "warnings": {
+            "total": len(warnings),
+            "target_id_resolved": f"{resolved_warnings}/{len(warnings)}",
+            "resolution_rate": round(resolved_warnings / len(warnings), 4) if warnings else None,
+            "codes": sorted({warning.get("code", "") for warning in warnings if warning.get("code")}),
+        },
+        "page_furniture_items": len(doc.get("page_furniture", [])),
+        "quality_report": {
+            "overall_confidence": doc.get("quality_report", {}).get("overall_confidence"),
+            "text_coverage_ratio": doc.get("quality_report", {}).get("text_coverage_ratio"),
+            "table_integrity_score": doc.get("quality_report", {}).get("table_integrity_score"),
+            "reliability": doc.get("quality_report", {}).get("reliability"),
+        },
+    }
 
 
 def clause_key(title: str) -> str | None:
@@ -110,9 +198,11 @@ def text_fidelity(doc: dict[str, Any], gold: dict[str, Any], base: Path) -> dict
             "reference_chars": len(ref),
         })
     scored = [r["cer"] for r in results if "cer" in r]
+    scored_words = [r["wer"] for r in results if "wer" in r]
     return {
         "text_fidelity": results,
         "mean_cer": round(sum(scored) / len(scored), 4) if scored else None,
+        "mean_wer": round(sum(scored_words) / len(scored_words), 4) if scored_words else None,
     }
 
 
@@ -236,6 +326,7 @@ def main() -> None:
 
     output_dir = Path(args.output_dir)
     gold_dir = Path(args.gold_dir)
+    schema = json.loads((ROOT_DIR / "schema" / "document.schema.json").read_text(encoding="utf-8"))
     results: dict[str, Any] = {}
     ok = True
 
@@ -251,9 +342,14 @@ def main() -> None:
         with gold_path.open(encoding="utf-8") as f:
             gold = json.load(f)
         metrics = evaluator(doc, gold)
+        diagnostics = document_diagnostics(doc, schema)
+        metrics["diagnostics"] = diagnostics
         results[stem] = metrics
         print(f"\n=== {stem} ===")
         print(json.dumps(metrics, ensure_ascii=False, indent=2))
+
+        if not diagnostics["schema_valid"]:
+            ok = False
 
         if stem == "CG3auto":
             if not (

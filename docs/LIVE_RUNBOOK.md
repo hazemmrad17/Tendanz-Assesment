@@ -12,7 +12,7 @@ Le JSON est écrit dans `live_out/<nom du PDF>.json`. Le résumé affiché par `
 Pour les pages scannées, activer l'extraction de tableaux par modèle de vision (après avoir défini la clé) :
 
 ```bash
-export GROQ_API_KEY=...          # jamais dans le dépôt
+export OPENROUTER_API_KEY=...    # jamais dans le dépôt
 python main.py nouveau.pdf -o live_out --vlm-tables --vlm-max-calls 8
 ```
 
@@ -38,7 +38,7 @@ Ordre de reprise, du moins coûteux au plus coûteux :
 
 1. **Relancer sur la page seule** pour vérifier si le problème vient d'une page précise : `python main.py nouveau.pdf` puis lecture de la sortie par page.
 2. **Corriger à la main** : si un titre est mal lu (par exemple `Titre Il` pour `Titre II`), le dire au jury : la correction de ces erreurs OCR est une règle déjà présente dans `src/parser.py`, et les cas nouveaux se traitent de la même façon.
-3. **Modèle de vision (« artillerie lourde »)** : pour une page à tableau ou une page dont le texte est illisible, envoyer l'image de la page à un modèle de vision avec une consigne stricte de sortie JSON (sections, clauses, tableaux avec en-têtes et lignes, numéro de page). Valider ensuite la sortie avec les mêmes contrôles : nombre de sections, rattachement des articles, cohérence des lignes de tableau. Cette voie n'a pas été testée dans l'environnement de développement : elle requiert une clé d'API et doit être présentée comme une option, pas comme un résultat mesuré.
+3. **Modèle de vision (« artillerie lourde »)** : pour une page à tableau ou une page dont le texte est illisible, envoyer l'image de la page à OpenRouter avec une consigne stricte de sortie JSON (sections, clauses, tableaux avec en-têtes et lignes, numéro de page). Valider ensuite la sortie avec les mêmes contrôles : nombre de sections, rattachement des articles, cohérence des lignes de tableau. Cette voie reste optionnelle (`--vlm-tables` ou bouton « Fix with VLM ») et n'entre pas dans les métriques mesurées ci-dessus : elle requiert `OPENROUTER_API_KEY`.
 
 Le jury attend d'abord une démarche expliquée : dire ce qui a été vérifié, ce qui a échoué et pourquoi, puis ce qui serait fait ensuite.
 

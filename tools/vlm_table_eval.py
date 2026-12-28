@@ -7,7 +7,7 @@
 
 Usage :
   python tools/vlm_table_eval.py --dry-run
-  python tools/vlm_table_eval.py                # nécessite GROQ_API_KEY
+  python tools/vlm_table_eval.py                # nécessite OPENROUTER_API_KEY
 """
 
 from __future__ import annotations
@@ -112,10 +112,10 @@ def main() -> None:
         print(f"pages with at least one local trigger (table-like or split words): {len(reader.pages)} / {len(TABLE_PAGES)}")
         return
 
-    from src.vlm_tables import GroqTableExtractor
+    from src.vlm_tables import OpenRouterTableExtractor
 
     try:
-        reader = GroqTableExtractor()
+        reader = OpenRouterTableExtractor()
     except RuntimeError as exc:
         print(f"[ERROR] {exc}")
         sys.exit(2)

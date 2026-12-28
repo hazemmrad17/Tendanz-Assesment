@@ -7,7 +7,7 @@ import json
 from pathlib import Path
 
 from src.vlm_policy import VlmBudget
-from src.vlm_tables import GroqTableExtractor
+from src.vlm_tables import OpenRouterTableExtractor
 from src.extractor import HybridPDFExtractor
 from src.pipeline import extract_document
 
@@ -60,7 +60,7 @@ def main() -> None:
     parser.add_argument(
         "--vlm-tables",
         action="store_true",
-        help="Extraire les tableaux des pages scannées avec un modèle de vision Groq (GROQ_API_KEY requis).",
+        help="Extraire les tableaux des pages scannées avec OpenRouter (OPENROUTER_API_KEY requis).",
     )
     args = parser.parse_args()
 
@@ -74,7 +74,7 @@ def main() -> None:
     budget = None
     if args.vlm_tables:
         try:
-            vlm = GroqTableExtractor()
+            vlm = OpenRouterTableExtractor()
         except RuntimeError as exc:
             print(f"[ERROR] {exc}")
             raise SystemExit(2)

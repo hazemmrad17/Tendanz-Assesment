@@ -480,8 +480,13 @@
     const progressFill = document.getElementById('progressFill');
     const progressDetail = document.getElementById('progressDetail');
     const progressPercent = document.getElementById('progressPercent');
+    const rescanBtn = document.getElementById('rescanBtn');
+    const deleteBtn = document.getElementById('deleteBtn');
+    const exportBtn = document.getElementById('exportBtn');
 
     let currentDoc = 'CG2SR';
+    let availableDocs = [];
+    let uploadedDocs = new Set();
     let currentPage = 1;
     let totalPages = 1;
     let docJson = null;
@@ -579,8 +584,40 @@
     });
     warningPanel.addEventListener('click', (event) => event.stopPropagation());
 
+    function updateDocActions() {
+      const hasDoc = Boolean(docJson);
+      rescanBtn.disabled = !hasDoc;
+      exportBtn.disabled = !hasDoc;
+      const canDelete = hasDoc && uploadedDocs.has(currentDoc);
+      deleteBtn.style.display = canDelete ? '' : 'none';
+      deleteBtn.disabled = !canDelete;
+    }
+
+    function showEmptyState() {
+      docJson = null;
+      totalPages = 0;
+      currentPage = 1;
+      selectedId = null;
+      pageSizes = new Map();
+      sectionsTree = [];
+      nodeById.clear();
+      leafById.clear();
+      allLeaves.length = 0;
+      allNodes.length = 0;
+      qualitySummary.textContent = 'Aucun document extrait. Importez un PDF.';
+      warningPanel.hidden = true;
+      warningPanel.innerHTML = '';
+      thumbRail.innerHTML = '';
+      extractedContainer.innerHTML = '<p style="padding:16px;color:#5f6368;">Aucun document extrait. Importez un PDF.</p>';
+      bboxSvg.innerHTML = '';
+      pageImg.removeAttribute('src');
+      pageTitle.textContent = 'Aucune page';
+      selectionInfo.textContent = '';
+      updateDocActions();
+    }
+
     function renderDocMenu(docs) {
-      docSelectBtn.textContent = currentDoc;
+      docSelectBtn.textContent = currentDoc || 'Aucun document';
       docMenu.innerHTML = docs.map(d => `
         <div class="m3-menu-item ${d === currentDoc ? 'selected' : ''}" data-doc="${esc(d)}">
           <span>${esc(d)}</span>
@@ -599,9 +636,22 @@
 
     async function init() {
       const res = await fetch('/api/docs');
-      const { docs } = await res.json();
-      if (docs.length && !docs.includes(currentDoc)) currentDoc = docs[0];
-      renderDocMenu(docs);
+      if (!res.ok) {
+        renderDocMenu([]);
+        showEmptyState();
+        return;
+      }
+      const data = await res.json();
+      availableDocs = data.docs || [];
+      uploadedDocs = new Set(data.uploaded || []);
+      if (!availableDocs.length) {
+        currentDoc = '';
+        renderDocMenu([]);
+        showEmptyState();
+        return;
+      }
+      if (!availableDocs.includes(currentDoc)) currentDoc = availableDocs[0];
+      renderDocMenu(availableDocs);
       await loadDocument();
     }
 
@@ -923,8 +973,17 @@
     }
 
     async function loadDocument() {
+      if (!currentDoc) {
+        showEmptyState();
+        return;
+      }
       const res = await fetch(`/api/json?doc=${encodeURIComponent(currentDoc)}`);
+      if (!res.ok) {
+        showEmptyState();
+        return;
+      }
       docJson = await res.json();
+      updateDocActions();
       totalPages = docJson.metadata.total_pages || 1;
       currentPage = 1;
       selectedId = null;
@@ -948,23 +1007,10 @@
         warnPill.addEventListener('click', async (event) => {
           event.stopPropagation();
           warningPanel.hidden = !warningPanel.hidden;
-          const flagged = Array.from(leafById.values()).filter(it => it.status && it.status !== 'ok');
-          if (flagged.length) {
-            warnCursor = (warnCursor + 1) % flagged.length;
-            const target = flagged[warnCursor];
-            warnPill.textContent = `⚠ ${warnCount} alerte(s) · ${warnCursor + 1}/${flagged.length}`;
-            const p = Number(target.num_page || 1);
-            if (p !== currentPage) {
-              currentPage = p;
-              renderThumbnails();
-              await renderPage();
-            }
-            const row = document.querySelector(`[data-leaf-id="${target.id}"]`);
-            if (row) {
-              row.scrollIntoView({ behavior: 'smooth', block: 'center' });
-              row.classList.add('active');
-            }
-          }
+          if (!warnings.length) return;
+          warnCursor = (warnCursor + 1) % warnings.length;
+          warnPill.textContent = `⚠ ${warnCount} alerte(s) · ${warnCursor + 1}/${warnings.length}`;
+          await jumpToWarning(warnings[warnCursor]);
         });
       }
 
@@ -1149,18 +1195,24 @@
         for (const sec of (docJson.sections || [])) walk(sec);
 
         pendingVlmPairs = [];
+        const usedParas = new Set();
         for (const blk of pageBlocks) {
           const bWords = new Set(blk.text.toLowerCase().split(/\s+/).filter(w => w.length > 3));
-          let best = null, bestScore = 0;
-          for (const p of paras) {
+          let best = null, bestIndex = -1, bestScore = 0;
+          for (let pi = 0; pi < paras.length; pi += 1) {
+            if (usedParas.has(pi)) continue;
+            const p = paras[pi];
             const pWords = new Set(p.toLowerCase().split(/\s+/).filter(w => w.length > 3));
             let ov = 0;
             for (const w of bWords) if (pWords.has(w)) ov++;
             const score = ov / Math.max(1, Math.min(bWords.size, pWords.size));
-            if (score > bestScore && score >= 0.45) { bestScore = score; best = p; }
+            if (score > bestScore && score >= 0.45) { bestScore = score; best = p; bestIndex = pi; }
           }
-          if (best && best.trim() !== blk.text.trim()) {
-            pendingVlmPairs.push({ blk, proposed: best.trim() });
+          if (bestIndex >= 0) {
+            usedParas.add(bestIndex);
+            if (best.trim() !== blk.text.trim()) {
+              pendingVlmPairs.push({ blk, proposed: best.trim() });
+            }
           }
         }
         if (!pendingVlmPairs.length) { alert('No differences found between OCR and VLM on this page.'); return; }
@@ -1187,25 +1239,52 @@
     }
 
     document.getElementById('vlmApproveBtn').addEventListener('click', async () => {
+      const btn = document.getElementById('vlmApproveBtn');
       const picks = new Set(Array.from(vlmDiffBody.querySelectorAll('.vlm-pick:checked')).map(el => Number(el.dataset.i)));
+      const updatedDoc = JSON.parse(JSON.stringify(docJson));
+      const updatedById = new Map();
+      const indexBlocks = (node) => {
+        for (const b of (node.block || [])) if (b.id) updatedById.set(b.id, b);
+        for (const cl of (node.clauses || [])) indexBlocks(cl);
+        for (const el of (node.elements || [])) indexBlocks(el);
+      };
+      (updatedDoc.sections || []).forEach(indexBlocks);
       let applied = 0;
       pendingVlmPairs.forEach((pair, i) => {
-        if (picks.has(i)) {
-          pair.blk.text = pair.proposed;
-          pair.blk.method = 'vlm';
-          pair.blk.status = 'ok';
-          applied++;
-        }
+        if (!picks.has(i)) return;
+        const target = updatedById.get(pair.blk.id);
+        if (!target) return;
+        target.text = pair.proposed;
+        target.method = 'vlm';
+        target.status = 'ok';
+        applied++;
       });
-      if (applied > 0) {
-        await fetch(`/api/save-json?doc=${encodeURIComponent(currentDoc)}`, {
+      if (!applied) {
+        closeVlmModal();
+        return;
+      }
+      btn.disabled = true;
+      try {
+        const res = await fetch(`/api/save-json?doc=${encodeURIComponent(currentDoc)}`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(docJson),
+          body: JSON.stringify(updatedDoc),
         });
+        if (!res.ok) {
+          let detail = `Save failed (${res.status})`;
+          try {
+            const data = await res.json();
+            if (data.error) detail += `: ${data.error}`;
+          } catch {}
+          throw new Error(detail);
+        }
         await loadDocument();
+        closeVlmModal();
+      } catch (err) {
+        alert(`VLM save error: ${err.message || err}`);
+      } finally {
+        btn.disabled = false;
       }
-      closeVlmModal();
     });
 
     document.getElementById('exportBtn').addEventListener('click', () => {
@@ -1216,11 +1295,20 @@
       a.download = `${currentDoc}.json`;
       a.click();
     });
-    document.getElementById('deleteBtn').addEventListener('click', async () => {
+    deleteBtn.addEventListener('click', async () => {
       if (!currentDoc) return;
+      if (!uploadedDocs.has(currentDoc)) { alert('Only uploaded PDFs can be deleted.'); return; }
       if (!confirm(`Delete scan for "${currentDoc}"?`)) return;
       const res = await fetch(`/api/delete?doc=${encodeURIComponent(currentDoc)}`, { method: 'POST' });
-      if (!res.ok) { alert(`Delete failed (${res.status})`); return; }
+      if (!res.ok) {
+        let detail = `Delete failed (${res.status})`;
+        try {
+          const data = await res.json();
+          if (data.error) detail += `: ${data.error}`;
+        } catch {}
+        alert(detail);
+        return;
+      }
       currentDoc = '';
       await init();
     });

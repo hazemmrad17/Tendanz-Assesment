@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import os
 import sys
 import threading
 import time
@@ -32,6 +33,30 @@ def _discover_docs() -> dict[str, Path]:
 DOCS = _discover_docs()
 _JOBS: dict[str, dict] = {}
 _JOBS_LOCK = threading.Lock()
+
+
+def _is_uploaded(pdf_path: Path) -> bool:
+    return (ROOT / "unseen") in pdf_path.parents
+
+
+def _output_json_path(doc_name: str) -> Path | None:
+    if not doc_name or Path(doc_name).name != doc_name:
+        return None
+    return OUTPUT_DIR / f"{doc_name}.json"
+
+
+def _load_openrouter_env() -> None:
+    env_path = ROOT / ".env"
+    if not env_path.exists():
+        return
+    for line in env_path.read_text(encoding="utf-8").splitlines():
+        if "=" not in line or line.strip().startswith("#"):
+            continue
+        key, value = line.split("=", 1)
+        key = key.strip()
+        value = value.strip().strip('"').strip("'")
+        if key in {"OPENROUTER_API_KEY", "OPENROUTER_VLM_MODEL"} and value:
+            os.environ.setdefault(key, value)
 
 
 def _progress_percent(stage: str, current: int, total: int) -> int:
@@ -175,7 +200,8 @@ class ViewerHandler(SimpleHTTPRequestHandler):
                 name for name, pdf in DOCS.items()
                 if pdf.exists() and (OUTPUT_DIR / f"{name}.json").exists()
             ]
-            self._send_json({"docs": available})
+            uploaded = [name for name in available if _is_uploaded(DOCS[name])]
+            self._send_json({"docs": available, "uploaded": uploaded})
             return
 
         if parsed.path == "/api/job":
@@ -233,22 +259,19 @@ class ViewerHandler(SimpleHTTPRequestHandler):
         qs = parse_qs(parsed.query)
         if parsed.path == "/api/vlm-fix":
             doc_name = qs.get("doc", [""])[0]
-            page_num = int(qs.get("page", ["1"])[0])
+            try:
+                page_num = int(qs.get("page", ["1"])[0])
+            except ValueError:
+                self._send_json({"error": "Invalid page number"}, status=400)
+                return
             pdf_path = DOCS.get(doc_name)
             if not pdf_path or not pdf_path.exists():
                 self._send_json({"error": "PDF not found"}, status=404)
                 return
-            env_path = ROOT / ".env"
-            if env_path.exists():
-                for line in env_path.read_text(encoding="utf-8").splitlines():
-                    if "=" in line and not line.strip().startswith("#"):
-                        k, v = line.split("=", 1)
-                        if k.strip() and v.strip():
-                            import os
-                            os.environ.setdefault(k.strip(), v.strip())
+            _load_openrouter_env()
             try:
-                from src.vlm_tables import GroqTableExtractor
-                extractor = GroqTableExtractor()
+                from src.vlm_tables import OpenRouterTableExtractor
+                extractor = OpenRouterTableExtractor()
             except Exception as exc:
                 self._send_json({"error": str(exc)}, status=503)
                 return
@@ -266,15 +289,22 @@ class ViewerHandler(SimpleHTTPRequestHandler):
 
         if parsed.path == "/api/save-json":
             doc_name = qs.get("doc", [""])[0]
-            json_path = OUTPUT_DIR / f"{doc_name}.json"
-            if not json_path.exists():
+            json_path = _output_json_path(doc_name)
+            if json_path is None or not json_path.exists():
                 self._send_json({"error": "JSON not found"}, status=404)
                 return
             length = int(self.headers.get("Content-Length", "0"))
             if length <= 0:
                 self._send_json({"error": "Empty body"}, status=400)
                 return
-            payload = json.loads(self.rfile.read(length).decode("utf-8"))
+            try:
+                payload = json.loads(self.rfile.read(length).decode("utf-8"))
+            except (UnicodeDecodeError, json.JSONDecodeError):
+                self._send_json({"error": "Invalid JSON body"}, status=400)
+                return
+            if not isinstance(payload, dict):
+                self._send_json({"error": "JSON body must be an object"}, status=400)
+                return
             json_path.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
             self._send_json({"saved": True})
             return
@@ -284,13 +314,18 @@ class ViewerHandler(SimpleHTTPRequestHandler):
             if not doc_name:
                 self._send_json({"error": "Missing doc"}, status=400)
                 return
-            json_path = OUTPUT_DIR / f"{doc_name}.json"
-            if json_path.exists():
-                json_path.unlink()
             pdf_path = DOCS.get(doc_name)
-            if pdf_path and pdf_path.exists() and (ROOT / "unseen") in pdf_path.parents:
-                pdf_path.unlink()
-                DOCS.pop(doc_name, None)
+            if not pdf_path or not pdf_path.exists():
+                self._send_json({"error": "PDF not found"}, status=404)
+                return
+            if not _is_uploaded(pdf_path):
+                self._send_json({"error": "Only uploaded PDFs can be deleted"}, status=403)
+                return
+            json_path = _output_json_path(doc_name)
+            if json_path is not None and json_path.exists():
+                json_path.unlink()
+            pdf_path.unlink()
+            DOCS.pop(doc_name, None)
             self._send_json({"deleted": doc_name})
             return
 
